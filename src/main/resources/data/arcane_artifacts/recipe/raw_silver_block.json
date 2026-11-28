@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "arcane_artifacts:raw_silver"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "arcane_artifacts:raw_silver_block"
+  }
+}

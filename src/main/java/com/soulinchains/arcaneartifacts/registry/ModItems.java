@@ -88,6 +88,25 @@ public final class ModItems {
         }
     });
     public static final DeferredItem<BlockItem> LIGHT_CAGE = REGISTER.registerSimpleBlockItem(ModBlocks.LIGHT_CAGE);
+    // silver (1.46)
+    public static final DeferredItem<BlockItem> SILVER_ORE = REGISTER.registerSimpleBlockItem(ModBlocks.SILVER_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_SILVER_ORE = REGISTER.registerSimpleBlockItem(ModBlocks.DEEPSLATE_SILVER_ORE);
+    public static final DeferredItem<BlockItem> RAW_SILVER_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.RAW_SILVER_BLOCK);
+    public static final DeferredItem<BlockItem> SILVER_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.SILVER_BLOCK);
+    public static final DeferredItem<BlockItem> TANNING_VAT = REGISTER.registerSimpleBlockItem(ModBlocks.TANNING_VAT);
+    public static final DeferredItem<Item> RAW_SILVER = REGISTER.registerSimpleItem("raw_silver");
+    public static final DeferredItem<Item> SILVER_INGOT = REGISTER.registerSimpleItem("silver_ingot");
+    public static final DeferredItem<Item> SILVER_NUGGET = REGISTER.registerSimpleItem("silver_nugget");
+    public static final DeferredItem<Item> SILVER_DUST = REGISTER.registerSimpleItem("silver_dust");
+    public static final DeferredItem<Item> DEADSKIN = REGISTER.registerSimpleItem("deadskin");
+    public static final DeferredItem<net.minecraft.world.item.SwordItem> SILVER_SWORD = REGISTER.register("silver_sword",
+            () -> new net.minecraft.world.item.SwordItem(com.soulinchains.arcaneartifacts.silver.SilverTier.INSTANCE, new Item.Properties()
+                    .attributes(net.minecraft.world.item.SwordItem.createAttributes(com.soulinchains.arcaneartifacts.silver.SilverTier.INSTANCE, 3, -2.4F))));
+    public static final DeferredItem<net.minecraft.world.item.SwordItem> SILVER_DAGGER = REGISTER.register("silver_dagger",
+            () -> new net.minecraft.world.item.SwordItem(com.soulinchains.arcaneartifacts.silver.SilverTier.INSTANCE, new Item.Properties()
+                    .attributes(net.minecraft.world.item.SwordItem.createAttributes(com.soulinchains.arcaneartifacts.silver.SilverTier.INSTANCE, 1, -1.4F))));
+    public static final DeferredItem<com.soulinchains.arcaneartifacts.silver.SilverArrowItem> SILVER_ARROW = REGISTER.register("silver_arrow",
+            () -> new com.soulinchains.arcaneartifacts.silver.SilverArrowItem(new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> THICKET_LIGHT_SPAWN_EGG = REGISTER.register("thicket_light_spawn_egg",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.THICKET_LIGHT, 0x1E2A14, 0xFFC45C, new Item.Properties()));
     public static final DeferredItem<BlockItem> ASTRAL_GATE = REGISTER.registerSimpleBlockItem(ModBlocks.ASTRAL_GATE);

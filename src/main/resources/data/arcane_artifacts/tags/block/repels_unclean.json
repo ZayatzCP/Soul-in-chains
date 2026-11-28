@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "arcane_artifacts:silver_block",
+    "#c:storage_blocks/silver"
+  ]
+}

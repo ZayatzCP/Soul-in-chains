@@ -2,16 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BBB",
-    "BAB",
+    "SSS",
+    "SAS",
     " B "
   ],
   "key": {
-    "B": {
-      "item": "minecraft:bone_block"
+    "S": {
+      "item": "arcane_artifacts:silver_ingot"
     },
     "A": {
       "item": "arcane_artifacts:amethyst_dust"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
     }
   },
   "result": {

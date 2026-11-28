@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:undead",
+    "minecraft:vex",
+    "minecraft:enderman",
+    "minecraft:endermite",
+    "minecraft:shulker",
+    "minecraft:ghast",
+    "arcane_artifacts:restless",
+    "arcane_artifacts:soul_eater",
+    "arcane_artifacts:mourner",
+    "arcane_artifacts:chain_ghost",
+    "arcane_artifacts:jailer",
+    "arcane_artifacts:imprisoned_king",
+    "arcane_artifacts:echo",
+    "arcane_artifacts:watcher"
+  ]
+}

@@ -2,10 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "LLL",
+    "SSS",
     "LAL"
   ],
   "key": {
+    "S": {
+      "item": "arcane_artifacts:silver_ingot"
+    },
     "L": {
       "item": "minecraft:leather"
     },

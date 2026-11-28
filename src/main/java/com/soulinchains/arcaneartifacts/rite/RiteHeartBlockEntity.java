@@ -440,7 +440,8 @@ public class RiteHeartBlockEntity extends BlockEntity {
         for (int i = 0; i < participants.size(); i++) {
             roles.put(participants.get(i).getUUID(), assigned.get(i));
         }
-        quality = RiteQuality.start(scanned, m) + gearBonus(players);
+        quality = RiteQuality.start(scanned, m) + gearBonus(players)
+                + com.soulinchains.arcaneartifacts.silver.Silver.conductivity(server, worldPosition, scanned.half());
         int seconds = called.channelSeconds() > 0 ? called.channelSeconds() : Config.RITE_CHANNEL_SECONDS.get();
         duration = seconds * 20 + m.extraChannelTicks();
         timer = 0;

@@ -61,6 +61,19 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).noLootTable().sound(SoundType.DEEPSLATE)
                     .isValidSpawn((s, l, p, e) -> false));
     public static final DeferredBlock<com.soulinchains.arcaneartifacts.astral.AstralSnowBlock> ASTRAL_SNOW = BLOCKS.register("astral_snow", com.soulinchains.arcaneartifacts.astral.AstralSnowBlock::new);
+    // silver (1.46)
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> SILVER_ORE = BLOCKS.registerSimpleBlock("silver_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(3.0f, 3.0f).sound(SoundType.STONE));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> DEEPSLATE_SILVER_ORE = BLOCKS.registerSimpleBlock("deepslate_silver_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).requiresCorrectToolForDrops().strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> RAW_SILVER_BLOCK = BLOCKS.registerSimpleBlock("raw_silver_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0f, 6.0f));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> SILVER_BLOCK = BLOCKS.registerSimpleBlock("silver_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL));
+    public static final DeferredBlock<com.soulinchains.arcaneartifacts.silver.TanningVatBlock> TANNING_VAT = BLOCKS.register("tanning_vat", com.soulinchains.arcaneartifacts.silver.TanningVatBlock::new);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.soulinchains.arcaneartifacts.silver.TanningVatBlockEntity>> TANNING_VAT_ENTITY =
+            BLOCK_ENTITIES.register("tanning_vat", () -> BlockEntityType.Builder.of(com.soulinchains.arcaneartifacts.silver.TanningVatBlockEntity::new, TANNING_VAT.get()).build(null));
+
     // the Thicket Lights (1.44)
     public static final DeferredBlock<com.soulinchains.arcaneartifacts.grove.LightJarBlock> LIGHT_JAR = BLOCKS.register("light_jar", com.soulinchains.arcaneartifacts.grove.LightJarBlock::new);
     public static final DeferredBlock<com.soulinchains.arcaneartifacts.grove.LightCageBlock> LIGHT_CAGE = BLOCKS.register("light_cage", com.soulinchains.arcaneartifacts.grove.LightCageBlock::new);

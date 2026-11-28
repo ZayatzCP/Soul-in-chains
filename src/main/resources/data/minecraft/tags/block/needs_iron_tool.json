@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "arcane_artifacts:rose_gold_block"
+    "arcane_artifacts:rose_gold_block",
+    "arcane_artifacts:silver_ore",
+    "arcane_artifacts:deepslate_silver_ore",
+    "arcane_artifacts:silver_block",
+    "arcane_artifacts:raw_silver_block"
   ]
 }

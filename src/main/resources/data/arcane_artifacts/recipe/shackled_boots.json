@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "category": "misc",
   "pattern": [
     "C C",
-    "L L",
+    "K K",
     "I I"
   ],
   "key": {
     "C": {
       "item": "minecraft:chain"
     },
-    "L": {
-      "item": "minecraft:leather"
+    "K": {
+      "item": "arcane_artifacts:deadskin"
     },
     "I": {
       "item": "minecraft:iron_ingot"

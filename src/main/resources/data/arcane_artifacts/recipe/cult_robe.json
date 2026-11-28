@@ -3,12 +3,15 @@
   "category": "misc",
   "pattern": [
     "W W",
-    "WRW",
+    "NRN",
     "WWW"
   ],
   "key": {
     "W": {
       "item": "minecraft:black_wool"
+    },
+    "N": {
+      "item": "arcane_artifacts:silver_ingot"
     },
     "R": {
       "item": "minecraft:red_dye"

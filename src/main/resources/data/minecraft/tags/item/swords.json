@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "arcane_artifacts:chain_sickle",
-    "arcane_artifacts:ritual_dagger"
+    "arcane_artifacts:ritual_dagger",
+    "arcane_artifacts:silver_sword",
+    "arcane_artifacts:silver_dagger"
   ]
 }

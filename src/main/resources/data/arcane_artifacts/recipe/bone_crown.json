@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "category": "misc",
   "pattern": [
     "BGB",
-    "B B"
+    "ICI"
   ],
   "key": {
     "B": {
@@ -11,6 +11,12 @@
     },
     "G": {
       "item": "ars_nouveau:source_gem"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chain"
     }
   },
   "result": {

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/template_cauldron_full",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "side": "arcane_artifacts:block/tanning_vat_side",
+    "top": "arcane_artifacts:block/tanning_vat_top",
+    "bottom": "arcane_artifacts:block/tanning_vat_bottom",
+    "inside": "arcane_artifacts:block/tanning_vat_inner",
+    "particle": "arcane_artifacts:block/tanning_vat_side",
+    "content": "arcane_artifacts:block/tanning_vat_water"
+  }
+}

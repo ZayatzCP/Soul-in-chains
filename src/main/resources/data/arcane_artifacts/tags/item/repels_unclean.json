@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "arcane_artifacts:silver_ingot",
+    "arcane_artifacts:silver_block",
+    "#c:ingots/silver"
+  ]
+}

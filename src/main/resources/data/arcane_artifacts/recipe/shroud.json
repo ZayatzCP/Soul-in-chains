@@ -1,14 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "category": "misc",
   "pattern": [
-    "WPW",
-    "WSW",
-    "W W"
+    "KPK",
+    "KSK",
+    "K K"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:black_wool"
+    "K": {
+      "item": "arcane_artifacts:deadskin"
     },
     "P": {
       "item": "minecraft:phantom_membrane"

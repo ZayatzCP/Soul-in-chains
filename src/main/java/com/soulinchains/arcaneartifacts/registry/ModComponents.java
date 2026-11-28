@@ -9,6 +9,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModComponents {
     public static final DeferredRegister.DataComponents REGISTER = DeferredRegister.createDataComponents(ArcaneArtifacts.MODID);
 
+    /** Silvered on the anvil (1.46): the weapon purifies like silver. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SILVERED =
+            REGISTER.registerComponentType("silvered", b -> b.persistent(com.mojang.serialization.Codec.BOOL)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.BOOL));
+
     /** Battle Rush timings of the Wreath of Manipulation. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RushState>> RUSH_STATE =
             REGISTER.registerComponentType("rush_state", b -> b.persistent(RushState.CODEC).networkSynchronized(RushState.STREAM_CODEC));

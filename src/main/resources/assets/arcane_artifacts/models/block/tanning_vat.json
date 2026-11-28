@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/cauldron",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "arcane_artifacts:block/tanning_vat_side",
+    "top": "arcane_artifacts:block/tanning_vat_top",
+    "bottom": "arcane_artifacts:block/tanning_vat_bottom",
+    "inside": "arcane_artifacts:block/tanning_vat_inner",
+    "particle": "arcane_artifacts:block/tanning_vat_side"
+  }
+}
