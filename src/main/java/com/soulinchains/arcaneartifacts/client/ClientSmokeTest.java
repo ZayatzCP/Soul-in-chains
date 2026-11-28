@@ -471,9 +471,13 @@ public final class ClientSmokeTest {
             }
             return;
         }
-        living.moveTo(STUDIO.getX() + 0.5, STUDIO.getY(), STUDIO.getZ() + 0.5, 180F, 0F);
-        living.setYHeadRot(180F);
-        living.yBodyRot = 180F;
+        // the Drifter turns three-quarters away, so its pack shows
+        float facing = living instanceof com.soulinchains.arcaneartifacts.astral.Drifter ? 35F : 180F;
+        living.moveTo(STUDIO.getX() + 0.5, STUDIO.getY(), STUDIO.getZ() + 0.5, facing, 0F);
+        living.setYHeadRot(facing);
+        living.yBodyRot = facing;
+        living.yBodyRotO = facing;
+        living.yHeadRotO = facing;
         living.setInvulnerable(true);
         if (living instanceof Mob mob) {
             mob.setNoAi(true);
