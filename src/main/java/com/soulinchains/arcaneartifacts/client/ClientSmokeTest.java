@@ -323,6 +323,8 @@ public final class ClientSmokeTest {
     private static final Vec3 BODY = new Vec3(0, 1.4, 0);
     private static final Vec3 T = new Vec3(0, 0, 7);
     private static final Vec3 M = new Vec3(0, 0, 12);
+    /** Where the lineup stands: a snowfield away from the craters. */
+    private static final Vec3 U = new Vec3(80, 0, 0);
 
     private static final List<Scene> SCENES = List.of(
             new Scene("hoard_rings", 12, l -> { fill(32); wings(false, false); }, new Vec3(3.5, 2.6, 6.5), BODY),
@@ -378,7 +380,66 @@ public final class ClientSmokeTest {
             new Scene("cataclysm_low", 14, null, new Vec3(30, 10, -12), M.add(0, 10, 0)),
             new Scene("cataclysm_impact", 9, null, new Vec3(22, 9, -8), M.add(0, 2, 0)),
             new Scene("cataclysm_shockwave", 5, null, new Vec3(22, 12, -10), M.add(0, 1, 0)),
-            new Scene("cataclysm_crater", 40, null, new Vec3(10, 12, 1), M));
+            new Scene("cataclysm_crater", 40, null, new Vec3(10, 12, 1), M),
+            // the latest creatures (1.47-1.49), together, on a snowfield at night lit by hidden lights
+            new Scene("unclean_lineup", 40, ClientSmokeTest::lineup, U.add(-1, 4.5, 17), U.add(-1, 2.2, 0)),
+            new Scene("unclean_close", 10, null, U.add(-4.5, 2.2, 6.5), U.add(-4.5, 1.3, 0)),
+            new Scene("drifter_front", 10, null, U.add(6, 4.2, 10.5), U.add(5, 2.6, 0)),
+            new Scene("drifter_back", 10, null, U.add(10, 6.5, -9), U.add(5, 2.8, 0)),
+            new Scene("unclean_low", 10, null, U.add(1, 0.6, 12), U.add(0, 2.6, 0)));
+
+    private static void lineup(ServerLevel level) {
+        level.setDayTime(18000);
+        BlockPos base = BlockPos.containing(SPELLS.add(U));
+        for (int dx = -18; dx <= 18; dx++) {
+            for (int dz = -18; dz <= 18; dz++) {
+                level.setBlock(base.offset(dx, -1, dz), (dx * 7 + dz * 3) % 11 == 0 ? net.minecraft.world.level.block.Blocks.LIGHT_GRAY_CONCRETE_POWDER.defaultBlockState()
+                        : net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), 2);
+                for (int dy = 0; dy < 14; dy++) {
+                    level.setBlock(base.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+        for (int dx = -12; dx <= 12; dx += 4) {
+            for (int dz = -8; dz <= 12; dz += 4) {
+                for (int dy : new int[]{1, 7}) {
+                    level.setBlock(base.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 15), 2);
+                }
+            }
+        }
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GHOUL.get(), U.add(-8, 0, 1), -10F, true);
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.VAMPIRE.get(), U.add(-5, 0, 0), 5F, false);
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.WEREWOLF.get(), U.add(-1.5, 0, 0.5), -5F, true);
+        net.minecraft.world.entity.LivingEntity drifter = stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.DRIFTER.get(),
+                U.add(5, 0, -1), -15F, false);
+        if (drifter != null) {
+            drifter.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    new ItemStack(com.soulinchains.arcaneartifacts.registry.ModItems.SILVER_SWORD.get()));
+            drifter.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND,
+                    new ItemStack(com.soulinchains.arcaneartifacts.registry.ModItems.CRYSTAL_BALL.get()));
+        }
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static net.minecraft.world.entity.LivingEntity stand(ServerLevel level, EntityType<? extends Mob> type, Vec3 at, float yaw, boolean aggressive) {
+        Mob mob = type.create(level);
+        if (mob == null) {
+            return null;
+        }
+        Vec3 p = SPELLS.add(at);
+        mob.moveTo(p.x, p.y, p.z, yaw, 0F);
+        mob.setYHeadRot(yaw);
+        mob.yBodyRot = yaw;
+        mob.yBodyRotO = yaw;
+        mob.yHeadRotO = yaw;
+        mob.setNoAi(true);
+        mob.setInvulnerable(true);
+        mob.setPersistenceRequired();
+        mob.setAggressive(aggressive);
+        level.addFreshEntity(mob);
+        return mob;
+    }
 
     /** The open field, the caster (a stand-in player who holds the hoard) and a body for the eye (an armour stand). */
     private static void spellStudio(MinecraftServer server) {
