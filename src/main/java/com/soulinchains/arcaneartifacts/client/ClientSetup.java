@@ -67,6 +67,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MudzyaModel.LAYER, MudzyaModel::createLayer);
+        event.registerLayerDefinition(com.soulinchains.arcaneartifacts.client.astral.DrifterModel.LAYER, com.soulinchains.arcaneartifacts.client.astral.DrifterModel::createLayer);
         event.registerLayerDefinition(com.soulinchains.arcaneartifacts.client.catto.CattoModel.LAYER, com.soulinchains.arcaneartifacts.client.catto.CattoModel::createLayer);
         event.registerLayerDefinition(com.soulinchains.arcaneartifacts.client.catto.CattoGearLayer.LAYER, com.soulinchains.arcaneartifacts.client.catto.CattoGearLayer::createLayer);
     }

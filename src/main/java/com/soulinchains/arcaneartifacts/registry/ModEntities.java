@@ -56,7 +56,7 @@ public final class ModEntities {
                     .sized(0.55F, 1.75F).clientTrackingRange(10).build(ArcaneArtifacts.MODID + ":ghoul"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.astral.Drifter>> DRIFTER = REGISTER.register("drifter",
             () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.astral.Drifter::new, MobCategory.MONSTER)
-                    .sized(1.8F, 3.9F).fireImmune().clientTrackingRange(12).build(ArcaneArtifacts.MODID + ":drifter"));
+                    .sized(3.0F, 4.8F).fireImmune().clientTrackingRange(12).build(ArcaneArtifacts.MODID + ":drifter"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.astral.DrifterChunk>> DRIFTER_CHUNK = REGISTER.register("drifter_chunk",
             () -> EntityType.Builder.<com.soulinchains.arcaneartifacts.astral.DrifterChunk>of(com.soulinchains.arcaneartifacts.astral.DrifterChunk::new, MobCategory.MISC)
                     .sized(0.8F, 0.8F).clientTrackingRange(8).updateInterval(2).build(ArcaneArtifacts.MODID + ":drifter_chunk"));
