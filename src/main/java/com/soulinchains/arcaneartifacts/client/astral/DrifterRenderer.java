@@ -32,6 +32,7 @@ public class DrifterRenderer extends MobRenderer<Drifter, DrifterModel> {
         super(context, new DrifterModel(context.bakeLayer(DrifterModel.LAYER)), 2.4F);
         addLayer(new Eyes(this));
         addLayer(new Pack(this, context.getBlockRenderDispatcher()));
+        addLayer(new Held(this, context.getItemInHandRenderer()));
     }
 
     @Override
@@ -55,6 +56,40 @@ public class DrifterRenderer extends MobRenderer<Drifter, DrifterModel> {
         @Override
         public RenderType renderType() {
             return TYPE;
+        }
+    }
+
+    /** What it holds: a wielded weapon in the right hand, the thing it just pulled out of the pack in the left. */
+    static final class Held extends RenderLayer<Drifter, DrifterModel> {
+        private final net.minecraft.client.renderer.ItemInHandRenderer hands;
+
+        Held(RenderLayerParent<Drifter, DrifterModel> parent, net.minecraft.client.renderer.ItemInHandRenderer hands) {
+            super(parent);
+            this.hands = hands;
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, Drifter mob, float limbSwing, float limbSwingAmount,
+                           float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+            hand(pose, buffers, light, mob, mob.getMainHandItem(), getParentModel().rightArm, false);
+            hand(pose, buffers, light, mob, mob.getOffhandItem(), getParentModel().leftArm, true);
+        }
+
+        private void hand(PoseStack pose, MultiBufferSource buffers, int light, Drifter mob, net.minecraft.world.item.ItemStack stack,
+                          net.minecraft.client.model.geom.ModelPart arm, boolean left) {
+            if (stack.isEmpty()) {
+                return;
+            }
+            pose.pushPose();
+            getParentModel().root().translateAndRotate(pose);
+            arm.translateAndRotate(pose);
+            pose.translate(0F, 0.8F, -0.1F);
+            pose.mulPose(Axis.XP.rotationDegrees(-90F));
+            pose.mulPose(Axis.YP.rotationDegrees(180F));
+            pose.scale(1.4F, 1.4F, 1.4F);
+            hands.renderItem(mob, stack, left ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_LEFT_HAND
+                    : net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, left, pose, buffers, light);
+            pose.popPose();
         }
     }
 

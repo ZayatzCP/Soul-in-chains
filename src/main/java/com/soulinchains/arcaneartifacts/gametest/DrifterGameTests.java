@@ -3,6 +3,14 @@ package com.soulinchains.arcaneartifacts.gametest;
 import com.soulinchains.arcaneartifacts.ArcaneArtifacts;
 import com.soulinchains.arcaneartifacts.astral.Drifter;
 import com.soulinchains.arcaneartifacts.astral.DrifterChunk;
+import com.soulinchains.arcaneartifacts.astral.DrifterTricks;
+import com.soulinchains.arcaneartifacts.astral.DrifterTricks.Trick;
+import com.soulinchains.arcaneartifacts.registry.ModItems;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import com.soulinchains.arcaneartifacts.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -74,5 +82,81 @@ public final class DrifterGameTests {
                 "Out of its pack or the Abyss's snow: " + chunk.block());
         chunk.discard();
         helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
+    public static void theDrifterComesWithAStuffedPack(GameTestHelper helper) {
+        Drifter drifter = helper.spawnWithNoFreeWill(ModEntities.DRIFTER.get(), new BlockPos(4, 2, 4));
+        drifter.stockUp();
+        long mine = drifter.pack().stream().filter(st -> !st.isEmpty()
+                && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getNamespace().equals(ArcaneArtifacts.MODID)).count();
+        helper.assertTrue(mine >= 10, "Mostly the mod's things and goods: " + mine);
+        helper.assertTrue(drifter.pack().stream().noneMatch(st -> st.getItem() instanceof net.minecraft.world.item.SpawnEggItem), "No spawn eggs");
+        long before = drifter.pack().stream().filter(st -> !st.isEmpty()).count();
+        drifter.stockUp();
+        helper.assertTrue(drifter.pack().stream().filter(st -> !st.isEmpty()).count() == before, "It stocks up only once");
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
+    public static void everyThingHasItsTrick(GameTestHelper helper) {
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(Items.GOLDEN_APPLE)) == Trick.EAT, "Food is eaten");
+        helper.assertTrue(DrifterTricks.trickFor(PotionContents.createItemStack(Items.POTION, Potions.HEALING)) == Trick.DRINK, "Good potions drunk");
+        helper.assertTrue(DrifterTricks.trickFor(PotionContents.createItemStack(Items.POTION, Potions.HARMING)) == Trick.SPLASH, "Bad ones thrown");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(Items.IRON_SWORD)) == Trick.WIELD, "Weapons wielded");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.MIRROR_SHIELD.get())) == Trick.SHIELD, "Shields raised");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(Items.COBBLESTONE)) == Trick.HURL, "Blocks hurled");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(Items.ENDER_PEARL)) == Trick.BLINK, "Pearls blink");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.REVOLVER.get())) == Trick.GUNSHOT, "Guns fire");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.SOUL_LANTERN.get())) == Trick.SOULS, "Lanterns let souls out");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.CHAIN_SICKLE.get())) == Trick.CHAINS, "Chains bind");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.BOTTLE_OF_SOURCE.get())) == Trick.MEND, "Source mends");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.FLYING_BROOM.get())) == Trick.LEAP, "A broom flies");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(ModItems.HEART_CHARM.get())) == Trick.TRINKET, "Trinkets are worn");
+        helper.assertTrue(DrifterTricks.trickFor(new ItemStack(Items.IRON_INGOT)) == null, "Plain goods are no use in a fight");
+        int tricked = 0;
+        for (var item : DrifterTricks.modGoods()) {
+            if (DrifterTricks.trickFor(new ItemStack(item)) != null) {
+                tricked++;
+            }
+        }
+        helper.assertTrue(tricked >= DrifterTricks.modGoods().size() / 2, "Most things of the mod do something: " + tricked);
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
+    public static void theDrifterUsesWhatItPullsOut(GameTestHelper helper) {
+        Drifter drifter = helper.spawnWithNoFreeWill(ModEntities.DRIFTER.get(), new BlockPos(2, 2, 2));
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(7, 2, 7));
+        drifter.setHealth(100F);
+        ItemStack apple = new ItemStack(Items.GOLDEN_APPLE, 2);
+        helper.assertTrue(DrifterTricks.perform(drifter, apple, cow) == Trick.EAT && drifter.getHealth() > 100F && apple.getCount() == 1,
+                "It eats and heals: " + drifter.getHealth());
+        double fist = drifter.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
+        DrifterTricks.perform(drifter, sword, cow);
+        helper.assertTrue(drifter.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.DIAMOND_SWORD) && !sword.isEmpty(), "It wields the sword and keeps it");
+        helper.assertTrue(drifter.getOffhandItem().is(Items.DIAMOND_SWORD), "And shows what it pulled out");
+        DrifterTricks.perform(drifter, new ItemStack(ModItems.CHAIN_SICKLE.get()), cow);
+        helper.assertTrue(cow.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Chains bind the target");
+        Drifter bare = helper.spawnWithNoFreeWill(ModEntities.DRIFTER.get(), new BlockPos(6, 2, 2));
+        bare.setHealth(100F);
+        drifter.removeAllEffects();
+        drifter.setAbsorptionAmount(0F);
+        float hp = drifter.getHealth();
+        DrifterTricks.perform(drifter, new ItemStack(ModItems.MIRROR_SHIELD.get()), cow);
+        drifter.hurt(helper.getLevel().damageSources().generic(), 10F);
+        bare.hurt(helper.getLevel().damageSources().generic(), 10F);
+        float shieldedLoss = hp - drifter.getHealth();
+        float bareLoss = 100F - bare.getHealth();
+        helper.assertTrue(drifter.shielded() && Math.abs(shieldedLoss - bareLoss * Drifter.SHIELDED) < 0.3F,
+                "A raised shield takes most of a blow: " + shieldedLoss + " of " + bareLoss);
+        drifter.stow(new ItemStack(Items.COOKED_BEEF, 3));
+        drifter.setHealth(50F);
+        helper.assertTrue(drifter.rummage(cow) == Trick.EAT, "Badly hurt, it reaches for food first");
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(drifter.getAttributeValue(Attributes.ATTACK_DAMAGE) > fist, "The sword makes its blows harder");
+            helper.succeed();
+        });
     }
 }

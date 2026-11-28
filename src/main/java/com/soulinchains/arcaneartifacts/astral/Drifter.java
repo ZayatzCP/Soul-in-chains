@@ -17,6 +17,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -64,11 +65,27 @@ public class Drifter extends PathfinderMob {
     private int slamCooldown = SLAM_EVERY / 2;
     private int slamWindup = -1;
     private int throwCooldown = THROW_EVERY;
+    /** The bag of tricks ({@link DrifterTricks}): how often it rummages in its pack in a fight, and how long things last. */
+    public static final int RUMMAGE_EVERY = 100;
+    public static final int WIELD_TICKS = 300;
+    public static final int SHIELD_TICKS = 100;
+    public static final int SHOW_TICKS = 30;
+    /** A raised shield lets through this much of a blow. */
+    public static final float SHIELDED = 0.4F;
+    private boolean stocked;
+    private int rummageCooldown = 40;
+    private int wieldLeft;
+    private int shieldLeft;
+    private int showLeft;
+    private boolean leaping;
+    private boolean leftGround;
 
     public Drifter(EntityType<? extends Drifter> type, Level level) {
         super(type, level);
         xpReward = 120;
         setPersistenceRequired();
+        setDropChance(EquipmentSlot.MAINHAND, 0F);
+        setDropChance(EquipmentSlot.OFFHAND, 0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -204,9 +221,14 @@ public class Drifter extends PathfinderMob {
 
     /** Hurls a block from its pack at {@code target}. */
     public DrifterChunk hurl(LivingEntity target) {
+        return hurl(target, missile());
+    }
+
+    /** Hurls the given block at {@code target}. */
+    public DrifterChunk hurl(LivingEntity target, BlockState block) {
         DrifterChunk chunk = new DrifterChunk(ModEntities.DRIFTER_CHUNK.get(), level());
         chunk.setOwner(this);
-        chunk.setBlock(missile());
+        chunk.setBlock(block);
         Vec3 hand = position().add(0, getBbHeight() * 0.85, 0);
         chunk.setPos(hand.x, hand.y, hand.z);
         double dx = target.getX() - hand.x;
@@ -230,6 +252,10 @@ public class Drifter extends PathfinderMob {
         if (target == null || !target.isAlive()) {
             return;
         }
+        if (--rummageCooldown <= 0) {
+            rummage(target);
+            rummageCooldown = RUMMAGE_EVERY;
+        }
         if (--throwCooldown <= 0) {
             double d = distanceTo(target);
             if (d >= THROW_MIN && d <= THROW_MAX && hasLineOfSight(target)) {
@@ -239,6 +265,113 @@ public class Drifter extends PathfinderMob {
                 throwCooldown = 10;
             }
         }
+    }
+
+    // ------------------------------------------------------------------ the bag of tricks
+
+    /** Fills its pack the first time (only once in its life). */
+    public void stockUp() {
+        if (stocked) {
+            return;
+        }
+        stocked = true;
+        for (ItemStack stack : DrifterTricks.stock(random)) {
+            stow(stack);
+        }
+    }
+
+    public boolean stocked() {
+        return stocked;
+    }
+
+    /** Pulls something out of the pack and uses it: food first when hurt, otherwise whatever comes to hand. */
+    @org.jetbrains.annotations.Nullable
+    public DrifterTricks.Trick rummage(@org.jetbrains.annotations.Nullable LivingEntity target) {
+        java.util.List<Integer> slots = new java.util.ArrayList<>();
+        for (int i = 0; i < PACK; i++) {
+            DrifterTricks.Trick trick = DrifterTricks.trickFor(pack.get(i));
+            if (trick != null) {
+                if (getHealth() < getMaxHealth() * 0.5F && (trick == DrifterTricks.Trick.EAT || trick == DrifterTricks.Trick.DRINK
+                        || trick == DrifterTricks.Trick.MEND)) {
+                    slots.clear();
+                    slots.add(i);
+                    break;
+                }
+                slots.add(i);
+            }
+        }
+        net.minecraft.Util.shuffle(slots, random);
+        for (int i : slots) {
+            DrifterTricks.Trick done = DrifterTricks.perform(this, pack.get(i), target);
+            if (done != null) {
+                if (pack.get(i).isEmpty()) {
+                    pack.set(i, ItemStack.EMPTY);
+                }
+                return done;
+            }
+        }
+        return null;
+    }
+
+    /** Holds a thing up in its left hand for a moment, so one sees what it pulled out. */
+    public void show(ItemStack stack) {
+        setItemSlot(EquipmentSlot.OFFHAND, stack.copyWithCount(1));
+        showLeft = SHOW_TICKS;
+    }
+
+    public void wieldFor(int ticks) {
+        wieldLeft = ticks;
+    }
+
+    public void shieldFor(int ticks) {
+        shieldLeft = ticks;
+    }
+
+    public boolean shielded() {
+        return shieldLeft > 0;
+    }
+
+    /** It flew up (on a broom, in slippers): when it comes down, it slams. */
+    public void slamOnLanding() {
+        leaping = true;
+        leftGround = false;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide || !isAlive()) {
+            return;
+        }
+        if (!stocked) {
+            stockUp();
+        }
+        if (wieldLeft > 0 && --wieldLeft == 0) {
+            setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        }
+        if (shieldLeft > 0) {
+            shieldLeft--;
+        }
+        if (showLeft > 0 && --showLeft == 0) {
+            setItemSlot(EquipmentSlot.OFFHAND, shieldLeft > 0 ? getItemBySlot(EquipmentSlot.OFFHAND) : ItemStack.EMPTY);
+        }
+        if (leaping) {
+            if (!onGround()) {
+                leftGround = true;
+            } else if (leftGround) {
+                leaping = false;
+                slam();
+            }
+        }
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (shielded() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)) {
+            amount *= SHIELDED;
+            playSound(SoundEvents.SHIELD_BLOCK, 1.2F, 0.6F);
+        }
+        return super.hurt(source, amount);
     }
 
     boolean slamReady() {
@@ -299,12 +432,14 @@ public class Drifter extends PathfinderMob {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         ContainerHelper.saveAllItems(tag, pack, registryAccess());
+        tag.putBoolean("Stocked", stocked);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         ContainerHelper.loadAllItems(tag, pack, registryAccess());
+        stocked = tag.getBoolean("Stocked");
         if (hasCustomName()) {
             bossBar.setName(getDisplayName());
         }

@@ -22,8 +22,8 @@ public class DrifterModel extends HierarchicalModel<Drifter> {
     private final ModelPart root;
     public final ModelPart body;
     private final ModelPart head;
-    private final ModelPart leftArm;
-    private final ModelPart rightArm;
+    public final ModelPart leftArm;
+    public final ModelPart rightArm;
     private final ModelPart leftLeg;
     private final ModelPart rightLeg;
 

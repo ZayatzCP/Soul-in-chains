@@ -102,20 +102,29 @@ def data():
         return {'type': 'minecraft:item', 'name': name, 'weight': weight,
                 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}]}
 
-    resources = [item('minecraft:iron_ingot', 4, 10, 20), item('minecraft:gold_ingot', 3, 8, 16), item(f'{NS}:silver_ingot', 3, 8, 16),
-                 item('minecraft:diamond', 1, 3, 8), item('minecraft:emerald', 2, 6, 10), item('minecraft:lapis_lazuli', 6, 16, 14),
-                 item('minecraft:redstone', 6, 16, 14), item('minecraft:amethyst_shard', 4, 12, 12), item('ars_nouveau:source_gem', 4, 12, 14),
-                 item('minecraft:ender_pearl', 1, 4, 8), item('minecraft:echo_shard', 1, 2, 3), item('minecraft:netherite_scrap', 1, 1, 2)]
-    magic = [{'type': 'minecraft:item', 'name': 'minecraft:book', 'weight': 10, 'functions': [{'function': 'minecraft:enchant_randomly'}]},
-             {'type': 'minecraft:item', 'name': 'minecraft:book', 'weight': 6,
-              'functions': [{'function': 'minecraft:enchant_with_levels', 'levels': {'type': 'minecraft:uniform', 'min': 20, 'max': 39},
-                             'options': '#minecraft:on_random_loot'}]},
-             item('minecraft:experience_bottle', 6, 16, 10), item('minecraft:golden_apple', 1, 3, 6),
-             item('minecraft:enchanted_golden_apple', 1, 1, 1), item('minecraft:totem_of_undying', 1, 1, 2),
-             item(f'{NS}:silver_dust', 4, 10, 6), item('minecraft:heart_of_the_sea', 1, 1, 1)]
+    # mostly the mod's own goods, then common riches
+    resources = [item(f'{NS}:silver_ingot', 4, 12, 20), item(f'{NS}:silver_dust', 4, 12, 12), item(f'{NS}:deadskin', 3, 8, 12),
+                 item(f'{NS}:amethyst_dust', 6, 16, 12), item(f'{NS}:rose_gold_ingot', 3, 8, 12), item(f'{NS}:bottle_of_source', 1, 4, 10),
+                 item(f'{NS}:silver_arrow', 8, 24, 8), item(f'{NS}:magic_cartridge', 2, 6, 6), item(f'{NS}:amber', 2, 6, 8),
+                 item(f'{NS}:white_chalk', 2, 6, 5), item(f'{NS}:cinnabar_chalk', 2, 6, 5), item(f'{NS}:amethyst_chalk', 2, 6, 5),
+                 item(f'{NS}:old_parchment', 2, 6, 5), item('ars_nouveau:source_gem', 6, 16, 12),
+                 item('minecraft:diamond', 1, 3, 6), item('minecraft:emerald', 2, 6, 6), item('minecraft:gold_ingot', 3, 8, 6),
+                 item('minecraft:ender_pearl', 1, 4, 4), item('minecraft:echo_shard', 1, 2, 2), item('minecraft:netherite_scrap', 1, 1, 1)]
+    # the "goodies": the mod's trinkets and gear first
+    magic = [item(f'{NS}:{n}', 1, 1, wt) for n, wt in (
+        ('heart_charm', 4), ('diamond_charm', 4), ('club_charm', 4), ('spade_charm', 4), ('ring_of_calm', 3), ('ring_of_reversal', 2),
+        ('amulet_of_opposites', 2), ('crystal_ball', 3), ('mana_goggles', 3), ('soul_lantern', 3), ('bottomless_belt', 2),
+        ('mirror_shield', 2), ('silver_sword', 4), ('silver_dagger', 4), ('chain_sickle', 2), ('spell_staff', 2), ('mystery_hat', 2),
+        ('counterfeit_ring', 3), ('counterfeit_pendant', 3), ('tooth_necklace', 2), ('focusing_gloves', 1), ('wreath_of_manipulation', 1))]
+    magic += [{'type': 'minecraft:item', 'name': 'minecraft:book', 'weight': 6, 'functions': [{'function': 'minecraft:enchant_randomly'}]},
+              {'type': 'minecraft:item', 'name': 'minecraft:book', 'weight': 4,
+               'functions': [{'function': 'minecraft:enchant_with_levels', 'levels': {'type': 'minecraft:uniform', 'min': 20, 'max': 39},
+                              'options': '#minecraft:on_random_loot'}]},
+              item('minecraft:experience_bottle', 6, 16, 5), item('minecraft:enchanted_golden_apple', 1, 1, 1),
+              item('minecraft:totem_of_undying', 1, 1, 2)]
     w(os.path.join(D, 'loot_table', 'entities', 'drifter.json'), {'type': 'minecraft:entity', 'pools': [
         {'rolls': {'type': 'minecraft:uniform', 'min': 6, 'max': 9}, 'entries': resources},
-        {'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 3}, 'entries': magic},
+        {'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 4}, 'entries': magic},
         {'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'value': f'{NS}:blocks/astral_snow'}]}]})
 
 
