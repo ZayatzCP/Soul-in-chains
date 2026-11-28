@@ -17,7 +17,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** The Astral's presences: now and then a Watcher stands on the top of a nearby monolith, facing a traveller. */
+/**
+ * The Astral's presences: now and then a Watcher stands on the top of a nearby monolith, facing a traveller; very rarely the
+ * Drifter wanders out onto the plain.
+ */
 @EventBusSubscriber(modid = ArcaneArtifacts.MODID)
 public final class AstralEvents {
     /** How often a traveller may be watched: checked every {@link #CHECK} ticks with this chance. */
@@ -27,6 +30,12 @@ public final class AstralEvents {
     static final double MIN_DISTANCE = 40;
     static final double MAX_DISTANCE = 140;
     static final int MAX_RISE = 90;
+
+    /** The Drifter: checked for every {@link #DRIFTER_CHECK} ticks a traveller spends here, with this chance; one at a time. */
+    static final int DRIFTER_CHECK = 1200;
+    static final float DRIFTER_CHANCE = 1F / 25F;
+    static final double DRIFTER_MIN = 40;
+    static final double DRIFTER_MAX = 70;
 
     private static final Map<UUID, Watcher> WATCHED = new java.util.HashMap<>();
 
@@ -38,6 +47,9 @@ public final class AstralEvents {
         if (!(event.getEntity() instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel level) || !Astral.isAstral(level)
                 || player.isSpectator() || player.tickCount % CHECK != 0) {
             return;
+        }
+        if (player.tickCount % DRIFTER_CHECK == 0 && level.random.nextFloat() < DRIFTER_CHANCE && drifters(level).isEmpty()) {
+            summonDrifter(level, player);
         }
         Watcher current = WATCHED.get(player.getUUID());
         if (current != null && !current.isRemoved()) {
@@ -78,6 +90,31 @@ public final class AstralEvents {
             }
         }
         return tops.isEmpty() ? null : tops.get(level.random.nextInt(tops.size()));
+    }
+
+    /** The Drifters loaded in the Abyss now. */
+    public static List<? extends Drifter> drifters(ServerLevel level) {
+        return level.getEntities(ModEntities.DRIFTER.get(), d -> d.isAlive());
+    }
+
+    /** Brings the Drifter out onto the plain somewhere 40-70 blocks from the player. */
+    @Nullable
+    public static Drifter summonDrifter(ServerLevel level, Player player) {
+        double angle = level.random.nextDouble() * Math.PI * 2;
+        double distance = DRIFTER_MIN + level.random.nextDouble() * (DRIFTER_MAX - DRIFTER_MIN);
+        int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
+        int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
+        if (!level.isLoaded(new BlockPos(x, Astral.FLOOR, z))) {
+            return null;
+        }
+        BlockPos at = Astral.landing(level, x, z);
+        Drifter drifter = ModEntities.DRIFTER.get().create(level);
+        if (drifter == null) {
+            return null;
+        }
+        drifter.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360F, 0F);
+        level.addFreshEntity(drifter);
+        return drifter;
     }
 
     @Nullable

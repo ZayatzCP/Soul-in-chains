@@ -45,6 +45,21 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.necro.mob.SoulEater>> SOUL_EATER = REGISTER.register("soul_eater",
             () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.necro.mob.SoulEater::new, MobCategory.MONSTER)
                     .sized(0.6F, 2.9F).clientTrackingRange(10).build(ArcaneArtifacts.MODID + ":soul_eater"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.unclean.Vampire>> VAMPIRE = REGISTER.register("vampire",
+            () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.unclean.Vampire::new, MobCategory.MONSTER)
+                    .sized(0.6F, 2.05F).clientTrackingRange(10).build(ArcaneArtifacts.MODID + ":vampire"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.unclean.Werewolf>> WEREWOLF = REGISTER.register("werewolf",
+            () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.unclean.Werewolf::new, MobCategory.MONSTER)
+                    .sized(0.9F, 2.6F).clientTrackingRange(10).build(ArcaneArtifacts.MODID + ":werewolf"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.unclean.Ghoul>> GHOUL = REGISTER.register("ghoul",
+            () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.unclean.Ghoul::new, MobCategory.MONSTER)
+                    .sized(0.55F, 1.75F).clientTrackingRange(10).build(ArcaneArtifacts.MODID + ":ghoul"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.astral.Drifter>> DRIFTER = REGISTER.register("drifter",
+            () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.astral.Drifter::new, MobCategory.MONSTER)
+                    .sized(1.8F, 3.9F).fireImmune().clientTrackingRange(12).build(ArcaneArtifacts.MODID + ":drifter"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.astral.DrifterChunk>> DRIFTER_CHUNK = REGISTER.register("drifter_chunk",
+            () -> EntityType.Builder.<com.soulinchains.arcaneartifacts.astral.DrifterChunk>of(com.soulinchains.arcaneartifacts.astral.DrifterChunk::new, MobCategory.MISC)
+                    .sized(0.8F, 0.8F).clientTrackingRange(8).updateInterval(2).build(ArcaneArtifacts.MODID + ":drifter_chunk"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.soulinchains.arcaneartifacts.necro.mob.Mourner>> MOURNER = REGISTER.register("mourner",
             () -> EntityType.Builder.of(com.soulinchains.arcaneartifacts.necro.mob.Mourner::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build(ArcaneArtifacts.MODID + ":mourner"));

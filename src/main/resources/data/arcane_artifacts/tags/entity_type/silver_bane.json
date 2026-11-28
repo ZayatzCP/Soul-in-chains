@@ -14,6 +14,9 @@
     "arcane_artifacts:jailer",
     "arcane_artifacts:imprisoned_king",
     "arcane_artifacts:echo",
-    "arcane_artifacts:watcher"
+    "arcane_artifacts:watcher",
+    "arcane_artifacts:vampire",
+    "arcane_artifacts:werewolf",
+    "arcane_artifacts:ghoul"
   ]
 }

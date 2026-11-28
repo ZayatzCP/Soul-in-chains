@@ -47,6 +47,10 @@ public final class ModCreativeTab {
                 output.accept(ModItems.RESTLESS_SPAWN_EGG.get());
                 output.accept(ModItems.SOUL_EATER_SPAWN_EGG.get());
                 output.accept(ModItems.MOURNER_SPAWN_EGG.get());
+                output.accept(ModItems.VAMPIRE_SPAWN_EGG.get());
+                output.accept(ModItems.WEREWOLF_SPAWN_EGG.get());
+                output.accept(ModItems.GHOUL_SPAWN_EGG.get());
+                output.accept(ModItems.DRIFTER_SPAWN_EGG.get());
                 output.accept(ModItems.CHAIN_GHOST_SPAWN_EGG.get());
                 output.accept(ModItems.JAILER_SPAWN_EGG.get());
                 output.accept(ModItems.IMPRISONED_KING_SPAWN_EGG.get());

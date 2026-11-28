@@ -2169,5 +2169,14 @@
   "arcane_artifacts.lore.silver_arrow": "Shot into a zombie, it brings relief. The final kind.",
   "arcane_artifacts.tanning_vat.status": "Water: %s · rotten flesh: %s · bone meal: %s · ready: %s",
   "arcane_artifacts.tanning_vat.yes": "yes",
-  "arcane_artifacts.tanning_vat.no": "no"
+  "arcane_artifacts.tanning_vat.no": "no",
+  "entity.arcane_artifacts.vampire": "Vampire",
+  "entity.arcane_artifacts.werewolf": "Werewolf",
+  "entity.arcane_artifacts.ghoul": "Ghoul",
+  "item.arcane_artifacts.vampire_spawn_egg": "Vampire Spawn Egg",
+  "item.arcane_artifacts.werewolf_spawn_egg": "Werewolf Spawn Egg",
+  "item.arcane_artifacts.ghoul_spawn_egg": "Ghoul Spawn Egg",
+  "entity.arcane_artifacts.drifter": "The Drifter",
+  "entity.arcane_artifacts.drifter_chunk": "Hurled Block",
+  "item.arcane_artifacts.drifter_spawn_egg": "Drifter Spawn Egg"
 }

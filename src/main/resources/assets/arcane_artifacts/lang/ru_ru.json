@@ -2169,5 +2169,14 @@
   "arcane_artifacts.lore.silver_arrow": "Выпущенная в зомби, она приносит ему облегчение. Окончательное.",
   "arcane_artifacts.tanning_vat.status": "Вода: %s · гнилая плоть: %s · костная мука: %s · готово: %s",
   "arcane_artifacts.tanning_vat.yes": "есть",
-  "arcane_artifacts.tanning_vat.no": "нет"
+  "arcane_artifacts.tanning_vat.no": "нет",
+  "entity.arcane_artifacts.vampire": "Упырь",
+  "entity.arcane_artifacts.werewolf": "Оборотень",
+  "entity.arcane_artifacts.ghoul": "Гуль",
+  "item.arcane_artifacts.vampire_spawn_egg": "Яйцо призыва упыря",
+  "item.arcane_artifacts.werewolf_spawn_egg": "Яйцо призыва оборотня",
+  "item.arcane_artifacts.ghoul_spawn_egg": "Яйцо призыва гуля",
+  "entity.arcane_artifacts.drifter": "Сборщик",
+  "entity.arcane_artifacts.drifter_chunk": "Брошенный блок",
+  "item.arcane_artifacts.drifter_spawn_egg": "Яйцо призыва Сборщика"
 }

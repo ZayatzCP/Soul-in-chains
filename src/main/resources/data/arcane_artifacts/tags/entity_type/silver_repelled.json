@@ -11,6 +11,9 @@
     "arcane_artifacts:soul_eater",
     "arcane_artifacts:mourner",
     "arcane_artifacts:chain_ghost",
-    "arcane_artifacts:echo"
+    "arcane_artifacts:echo",
+    "arcane_artifacts:vampire",
+    "arcane_artifacts:werewolf",
+    "arcane_artifacts:ghoul"
   ]
 }

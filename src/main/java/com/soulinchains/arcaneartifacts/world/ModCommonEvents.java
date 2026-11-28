@@ -27,6 +27,10 @@ public final class ModCommonEvents {
         event.put(ModEntities.THICKET_LIGHT.get(), com.soulinchains.arcaneartifacts.grove.ThicketLight.createAttributes().build());
         event.put(ModEntities.RESTLESS.get(), com.soulinchains.arcaneartifacts.necro.mob.Restless.createAttributes().build());
         event.put(ModEntities.SOUL_EATER.get(), com.soulinchains.arcaneartifacts.necro.mob.SoulEater.createAttributes().build());
+        event.put(ModEntities.DRIFTER.get(), com.soulinchains.arcaneartifacts.astral.Drifter.createAttributes().build());
+        event.put(ModEntities.VAMPIRE.get(), com.soulinchains.arcaneartifacts.unclean.Vampire.createAttributes().build());
+        event.put(ModEntities.WEREWOLF.get(), com.soulinchains.arcaneartifacts.unclean.Werewolf.createAttributes().build());
+        event.put(ModEntities.GHOUL.get(), com.soulinchains.arcaneartifacts.unclean.Ghoul.createAttributes().build());
         event.put(ModEntities.MOURNER.get(), com.soulinchains.arcaneartifacts.necro.mob.Mourner.createAttributes().build());
         event.put(ModEntities.CHAIN_GHOST.get(), com.soulinchains.arcaneartifacts.necro.mob.ChainGhost.createAttributes().build());
         event.put(ModEntities.JAILER.get(), com.soulinchains.arcaneartifacts.necro.mob.Jailer.createAttributes().build());
@@ -55,6 +59,12 @@ public final class ModCommonEvents {
                 Mudzya::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.THICKET_LIGHT.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.soulinchains.arcaneartifacts.grove.ThicketLight::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.VAMPIRE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.monster.Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.WEREWOLF.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.soulinchains.arcaneartifacts.unclean.Werewolf::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.GHOUL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.soulinchains.arcaneartifacts.unclean.Ghoul::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     @SubscribeEvent

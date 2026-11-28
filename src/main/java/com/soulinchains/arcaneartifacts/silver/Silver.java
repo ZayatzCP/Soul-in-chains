@@ -95,6 +95,12 @@ public final class Silver {
         return entity.getType().is(BANE);
     }
 
+    /** Whether silver wounded this creature within the last {@code ticks} ticks (its wounds then do not close). */
+    public static boolean woundedBySilver(LivingEntity entity, int ticks) {
+        var data = entity.getPersistentData();
+        return data.contains(SILVER_HURT) && entity.level().getGameTime() - data.getLong(SILVER_HURT) <= ticks;
+    }
+
     /** Purification: what the blow does to an unclean creature. */
     public static float purified(float amount) {
         return amount * MULTIPLIER + BONUS;
