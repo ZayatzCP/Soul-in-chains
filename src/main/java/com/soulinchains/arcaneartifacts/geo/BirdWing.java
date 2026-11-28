@@ -41,7 +41,7 @@ public final class BirdWing {
 
     /** The feathers of one wing ({@code side} +1 right, -1 left) of a player now. */
     public static List<Feather> wing(Player player, int side) {
-        return wing(player.position(), player.yBodyRot, player.level().getGameTime(), player.getAbilities().flying, side);
+        return wing(player.position(), player.yBodyRot, player.level().getGameTime(), player.isFallFlying() || player.getAbilities().flying, side);
     }
 
     public static List<Feather> wing(Vec3 at, float bodyYaw, double time, boolean flying, int side) {

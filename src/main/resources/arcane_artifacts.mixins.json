@@ -9,7 +9,8 @@
     "OverworldBiomeBuilderMixin",
     "StructureTemplatePoolAccessor",
     "WoodlandMansionPieceMixin",
-    "DisplayAccessor"
+    "DisplayAccessor",
+    "ItemStackElytraMixin"
   ],
   "injectors": {
     "defaultRequire": 1

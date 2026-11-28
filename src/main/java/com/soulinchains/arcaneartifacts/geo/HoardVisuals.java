@@ -75,36 +75,88 @@ public final class HoardVisuals {
 
     // ------------------------------------------------------------------ Stone Wings
 
-    public static boolean wings(Player player) {
-        return player.getPersistentData().getLong(WINGS) > player.level().getGameTime();
+    /** Whether the creature is under Stone Wings (an effect, so the client knows it too and may start the glide). */
+    public static boolean wings(net.minecraft.world.entity.LivingEntity entity) {
+        return entity.hasEffect(com.soulinchains.arcaneartifacts.registry.ModEffects.STONE_WINGS);
     }
 
     public static void grantWings(Player player, int ticks) {
-        player.getPersistentData().putLong(WINGS, player.level().getGameTime() + ticks);
-    }
-
-    public static void wingFlight(ServerPlayer player) {
-        boolean wings = wings(player) && StoneHoard.count(player) >= WING_BLOCKS;
-        boolean granted = player.getPersistentData().getBoolean(WINGS_FLIGHT);
-        if (player.isCreative() || player.isSpectator()) {
+        player.getPersistentData().remove(WINGS);
+        if (ticks <= 0) {
+            player.removeEffect(com.soulinchains.arcaneartifacts.registry.ModEffects.STONE_WINGS);
             return;
         }
-        if (wings && !player.getAbilities().mayfly) {
-            player.getAbilities().mayfly = true;
-            player.getAbilities().setFlyingSpeed(WING_SPEED);
-            player.getPersistentData().putBoolean(WINGS_FLIGHT, true);
-            player.onUpdateAbilities();
-        } else if (!wings && granted) {
-            player.getAbilities().mayfly = false;
-            player.getAbilities().flying = false;
-            player.getAbilities().setFlyingSpeed(NORMAL_SPEED);
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.soulinchains.arcaneartifacts.registry.ModEffects.STONE_WINGS,
+                ticks, 0, false, false, true));
+    }
+
+    /** The longest charge of a wing dash, in ticks (5 seconds), and the smallest that does anything. */
+    public static final int DASH_MAX = 100;
+    public static final int DASH_MIN = 8;
+    private static final String DASH = ArcaneArtifacts.MODID + ":wing_dash";
+
+    public static int dashCharge(Player player) {
+        return player.getPersistentData().getInt(DASH);
+    }
+
+    /**
+     * The glide, as on an elytra (the elytra checks let Stone Wings through, see ItemStackElytraMixin): jump in the air to
+     * spread the wings. The wings fold once the hoard drops below twelve and never let the fall hurt. Gliding, Shift
+     * charges a dash (up to five seconds); let go, and the wings beat once and throw you along your gaze, the harder the
+     * longer you held.
+     */
+    public static void wingFlight(ServerPlayer player) {
+        // the creative-style flight of 1.43-1.45.1, if a player still has it from then
+        if (player.getPersistentData().getBoolean(WINGS_FLIGHT)) {
             player.getPersistentData().remove(WINGS_FLIGHT);
-            player.onUpdateAbilities();
-            player.getPersistentData().remove(WINGS);
+            if (!player.isCreative() && !player.isSpectator()) {
+                player.getAbilities().mayfly = false;
+                player.getAbilities().flying = false;
+                player.getAbilities().setFlyingSpeed(NORMAL_SPEED);
+                player.onUpdateAbilities();
+            }
         }
-        if (wings) {
-            player.fallDistance = 0;
+        if (!wings(player)) {
+            player.getPersistentData().remove(DASH);
+            return;
         }
+        if (StoneHoard.count(player) < WING_BLOCKS) {
+            grantWings(player, 0);
+            return;
+        }
+        player.fallDistance = 0;
+        int charge = dashCharge(player);
+        if (player.isFallFlying() && player.isShiftKeyDown()) {
+            charge = Math.min(DASH_MAX, charge + 1);
+            player.getPersistentData().putInt(DASH, charge);
+            if (charge % 10 == 0) {
+                player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ELYTRA_FLYING,
+                        net.minecraft.sounds.SoundSource.PLAYERS, 0.4F, 0.6F + charge / (float) DASH_MAX);
+            }
+            int bars = charge * 20 / DASH_MAX;
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("arcane_artifacts.stone.dash",
+                    "|".repeat(bars) + ".".repeat(20 - bars), String.format(java.util.Locale.ROOT, "%.1f", charge / 20F)), true);
+        } else {
+            if (charge >= DASH_MIN && player.isFallFlying()) {
+                dash(player, charge);
+            }
+            player.getPersistentData().remove(DASH);
+        }
+    }
+
+    /** The dash: speed along the gaze, from about one and a half to over three blocks a tick. Returns the new motion. */
+    public static Vec3 dash(ServerPlayer player, int charge) {
+        double power = 0.8 + 2.6 * Math.min(1, charge / (double) DASH_MAX);
+        Vec3 look = player.getLookAngle();
+        Vec3 motion = player.getDeltaMovement().scale(0.4).add(look.scale(power));
+        player.setDeltaMovement(motion);
+        player.hurtMarked = true;
+        if (player.level() instanceof ServerLevel level) {
+            level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.PHANTOM_FLAP, net.minecraft.sounds.SoundSource.PLAYERS, 1.5F, 0.6F);
+            level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.STONE_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1F, 0.5F);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, player.getX(), player.getY() + 1, player.getZ(), 16, 0.6, 0.3, 0.6, 0.05);
+        }
+        return motion;
     }
 
     // ------------------------------------------------------------------ the rings

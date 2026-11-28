@@ -179,14 +179,37 @@ public final class GeoGameTests {
     public static void wingsNeedTwelveAndGiveFlight(GameTestHelper helper) {
         FakePlayer player = mage(helper, "flier");
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertTrue(!net.minecraft.world.item.ItemStack.EMPTY.canElytraFly(player), "No glide without wings or an elytra");
         HoardVisuals.grantWings(player, 100);
         HoardVisuals.wingFlight(player);
-        helper.assertTrue(!player.getAbilities().mayfly, "No flight without twelve blocks");
+        helper.assertTrue(!HoardVisuals.wings(player), "The wings fold at once without twelve blocks");
         for (int i = 0; i < 12; i++) {
             StoneHoard.add(player, Blocks.STONE.defaultBlockState());
         }
+        HoardVisuals.grantWings(player, 100);
         HoardVisuals.wingFlight(player);
-        helper.assertTrue(player.getAbilities().mayfly, "Twelve blocks become wings");
+        helper.assertTrue(HoardVisuals.wings(player) && !player.getAbilities().mayfly, "Twelve blocks become wings - to glide, not to hover");
+        helper.assertTrue(net.minecraft.world.item.ItemStack.EMPTY.canElytraFly(player) && net.minecraft.world.item.ItemStack.EMPTY.elytraFlightTick(player, 5),
+                "With wings the bare chest glides like an elytra");
+        // gliding, Shift charges the dash up to five seconds; letting go throws the glider forward
+        player.startFallFlying();
+        player.setShiftKeyDown(true);
+        for (int i = 0; i < 130; i++) {
+            HoardVisuals.wingFlight(player);
+        }
+        helper.assertTrue(HoardVisuals.dashCharge(player) == HoardVisuals.DASH_MAX, "The charge stops at five seconds, " + HoardVisuals.dashCharge(player));
+        player.setDeltaMovement(Vec3.ZERO);
+        player.setShiftKeyDown(false);
+        HoardVisuals.wingFlight(player);
+        helper.assertTrue(player.getDeltaMovement().length() > 3 && HoardVisuals.dashCharge(player) == 0, "A full dash: " + player.getDeltaMovement().length());
+        player.setShiftKeyDown(true);
+        for (int i = 0; i < 4; i++) {
+            HoardVisuals.wingFlight(player);
+        }
+        player.setDeltaMovement(Vec3.ZERO);
+        player.setShiftKeyDown(false);
+        HoardVisuals.wingFlight(player);
+        helper.assertTrue(player.getDeltaMovement().length() < 1e-6, "A tap of Shift is no dash");
         List<com.soulinchains.arcaneartifacts.geo.BirdWing.Feather> right = com.soulinchains.arcaneartifacts.geo.BirdWing.wing(player, 1);
         List<com.soulinchains.arcaneartifacts.geo.BirdWing.Feather> left = com.soulinchains.arcaneartifacts.geo.BirdWing.wing(player, -1);
         helper.assertTrue(right.size() == com.soulinchains.arcaneartifacts.geo.BirdWing.COUNT && left.size() == right.size(), "Two whole wings");
@@ -198,10 +221,9 @@ public final class GeoGameTests {
         }
         double mirror = right.get(10).root().subtract(player.position()).x + left.get(10).root().subtract(player.position()).x;
         helper.assertTrue(Math.abs(mirror) < 1e-6, "The wings mirror each other");
-        helper.assertTrue(player.getAbilities().getFlyingSpeed() > 0.08F, "Wing flight is fast");
         StoneHoard.takeReal(player, 1);
         HoardVisuals.wingFlight(player);
-        helper.assertTrue(!player.getAbilities().mayfly, "Below twelve the wings fold");
+        helper.assertTrue(!HoardVisuals.wings(player), "Below twelve the wings fold");
         StoneHoard.clear(player);
         HoardVisuals.clear(player.getUUID());
         helper.succeed();

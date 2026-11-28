@@ -303,9 +303,6 @@ public final class ClientSmokeTest {
     private static void wings(boolean open, boolean flying) {
         com.soulinchains.arcaneartifacts.geo.HoardVisuals.grantWings(caster, open ? 20 * 60 : 0);
         caster.getAbilities().flying = flying;
-        if (!open) {
-            caster.getPersistentData().remove(ArcaneArtifacts.MODID + ":stone_wings_until");
-        }
     }
 
     private static net.minecraft.world.entity.monster.Husk victim(ServerLevel level, Vec3 at) {

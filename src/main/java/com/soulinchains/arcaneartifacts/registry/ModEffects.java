@@ -74,6 +74,11 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> SPORE_INFECTION = REGISTER.register("spore_infection",
             com.soulinchains.arcaneartifacts.spore.SporeInfectionEffect::new);
 
+    /** Stone Wings (1.45.2): gliding as on an elytra, with no elytra; known to the client, which starts the glide. */
+    public static final DeferredHolder<MobEffect, MobEffect> STONE_WINGS = REGISTER.register("stone_wings",
+            () -> new MobEffect(net.minecraft.world.effect.MobEffectCategory.BENEFICIAL, 0x8A7A66) {
+            });
+
     private ModEffects() {
     }
 }

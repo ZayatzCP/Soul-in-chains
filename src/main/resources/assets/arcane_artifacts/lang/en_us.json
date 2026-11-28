@@ -2099,9 +2099,9 @@
   "ars_nouveau.augment_desc.glyph_myriad_volley_glyph_amplify": "Each block wounds harder.",
   "ars_nouveau.augment_desc.glyph_myriad_volley_glyph_aoe": "Looks for enemies four blocks further.",
   "arcane_artifacts.glyph_name.glyph_stone_wings": "Stone Wings",
-  "arcane_artifacts.glyph_desc.glyph_stone_wings": "The hoard's stone opens behind your back into great wings of long stone feathers: 20 seconds of fast flight.",
-  "arcane_artifacts.glyph_doc.glyph_stone_wings": "How it works: needs 12 blocks in the hoard (they are not spent - they go into the wings and the rings vanish). Two wings of 9 feathers, about 15 blocks of span to each side, slowly beating. Flight as in Creative, but faster; 20 s (+10 per Extend Time), no fall damage. If the hoard drops below 12, the wings fold.",
-  "arcane_artifacts.glyph_joke.glyph_stone_wings": "Tip: \"Birds fly on light bones. I fly on heavy stones. Pip says this is unfair to birds.\" - Hellmerus Morra",
+  "arcane_artifacts.glyph_desc.glyph_stone_wings": "The hoard's stone opens behind your back into a bird's wings: you glide as on an elytra. Gliding, hold Shift - the wings gather a dash (up to 5 seconds); let go, and you are thrown along your gaze.",
+  "arcane_artifacts.glyph_doc.glyph_stone_wings": "How it works: needs 12 blocks in the hoard (they are not spent - they go into the wings). For 20 s (+10 per Extend Time) you have the Stone Wings effect: jump in the air to spread them and glide as on an elytra (no elytra needed; one worn does not wear down). Gliding, holding Shift charges a dash up to 5 s; let go and the wings beat at once and throw you along your gaze: from about 1.5 to 3.5 blocks a tick, the harder the longer you held (under 0.4 s does not count). No fall damage while the wings are open. If the hoard drops below 12, the wings fold.",
+  "arcane_artifacts.glyph_joke.glyph_stone_wings": "Tip: \"Birds do not flap all the time. They glide and wait. I wait too - for Shift to charge.\" - Hellmerus Morra",
   "ars_nouveau.augment_desc.glyph_stone_wings_glyph_extend_time": "Ten seconds more of flight.",
   "ars_nouveau.augment_desc.glyph_stone_wings_glyph_duration_down": "The wings fold sooner.",
   "arcane_artifacts.glyph_name.glyph_cataclysm": "Cataclysm",
@@ -2134,7 +2134,7 @@
   "arcane_artifacts.stone.cage_limit": "%s cages already stand (stone %s/%s)",
   "arcane_artifacts.stone.lances": "Stone Lances: -%s (stone %s/%s)",
   "arcane_artifacts.stone.volley": "Myriad Volley: %s blocks in flight (stone %s/%s)",
-  "arcane_artifacts.stone.wings": "Stone Wings: %s s of flight (stone %s/%s)",
+  "arcane_artifacts.stone.wings": "Stone Wings: %s s - jump in the air to glide (stone %s/%s)",
   "arcane_artifacts.stone.cataclysm": "Cataclysm: -%s (stone %s/%s)",
   "arcane_artifacts.stone.dominion": "Stone Dominion: %s s (stone %s/%s)",
   "entity.arcane_artifacts.thicket_light": "Thicket Light",
@@ -2144,5 +2144,7 @@
   "item.arcane_artifacts.light_jar.desc.1": "A Thicket Light in a glass jar: a lamp of its colour.",
   "item.arcane_artifacts.light_jar.desc.2": "Shift + right-click the jar with an empty hand to let the light out.",
   "arcane_artifacts.lore.light_jar": "\"A light in a jar shines steadily, but it looks at you reproachfully. Pip lets it out for a walk every evening.\" - Druid's Herbarium",
-  "arcane_artifacts.lore.light_cage": "\"Illagers keep lights instead of lanterns. The lights do not approve, and fly off the moment the cage breaks. Not to you - just away from the cage.\" - Druid's Herbarium"
+  "arcane_artifacts.lore.light_cage": "\"Illagers keep lights instead of lanterns. The lights do not approve, and fly off the moment the cage breaks. Not to you - just away from the cage.\" - Druid's Herbarium",
+  "effect.arcane_artifacts.stone_wings": "Stone Wings",
+  "arcane_artifacts.stone.dash": "Dash: [%s] %s s"
 }
