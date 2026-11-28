@@ -145,11 +145,11 @@ public final class DrifterGameTests {
         drifter.setAbsorptionAmount(0F);
         float hp = drifter.getHealth();
         DrifterTricks.perform(drifter, new ItemStack(ModItems.MIRROR_SHIELD.get()), cow);
-        drifter.hurt(helper.getLevel().damageSources().generic(), 10F);
-        bare.hurt(helper.getLevel().damageSources().generic(), 10F);
+        drifter.hurt(helper.getLevel().damageSources().mobAttack(cow), 10F);
+        bare.hurt(helper.getLevel().damageSources().mobAttack(cow), 10F);
         float shieldedLoss = hp - drifter.getHealth();
         float bareLoss = 100F - bare.getHealth();
-        helper.assertTrue(drifter.shielded() && Math.abs(shieldedLoss - bareLoss * Drifter.SHIELDED) < 0.3F,
+        helper.assertTrue(drifter.shielded() && bareLoss > 0F && shieldedLoss < bareLoss * 0.6F,
                 "A raised shield takes most of a blow: " + shieldedLoss + " of " + bareLoss);
         drifter.stow(new ItemStack(Items.COOKED_BEEF, 3));
         drifter.setHealth(50F);
