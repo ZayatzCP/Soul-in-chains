@@ -289,7 +289,7 @@ public final class GeoGameTests {
         FakePlayer player = mage(helper, "heaper");
         double head = player.getY() + player.getBbHeight();
         for (int n : new int[]{1, 8, 32}) {
-            double radius = Math.cbrt(n * 0.131);
+            double radius = Math.cbrt(n * 0.2);
             double top = Double.NEGATIVE_INFINITY;
             for (int i = 0; i < n; i++) {
                 Vec3 at = HoardVisuals.slot(player, i, n);

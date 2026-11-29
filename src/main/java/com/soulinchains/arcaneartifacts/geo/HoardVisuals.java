@@ -38,7 +38,7 @@ public final class HoardVisuals {
     public static final String TAG = "arcane_artifacts.hoard";
     /** At most this many blocks are drawn around a player. */
     static final int SHOWN = 32;
-    static final float SCALE = 0.62F;
+    static final float SCALE = 0.7F;
     /** The wings: built like a bird's (see {@link BirdWing}). */
     /** Flight with the wings is faster than walking flight. */
     static final float WING_SPEED = 0.09F;
@@ -275,33 +275,33 @@ public final class HoardVisuals {
     }
 
     /** How high the bottom of the heap floats over the player's head, and how much flatter than round it is. */
-    static final double HEAP_LIFT = 0.55;
-    static final double HEAP_FLAT = 0.65;
+    static final double HEAP_LIFT = 0.45;
+    static final double HEAP_FLAT = 0.8;
     private static final double GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
     /** The radius of a heap of {@code n} blocks: packed loosely in a flattened ball. */
     static double heapRadius(int n) {
-        return Math.cbrt(Math.max(1, n) * 0.131);
+        return Math.cbrt(Math.max(1, n) * 0.2);
     }
 
     /**
-     * Where block {@code i} of {@code n} floats: a place in a lumpy heap of stone hanging over the player's head. The blocks
-     * fill a flattened ball from the middle outward (so a small hoard is a small, dense heap), the heap turns slowly and
+     * Where block {@code i} of {@code n} floats: a place in a heap of stone hanging over the player's head - a low dome on a
+     * flat bottom, like a pile poured out on the ground, only in the air. The blocks fill it from the middle outward (so a small hoard is a small, dense heap), the heap turns slowly and
      * rises and sinks a little, and every stone keeps a small jitter of its own so the heap never looks laid out.
      */
     public static Vec3 slot(Player player, int i, int n) {
         double time = player.level().getGameTime();
         double radius = heapRadius(n);
         double r = radius * Math.cbrt((i + 0.5) / Math.max(1, n));
-        // a Fibonacci sphere gives every block its own direction, evenly spread
-        double y = 1 - 2 * ((i * 0.618034) % 1.0);
+        // a Fibonacci half-sphere gives every block its own direction, evenly spread: a dome on a flat bottom
+        double y = (i * 0.618034) % 1.0;
         double ring = Math.sqrt(Math.max(0, 1 - y * y));
         double angle = i * GOLDEN + time * 0.012;
         double jitter = Math.sin(time * 0.06 + i * 1.7) * 0.05;
         double x = Math.cos(angle) * ring * (r + jitter);
         double z = Math.sin(angle) * ring * (r + jitter);
         double up = y * r * HEAP_FLAT;
-        double base = player.getBbHeight() + HEAP_LIFT + radius * HEAP_FLAT + Math.sin(time * 0.05) * 0.08;
+        double base = player.getBbHeight() + HEAP_LIFT + Math.sin(time * 0.05) * 0.08;
         return player.position().add(x, base + up, z);
     }
 
