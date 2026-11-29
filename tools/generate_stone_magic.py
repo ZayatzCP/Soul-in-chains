@@ -56,6 +56,19 @@ ICONS = {
         '############',
         '#vvvvvvvvvv#',
         '############']),
+    'stone_shield': (EARTH, [
+        '....####....',
+        '..##gggg##..',
+        '.#gg#gg#gg#.',
+        '.#g#vvvv#g#.',
+        '#gg#vttv#gg#',
+        '#g#vttttv#g#',
+        '#g#vttttv#g#',
+        '#gg#vttv#gg#',
+        '.#g#vvvv#g#.',
+        '.#gg#gg#gg#.',
+        '..##gggg##..',
+        '....####....']),
     'myriad_volley': (ARCANE, [
         '.........##.',
         '......t.#gg#',
@@ -114,6 +127,7 @@ RECIPES = {
     'earthen_surge': (55, ['ars_nouveau:earth_essence', 'minecraft:iron_shovel', 'minecraft:cobblestone', 'minecraft:dirt', 'minecraft:gravel']),
     'stone_cage': (160, ['ars_nouveau:earth_essence', 'minecraft:iron_bars', 'minecraft:iron_bars', 'minecraft:stone_bricks', 'arcane_artifacts:rose_gold_ingot']),
     'stone_lances': (160, ['ars_nouveau:earth_essence', 'minecraft:pointed_dripstone', 'minecraft:pointed_dripstone', 'minecraft:pointed_dripstone', 'minecraft:iron_sword', 'arcane_artifacts:rose_gold_ingot']),
+    'stone_shield': (160, ['ars_nouveau:abjuration_essence', 'ars_nouveau:earth_essence', 'minecraft:shield', 'minecraft:cobblestone', 'minecraft:cobblestone', 'arcane_artifacts:rose_gold_ingot']),
     'myriad_volley': (160, ['ars_nouveau:manipulation_essence', 'minecraft:dispenser', 'minecraft:cobblestone', 'minecraft:cobblestone', 'minecraft:arrow', 'arcane_artifacts:rose_gold_ingot']),
     'stone_wings': (350, ['ars_nouveau:air_essence', 'ars_nouveau:manipulation_essence', 'minecraft:phantom_membrane', 'minecraft:phantom_membrane', 'minecraft:feather', 'arcane_artifacts:rose_gold_block']),
     'cataclysm': (350, ['ars_nouveau:fire_essence', 'ars_nouveau:earth_essence', 'minecraft:heavy_core', 'minecraft:fire_charge', 'minecraft:obsidian', 'arcane_artifacts:rose_gold_block']),
@@ -152,7 +166,7 @@ def main():
             {'id': 'break', 'any_of': [{'trigger': f'{NS}:spell_effect', 'glyph': 'ars_nouveau:glyph_break', 'block': '*'}]},
             {'id': 'launch', 'any_of': [{'trigger': f'{NS}:spell_effect', 'glyph': 'ars_nouveau:glyph_launch', 'entity': '*'}]},
             {'id': 'dripstone', 'any_of': [{'trigger': f'{NS}:observe', 'item': 'minecraft:pointed_dripstone'}]}],
-        'unlocks': [f'{NS}:glyph_earthen_surge', f'{NS}:glyph_stone_cage', f'{NS}:glyph_stone_lances']})
+        'unlocks': [f'{NS}:glyph_earthen_surge', f'{NS}:glyph_stone_cage', f'{NS}:glyph_stone_lances', f'{NS}:glyph_stone_shield']})
     # the Mage of Mysteries: Gravity of Stone, after Singularity
     w(os.path.join(D, 'arcane_research', 'gravity_of_stone.json'), {
         'category': 'spatial', 'icon': 'minecraft:lodestone', 'sort': 65,

@@ -381,6 +381,16 @@ public final class ClientSmokeTest {
             new Scene("cataclysm_impact", 9, null, new Vec3(22, 9, -8), M.add(0, 2, 0)),
             new Scene("cataclysm_shockwave", 5, null, new Vec3(22, 12, -10), M.add(0, 1, 0)),
             new Scene("cataclysm_crater", 40, null, new Vec3(10, 12, 1), M),
+            new Scene("stone_shield", 20, l -> {
+                wings(false, false);
+                fill(32);
+                caster.setYRot(0F);
+                caster.setXRot(0F);
+                caster.setYHeadRot(0F);
+                com.soulinchains.arcaneartifacts.geo.StoneShield.raise(l, caster, 24, 400);
+            }, new Vec3(3.2, 2.4, 6.5), BODY),
+            new Scene("stone_shield_side", 10, null, new Vec3(6, 2, 1.5), BODY),
+            new Scene("stone_shield_back", 10, null, new Vec3(-2.5, 2.6, -4.5), BODY),
             // the latest creatures (1.47-1.49), together, on a snowfield at night lit by hidden lights
             new Scene("unclean_lineup", 40, ClientSmokeTest::lineup, U.add(-0.5, 3.2, 10.5), U.add(-0.5, 2.2, 0)),
             new Scene("unclean_close", 10, null, U.add(-4.8, 1.9, 4.2), U.add(-4.8, 1.3, 0)),

@@ -49,6 +49,7 @@
   "unlocks": [
     "arcane_artifacts:glyph_earthen_surge",
     "arcane_artifacts:glyph_stone_cage",
-    "arcane_artifacts:glyph_stone_lances"
+    "arcane_artifacts:glyph_stone_lances",
+    "arcane_artifacts:glyph_stone_shield"
   ]
 }

@@ -2199,5 +2199,13 @@
   "arcane_artifacts.drifter.trick.gust": "The Drifter pulls out %s - a gust throws you up",
   "arcane_artifacts.drifter.trick.dark": "The Drifter pulls out %s - your sight goes dark",
   "arcane_artifacts.drifter.trick.volley": "The Drifter pulls out %s and pelts you with snow",
-  "arcane_artifacts.drifter.trick.veil": "The Drifter pulls out %s and melts into the mist"
+  "arcane_artifacts.drifter.trick.veil": "The Drifter pulls out %s and melts into the mist",
+  "arcane_artifacts.glyph_name.glyph_stone_shield": "Stone Shield",
+  "arcane_artifacts.glyph_desc.glyph_stone_shield": "Up to 24 blocks of your Stone Hoard gather in front of you into a round spinning shield. It turns by itself to face whoever threatens you and takes blows and shots.",
+  "arcane_artifacts.glyph_doc.glyph_stone_shield": "How it works: the shield is concentric rings of hoard blocks (1, 6, 12...), each ring turning its own way. It stands a block and a half in front of you and turns to the last one who struck you (5 s), else to the nearest creature hunting you (16 blocks), else where you look. A blow or a shot from its side (a cone of about 140 degrees) is cancelled whole and one block of the shield bursts; a close attacker is pushed back a little. Arrows, projectiles and spells flying into the disc crumble. It does not stop the void, /kill or what passes through shields. Needs at least 6 blocks; stands 15 s (+5 per Extend Time); what is left goes back to the hoard. Casting again refreshes the time and tops the blocks up.",
+  "arcane_artifacts.glyph_joke.glyph_stone_shield": "Tip: \"Stone does not dodge. Stone has no need to.\" - Druid's Herbarium",
+  "ars_nouveau.augment_desc.glyph_stone_shield_glyph_amplify": "Eight blocks more in the shield.",
+  "ars_nouveau.augment_desc.glyph_stone_shield_glyph_extend_time": "The shield stands five seconds longer.",
+  "ars_nouveau.augment_desc.glyph_stone_shield_glyph_duration_down": "The shield crumbles sooner.",
+  "arcane_artifacts.stone.shield": "Stone Shield: %s blocks for %s s (stone %s/%s)"
 }

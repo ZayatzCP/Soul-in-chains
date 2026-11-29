@@ -304,6 +304,64 @@ public final class StoneGlyphs {
         }
     }
 
+    /** Stone Shield: a round, spinning shield of hoard stone stands in front of you and turns to face whatever threatens. */
+    public static final class StoneShieldGlyph extends StoneEffect {
+        public static final StoneShieldGlyph INSTANCE = new StoneShieldGlyph();
+        public static final int BASE_TICKS = 300;
+
+        private StoneShieldGlyph() {
+            super("glyph_stone_shield", "Stone Shield");
+        }
+
+        @Override
+        protected void resolve(ServerLevel level, Player player, @Nullable LivingEntity target, @Nullable BlockPos block, Vec3 point, SpellStats stats, SpellContext context) {
+            if (StoneShield.of(player) == null && empty(player, StoneShield.MIN_BLOCKS)) {
+                return;
+            }
+            int count = StoneShield.BLOCKS + 8 * amp(stats);
+            int ticks = Math.max(60, BASE_TICKS + (int) Math.round(stats.getDurationMultiplier() * 100));
+            StoneShield shield = StoneShield.raise(level, player, count, ticks);
+            if (shield != null) {
+                StoneHoard.report(player, "arcane_artifacts.stone.shield", shield.blocks(), ticks / 20);
+            }
+        }
+
+        @Override
+        public int getDefaultManaCost() {
+            return 60;
+        }
+
+        @Override
+        public SpellTier defaultTier() {
+            return SpellTier.TWO;
+        }
+
+        @NotNull
+        @Override
+        public Set<AbstractAugment> getCompatibleAugments() {
+            return augmentSetOf(AugmentAmplify.INSTANCE, AugmentExtendTime.INSTANCE, AugmentDurationDown.INSTANCE);
+        }
+
+        @Override
+        public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+            super.addAugmentDescriptions(map);
+            map.put(AugmentAmplify.INSTANCE, "Eight blocks more in the shield.");
+            map.put(AugmentExtendTime.INSTANCE, "The shield stands five seconds longer.");
+            map.put(AugmentDurationDown.INSTANCE, "The shield falls apart sooner.");
+        }
+
+        @Override
+        public String getBookDescription() {
+            return "Up to 24 blocks of your Stone Hoard gather in front of you into a round spinning shield that turns to face whoever threatens you. "
+                    + "Every blow or shot from its side is stopped and costs it a block. Lasts 15 seconds; what is left goes back to the hoard.";
+        }
+
+        @Override
+        protected @NotNull Set<SpellSchool> getSchools() {
+            return setOf(SpellSchools.ABJURATION, SpellSchools.ELEMENTAL_EARTH);
+        }
+    }
+
     // ------------------------------------------------------------------ Mage of Mysteries
 
     /** Myriad Volley: the whole hoard flies at the enemies around. */

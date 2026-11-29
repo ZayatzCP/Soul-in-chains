@@ -43,6 +43,7 @@ public final class ArcaneGlyphs {
             com.soulinchains.arcaneartifacts.geo.StoneGlyphs.EarthenSurge.INSTANCE,
             com.soulinchains.arcaneartifacts.geo.StoneGlyphs.StoneCage.INSTANCE,
             com.soulinchains.arcaneartifacts.geo.StoneGlyphs.StoneLances.INSTANCE,
+            com.soulinchains.arcaneartifacts.geo.StoneGlyphs.StoneShieldGlyph.INSTANCE,
             com.soulinchains.arcaneartifacts.geo.StoneGlyphs.MyriadVolley.INSTANCE,
             com.soulinchains.arcaneartifacts.geo.StoneGlyphs.StoneWings.INSTANCE,
             com.soulinchains.arcaneartifacts.geo.StoneGlyphs.Cataclysm.INSTANCE,

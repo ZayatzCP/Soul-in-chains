@@ -228,4 +228,56 @@ public final class GeoGameTests {
         HoardVisuals.clear(player.getUUID());
         helper.succeed();
     }
+
+    @GameTest(template = ARENA)
+    public static void theStoneShieldTakesBlowsFromItsSide(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FakePlayer player = mage(helper, "shieldbearer");
+        for (int i = 0; i < 30; i++) {
+            StoneHoard.add(player, Blocks.COBBLESTONE.defaultBlockState());
+        }
+        com.soulinchains.arcaneartifacts.geo.StoneShield shield = com.soulinchains.arcaneartifacts.geo.StoneShield.raise(level, player, 24, 200);
+        helper.assertTrue(shield != null && shield.blocks() == 24 && StoneHoard.count(player) == 6, "The shield takes 24 blocks from the hoard");
+        helper.assertTrue(shield.covers(player, player.position().add(shield.facing().scale(3))), "It covers its own side");
+        helper.assertTrue(!shield.covers(player, player.position().subtract(shield.facing().scale(3))), "But not the back");
+        helper.assertTrue(shield.absorb(null) && shield.blocks() == 23, "A blow costs it a block");
+        helper.assertTrue(com.soulinchains.arcaneartifacts.geo.StoneShield.raise(level, player, 24, 200) == shield && shield.blocks() == 24,
+                "Cast again, it tops itself up");
+        shield.cancelled();
+        helper.assertTrue(com.soulinchains.arcaneartifacts.geo.StoneShield.of(player) == null && StoneHoard.count(player) == 29,
+                "When it falls, what is left goes back: " + StoneHoard.count(player));
+        StoneHoard.clear(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 80)
+    public static void theStoneShieldTurnsToTheThreatAndStopsShots(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FakePlayer player = mage(helper, "turner");
+        BlockPos at = helper.absolutePos(new BlockPos(4, 2, 4));
+        player.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0F, 0F);
+        for (int i = 0; i < 30; i++) {
+            StoneHoard.add(player, Blocks.COBBLESTONE.defaultBlockState());
+        }
+        com.soulinchains.arcaneartifacts.geo.StoneShield shield = com.soulinchains.arcaneartifacts.geo.StoneShield.raise(level, player, 24, 400);
+        Zombie hunter = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
+        hunter.setTarget(player);
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(shield.facing().z < -0.8, "It swings round to the hunter: " + shield.facing());
+            int before = shield.blocks();
+            Vec3 front = player.position().add(0, 1, 0).add(shield.facing().scale(1.8));
+            var arrow = EntityType.ARROW.create(level);
+            arrow.moveTo(front.x, front.y, front.z);
+            arrow.setDeltaMovement(shield.facing().scale(-0.2));
+            arrow.setNoGravity(true);
+            level.addFreshEntity(arrow);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(arrow.isRemoved() && shield.blocks() == before - 1, "The shot crumbles against it: " + shield.blocks());
+                shield.cancelled();
+                hunter.discard();
+                StoneHoard.clear(player);
+                helper.succeed();
+            });
+        });
+    }
 }
