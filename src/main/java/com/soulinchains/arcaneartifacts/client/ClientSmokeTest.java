@@ -325,6 +325,8 @@ public final class ClientSmokeTest {
     private static final Vec3 M = new Vec3(0, 0, 12);
     /** Where the lineup stands: a snowfield away from the craters. */
     private static final Vec3 U = new Vec3(80, 0, 0);
+    /** Where the mage stands with the Stone Shield. */
+    private static final Vec3 SH = U.add(-3, 0, 7);
 
     private static final List<Scene> SCENES = List.of(
             new Scene("hoard_rings", 12, l -> { fill(32); wings(false, false); }, new Vec3(3.5, 2.6, 6.5), BODY),
@@ -381,22 +383,30 @@ public final class ClientSmokeTest {
             new Scene("cataclysm_impact", 9, null, new Vec3(22, 9, -8), M.add(0, 2, 0)),
             new Scene("cataclysm_shockwave", 5, null, new Vec3(22, 12, -10), M.add(0, 1, 0)),
             new Scene("cataclysm_crater", 40, null, new Vec3(10, 12, 1), M),
-            new Scene("stone_shield", 20, l -> {
-                wings(false, false);
-                fill(32);
-                caster.setYRot(0F);
-                caster.setXRot(0F);
-                caster.setYHeadRot(0F);
-                com.soulinchains.arcaneartifacts.geo.StoneShield.raise(l, caster, 24, 400);
-            }, new Vec3(3.2, 2.4, 6.5), BODY),
-            new Scene("stone_shield_side", 10, null, new Vec3(6, 2, 1.5), BODY),
-            new Scene("stone_shield_back", 10, null, new Vec3(-2.5, 2.6, -4.5), BODY),
             // the latest creatures (1.47-1.49), together, on a snowfield at night lit by hidden lights
             new Scene("unclean_lineup", 40, ClientSmokeTest::lineup, U.add(-0.5, 3.2, 10.5), U.add(-0.5, 2.2, 0)),
             new Scene("unclean_close", 10, null, U.add(-4.8, 1.9, 4.2), U.add(-4.8, 1.3, 0)),
             new Scene("drifter_front", 10, null, U.add(5.5, 3.4, 6.5), U.add(5, 2.5, -1)),
             new Scene("drifter_back", 10, null, U.add(9, 5, -6.5), U.add(5, 2.6, -1)),
-            new Scene("unclean_low", 10, null, U.add(0.5, 0.5, 8), U.add(0, 2.6, 0)));
+            new Scene("unclean_low", 10, null, U.add(0.5, 0.5, 8), U.add(0, 2.6, 0)),
+            // the Stone Shield, on the clean snowfield: the mage stands in front of the lineup, facing away from it
+            new Scene("stone_shield", 24, ClientSmokeTest::shieldUp, SH.add(2.2, 2.2, 6.5), SH.add(0, 1.3, 1.6)),
+            new Scene("stone_shield_side", 12, null, SH.add(5.5, 1.8, 1.8), SH.add(0, 1.2, 1.2)),
+            new Scene("stone_shield_back", 12, null, SH.add(-2.2, 2.6, -4), SH.add(0, 1.2, 1.6)));
+
+    private static void shieldUp(ServerLevel level) {
+        wings(false, false);
+        fill(32);
+        Vec3 at = SPELLS.add(SH);
+        caster.moveTo(at.x, at.y, at.z, 0F, 0F);
+        caster.setYHeadRot(0F);
+        if (body != null) {
+            body.moveTo(at.x, at.y, at.z, 0F, 0F);
+            body.setYHeadRot(0F);
+            body.yBodyRot = 0F;
+        }
+        com.soulinchains.arcaneartifacts.geo.StoneShield.raise(level, caster, 24, 600);
+    }
 
     private static void lineup(ServerLevel level) {
         level.setDayTime(18000);
