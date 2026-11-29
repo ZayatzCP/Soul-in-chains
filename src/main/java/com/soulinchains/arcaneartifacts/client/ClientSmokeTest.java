@@ -382,18 +382,18 @@ public final class ClientSmokeTest {
             new Scene("cataclysm_shockwave", 5, null, new Vec3(22, 12, -10), M.add(0, 1, 0)),
             new Scene("cataclysm_crater", 40, null, new Vec3(10, 12, 1), M),
             // the latest creatures (1.47-1.49), together, on a snowfield at night lit by hidden lights
-            new Scene("unclean_lineup", 40, ClientSmokeTest::lineup, U.add(-1, 4.5, 17), U.add(-1, 2.2, 0)),
-            new Scene("unclean_close", 10, null, U.add(-4.5, 2.2, 6.5), U.add(-4.5, 1.3, 0)),
-            new Scene("drifter_front", 10, null, U.add(6, 4.2, 10.5), U.add(5, 2.6, 0)),
-            new Scene("drifter_back", 10, null, U.add(10, 6.5, -9), U.add(5, 2.8, 0)),
-            new Scene("unclean_low", 10, null, U.add(1, 0.6, 12), U.add(0, 2.6, 0)));
+            new Scene("unclean_lineup", 40, ClientSmokeTest::lineup, U.add(-0.5, 3.2, 10.5), U.add(-0.5, 2.2, 0)),
+            new Scene("unclean_close", 10, null, U.add(-4.8, 1.9, 4.2), U.add(-4.8, 1.3, 0)),
+            new Scene("drifter_front", 10, null, U.add(5.5, 3.4, 6.5), U.add(5, 2.5, -1)),
+            new Scene("drifter_back", 10, null, U.add(9, 5, -6.5), U.add(5, 2.6, -1)),
+            new Scene("unclean_low", 10, null, U.add(0.5, 0.5, 8), U.add(0, 2.6, 0)));
 
     private static void lineup(ServerLevel level) {
         level.setDayTime(18000);
         BlockPos base = BlockPos.containing(SPELLS.add(U));
         for (int dx = -18; dx <= 18; dx++) {
             for (int dz = -18; dz <= 18; dz++) {
-                level.setBlock(base.offset(dx, -1, dz), (dx * 7 + dz * 3) % 11 == 0 ? net.minecraft.world.level.block.Blocks.LIGHT_GRAY_CONCRETE_POWDER.defaultBlockState()
+                level.setBlock(base.offset(dx, -1, dz), (dx * 7 + dz * 3) % 11 == 0 ? net.minecraft.world.level.block.Blocks.WHITE_WOOL.defaultBlockState()
                         : net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), 2);
                 for (int dy = 0; dy < 14; dy++) {
                     level.setBlock(base.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
