@@ -290,7 +290,7 @@ public final class GeoGameTests {
         double head = player.getY() + player.getBbHeight();
         for (int n : new int[]{1, 8, 32}) {
             double radius = Math.cbrt(n * 0.131);
-            double top = 0;
+            double top = Double.NEGATIVE_INFINITY;
             for (int i = 0; i < n; i++) {
                 Vec3 at = HoardVisuals.slot(player, i, n);
                 helper.assertTrue(at.y > head + 0.2, "Every block hangs over the head: " + at.y + " vs " + head);
