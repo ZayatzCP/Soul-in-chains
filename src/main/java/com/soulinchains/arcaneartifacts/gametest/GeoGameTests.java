@@ -264,7 +264,9 @@ public final class GeoGameTests {
         hunter.setTarget(player);
         player.setLastHurtByMob(hunter);
         helper.runAfterDelay(20, () -> {
-            helper.assertTrue(shield.facing().z < -0.8, "It swings round to the one who struck: " + shield.facing());
+            helper.assertTrue(shield.facing().z < -0.8, "It swings round to the one who struck: " + shield.facing()
+                    + " age " + shield.age() + " up " + (com.soulinchains.arcaneartifacts.geo.StoneShield.of(player) != null)
+                    + " threat " + player.getLastHurtByMob() + " me " + player.position() + " alive " + player.isAlive());
             int before = shield.blocks();
             Vec3 front = player.position().add(0, 1, 0).add(shield.facing().scale(1.8));
             var arrow = EntityType.ARROW.create(level);

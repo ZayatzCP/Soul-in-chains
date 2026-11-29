@@ -108,6 +108,11 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
         return blocks.size();
     }
 
+    /** Ticks it has stood. */
+    public int age() {
+        return ticks;
+    }
+
     public Vec3 facing() {
         return facing;
     }
