@@ -283,4 +283,23 @@ public final class GeoGameTests {
             });
         });
     }
+
+    @GameTest(template = ARENA)
+    public static void theHoardHangsAsAHeapOverTheHead(GameTestHelper helper) {
+        FakePlayer player = mage(helper, "heaper");
+        double head = player.getY() + player.getBbHeight();
+        for (int n : new int[]{1, 8, 32}) {
+            double radius = Math.cbrt(n * 0.131);
+            double top = 0;
+            for (int i = 0; i < n; i++) {
+                Vec3 at = HoardVisuals.slot(player, i, n);
+                helper.assertTrue(at.y > head + 0.2, "Every block hangs over the head: " + at.y + " vs " + head);
+                double side = Math.hypot(at.x - player.getX(), at.z - player.getZ());
+                helper.assertTrue(side <= radius + 0.1, "And stays inside the heap: " + side + " > " + radius);
+                top = Math.max(top, at.y);
+            }
+            helper.assertTrue(top - head < 4, "A heap, not a tower: " + (top - head));
+        }
+        helper.succeed();
+    }
 }
