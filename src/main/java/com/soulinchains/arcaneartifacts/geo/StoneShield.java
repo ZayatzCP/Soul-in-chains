@@ -123,6 +123,18 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
         return to.lengthSqr() > 1.0E-6 && to.dot(facing) >= COVER;
     }
 
+    /** How fast the shield swings round, radians per tick. */
+    public static final double TURN = 0.35;
+
+    /** Turns a flat direction toward another by at most {@code step} radians (also when the two are exactly opposite). */
+    static Vec3 turn(Vec3 from, Vec3 to, double step) {
+        double a = Math.atan2(from.z, from.x);
+        double b = Math.atan2(to.z, to.x);
+        double d = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+        double r = a + Math.max(-step, Math.min(step, d == Math.PI || d == -Math.PI ? step : d));
+        return new Vec3(Math.cos(r), 0, Math.sin(r));
+    }
+
     private static Vec3 flat(Vec3 v) {
         Vec3 f = new Vec3(v.x, 0, v.z);
         return f.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : f.normalize();
@@ -248,7 +260,7 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
         }
         Entity threat = threat(player);
         Vec3 want = threat != null ? flat(threat.position().subtract(player.position())) : flat(player.getLookAngle());
-        facing = flat(facing.lerp(want, 0.3));
+        facing = turn(facing, want, TURN);
         stopShots(player);
         draw(player);
         return !over;

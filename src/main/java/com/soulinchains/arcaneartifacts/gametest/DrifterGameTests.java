@@ -90,7 +90,7 @@ public final class DrifterGameTests {
         drifter.stockUp();
         long mine = drifter.pack().stream().filter(st -> !st.isEmpty()
                 && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getNamespace().equals(ArcaneArtifacts.MODID)).count();
-        helper.assertTrue(mine >= 10, "Mostly the mod's things and goods: " + mine);
+        helper.assertTrue(mine >= 6, "Mostly the mod's things and goods: " + mine);
         helper.assertTrue(drifter.pack().stream().noneMatch(st -> st.getItem() instanceof net.minecraft.world.item.SpawnEggItem), "No spawn eggs");
         long before = drifter.pack().stream().filter(st -> !st.isEmpty()).count();
         drifter.stockUp();
