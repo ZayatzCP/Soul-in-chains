@@ -52,7 +52,7 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
     /** How long it remembers who struck last, and how far it looks for hunters. */
     public static final int GRUDGE = 100;
     public static final double WATCH = 16;
-    private static final float CUBE = 0.5F;
+    private static final float CUBE = 0.55F;
     private static final Map<UUID, StoneShield> BY_OWNER = new HashMap<>();
 
     private final ServerLevel level;
@@ -216,14 +216,15 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
         Vector3f y = new Vector3f(0, 1, 0);
         Vector3f x = new Vector3f(y).cross(z).normalize();
         Quaternionf frame = new Quaternionf().setFromNormalized(new Matrix3f(x, y, z));
-        Vector3f center = new Vector3f(0, (float) (player.getBbHeight() * 0.55), 0).add(new Vector3f(z).mul((float) DISTANCE));
+        Vector3f center = new Vector3f(0, (float) (player.getBbHeight() * 0.9), 0).add(new Vector3f(z).mul((float) DISTANCE));
         double time = level.getGameTime();
         for (int i = 0; i < shown.size(); i++) {
             Display.BlockDisplay d = shown.get(i);
             d.setPos(anchor.x, anchor.y, anchor.z);
             Vector3f local = place(i, shown.size(), time);
-            // each stone tumbles a little on its own, so the disc looks heaped, not tiled
-            Quaternionf q = new Quaternionf(frame).rotateZ((float) (time * 0.05 * (i % 2 == 0 ? 1 : -1) + i)).rotateX((float) Math.sin(i * 1.7) * 0.35F);
+            // each stone lies along its ring (the rings read as rings), tilted a little so the disc looks hewn, not tiled
+            float along = (float) Math.atan2(local.y, local.x);
+            Quaternionf q = new Quaternionf(frame).rotateZ(along).rotateX((float) Math.sin(i * 1.7) * 0.18F).rotateY((float) Math.cos(i * 2.3) * 0.18F);
             Vector3f corner = new Vector3f(-CUBE / 2, -CUBE / 2, -CUBE / 2).rotate(q);
             Vector3f at = new Vector3f(local).rotate(frame).add(center).add(corner);
             com.soulinchains.arcaneartifacts.mixin.DisplayAccessor accessor = (com.soulinchains.arcaneartifacts.mixin.DisplayAccessor) d;
@@ -235,7 +236,7 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
 
     /** Projectiles flying into the disc crumble against it. */
     private void stopShots(Player player) {
-        Vec3 center = player.position().add(0, player.getBbHeight() * 0.55, 0).add(facing.scale(DISTANCE));
+        Vec3 center = player.position().add(0, player.getBbHeight() * 0.9, 0).add(facing.scale(DISTANCE));
         double radius = 0.6 + Math.sqrt(blocks.size() / 3.0) * 0.52;
         for (Projectile shot : level.getEntitiesOfClass(Projectile.class, new AABB(center, center).inflate(radius + 1),
                 p -> p.isAlive() && p.getOwner() != player)) {

@@ -390,9 +390,9 @@ public final class ClientSmokeTest {
             new Scene("drifter_back", 10, null, U.add(9, 5, -6.5), U.add(5, 2.6, -1)),
             new Scene("unclean_low", 10, null, U.add(0.5, 0.5, 8), U.add(0, 2.6, 0)),
             // the Stone Shield, on the clean snowfield: the mage stands in front of the lineup, facing away from it
-            new Scene("stone_shield", 24, ClientSmokeTest::shieldUp, SH.add(2.2, 2.2, 6.5), SH.add(0, 1.3, 1.6)),
-            new Scene("stone_shield_side", 12, null, SH.add(5.5, 1.8, 1.8), SH.add(0, 1.2, 1.2)),
-            new Scene("stone_shield_back", 12, null, SH.add(-2.2, 2.6, -4), SH.add(0, 1.2, 1.6)));
+            new Scene("stone_shield", 24, ClientSmokeTest::shieldUp, SH.add(1.4, 2.0, 5.6), SH.add(0, 1.6, 1.6)),
+            new Scene("stone_shield_side", 12, null, SH.add(4.5, 1.9, 2.4), SH.add(0, 1.5, 1.2)),
+            new Scene("stone_shield_back", 12, null, SH.add(-1.8, 2.6, -3.6), SH.add(0, 1.5, 1.6)));
 
     private static void shieldUp(ServerLevel level) {
         wings(false, false);
