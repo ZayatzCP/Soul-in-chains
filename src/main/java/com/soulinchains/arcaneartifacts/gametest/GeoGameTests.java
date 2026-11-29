@@ -262,8 +262,9 @@ public final class GeoGameTests {
         com.soulinchains.arcaneartifacts.geo.StoneShield shield = com.soulinchains.arcaneartifacts.geo.StoneShield.raise(level, player, 24, 400);
         Zombie hunter = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
         hunter.setTarget(player);
+        player.setLastHurtByMob(hunter);
         helper.runAfterDelay(20, () -> {
-            helper.assertTrue(shield.facing().z < -0.8, "It swings round to the hunter: " + shield.facing());
+            helper.assertTrue(shield.facing().z < -0.8, "It swings round to the one who struck: " + shield.facing());
             int before = shield.blocks();
             Vec3 front = player.position().add(0, 1, 0).add(shield.facing().scale(1.8));
             var arrow = EntityType.ARROW.create(level);
