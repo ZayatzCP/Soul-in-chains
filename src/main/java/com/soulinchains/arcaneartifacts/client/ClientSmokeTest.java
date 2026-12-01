@@ -327,6 +327,8 @@ public final class ClientSmokeTest {
     private static final Vec3 U = new Vec3(80, 0, 0);
     /** Where the mage stands with the Stone Shield. */
     private static final Vec3 SH = U.add(-3, 0, 7);
+    /** Where the Cultist's site lies: the Heart of the circle. */
+    private static final Vec3 CU = new Vec3(150, 0, 0);
 
     private static final List<Scene> SCENES = List.of(
             new Scene("hoard_rings", 12, l -> { fill(32); wings(false, false); }, new Vec3(4.5, 3.4, 7.5), new Vec3(0, 2.6, 0)),
@@ -392,7 +394,13 @@ public final class ClientSmokeTest {
             // the Stone Shield, on the clean snowfield: the mage stands in front of the lineup, facing away from it
             new Scene("stone_shield", 24, ClientSmokeTest::shieldUp, SH.add(1.4, 2.0, 5.6), SH.add(0, 1.6, 1.6)),
             new Scene("stone_shield_side", 12, null, SH.add(4.5, 1.9, 2.4), SH.add(0, 1.5, 1.2)),
-            new Scene("stone_shield_back", 12, null, SH.add(-1.8, 2.6, -3.6), SH.add(0, 1.5, 1.6)));
+            new Scene("stone_shield_back", 12, null, SH.add(-1.8, 2.6, -3.6), SH.add(0, 1.5, 1.6)),
+            // the Cultist: a whole chalk site at night, its sigils, the Heart, the Echoes at the boundary, and the class's things
+            new Scene("cult_site", 40, ClientSmokeTest::cultSite, CU.add(13, 14, 15), CU.add(0, 0, 0)),
+            new Scene("cult_top", 12, null, CU.add(0.2, 26, 3), CU.add(0, 0, 0)),
+            new Scene("cult_altar", 12, null, CU.add(3.5, 3.2, 4.5), CU.add(0, 1.6, 0)),
+            new Scene("cult_echoes", 12, null, CU.add(-3, 2.6, -4), CU.add(-3, 1.2, -11)),
+            new Scene("cult_items", 12, null, CU.add(14, 2.2, 8.5), CU.add(14, 1.9, 13)));
 
     private static void shieldUp(ServerLevel level) {
         wings(false, false);
@@ -406,6 +414,151 @@ public final class ClientSmokeTest {
             body.yBodyRot = 0F;
         }
         com.soulinchains.arcaneartifacts.geo.StoneShield.raise(level, caster, 24, 600);
+    }
+
+    private static void cultSite(ServerLevel level) {
+        level.setDayTime(18000);
+        BlockPos heart = BlockPos.containing(SPELLS.add(CU)).below();
+        net.minecraft.world.level.block.state.BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        for (int dx = -20; dx <= 22; dx++) {
+            for (int dz = -20; dz <= 20; dz++) {
+                boolean field = Math.abs(dx) <= 8 && Math.abs(dz) <= 8;
+                level.setBlock(heart.offset(dx, 0, dz), field ? ((dx + dz) % 2 == 0 ? net.minecraft.world.level.block.Blocks.DEEPSLATE_TILES
+                        : net.minecraft.world.level.block.Blocks.POLISHED_DEEPSLATE).defaultBlockState()
+                        : net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                for (int dy = 1; dy < 10; dy++) {
+                    level.setBlock(heart.offset(dx, dy, dz), air, 2);
+                }
+            }
+        }
+        // the amethyst boundary of a 15x15 field (three participants)
+        for (int i = -8; i <= 8; i++) {
+            chalk(level, heart.offset(i, 1, -8), com.soulinchains.arcaneartifacts.rite.ChalkColor.AMETHYST);
+            chalk(level, heart.offset(i, 1, 8), com.soulinchains.arcaneartifacts.rite.ChalkColor.AMETHYST);
+            chalk(level, heart.offset(-8, 1, i), com.soulinchains.arcaneartifacts.rite.ChalkColor.AMETHYST);
+            chalk(level, heart.offset(8, 1, i), com.soulinchains.arcaneartifacts.rite.ChalkColor.AMETHYST);
+        }
+        for (int i = -8; i < 8; i++) {
+            com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock.join(level, heart.offset(i, 1, -8), heart.offset(i + 1, 1, -8));
+            com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock.join(level, heart.offset(i, 1, 8), heart.offset(i + 1, 1, 8));
+            com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock.join(level, heart.offset(-8, 1, i), heart.offset(-8, 1, i + 1));
+            com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock.join(level, heart.offset(8, 1, i), heart.offset(8, 1, i + 1));
+        }
+        // the rite (the Summoning of the Pack) and a modifier in every other place
+        sigil(level, heart.offset(-1, 1, -4), com.soulinchains.arcaneartifacts.rite.Sigil.VRATA);
+        sigil(level, heart.offset(-1, 1, 2), com.soulinchains.arcaneartifacts.rite.Sigil.OGRADA);
+        sigil(level, heart.offset(-4, 1, -1), com.soulinchains.arcaneartifacts.rite.Sigil.UZY);
+        sigil(level, heart.offset(2, 1, -1), com.soulinchains.arcaneartifacts.rite.Sigil.UZY);
+        sigil(level, heart.offset(-4, 1, -4), com.soulinchains.arcaneartifacts.rite.Sigil.SONM);
+        sigil(level, heart.offset(2, 1, -4), com.soulinchains.arcaneartifacts.rite.Sigil.VENEC);
+        sigil(level, heart.offset(-4, 1, 2), com.soulinchains.arcaneartifacts.rite.Sigil.TISH);
+        sigil(level, heart.offset(2, 1, 2), com.soulinchains.arcaneartifacts.rite.Sigil.KROV);
+        sigil(level, heart.offset(-7, 1, -1), com.soulinchains.arcaneartifacts.rite.Sigil.ROG);
+        sigil(level, heart.offset(5, 1, -1), com.soulinchains.arcaneartifacts.rite.Sigil.ZHILA);
+        sigil(level, heart.offset(-1, 1, -7), com.soulinchains.arcaneartifacts.rite.Sigil.VITOK);
+        sigil(level, heart.offset(-1, 1, 5), com.soulinchains.arcaneartifacts.rite.Sigil.KLYATVA);
+        // the altar: the Heart, the pedestal with an offering, the censer hanging over it
+        level.setBlock(heart, com.soulinchains.arcaneartifacts.registry.ModBlocks.RITE_HEART.get().defaultBlockState(), 3);
+        level.setBlock(heart.above(), com.soulinchains.arcaneartifacts.registry.ModBlocks.OFFERING_PEDESTAL.get().defaultBlockState(), 3);
+        level.setBlock(heart.above(5), net.minecraft.world.level.block.Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 2);
+        level.setBlock(heart.above(4), net.minecraft.world.level.block.Blocks.CHAIN.defaultBlockState(), 2);
+        net.minecraft.world.level.block.state.BlockState censer = com.soulinchains.arcaneartifacts.registry.ModBlocks.RITUAL_CENSER.get().defaultBlockState();
+        if (censer.hasProperty(net.minecraft.world.level.block.LanternBlock.HANGING)) {
+            censer = censer.setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true);
+        }
+        level.setBlock(heart.above(3), censer, 3);
+        // candles inside the boundary, soul lanterns in the corners
+        for (int i = -6; i <= 6; i += 3) {
+            for (BlockPos c : new BlockPos[]{heart.offset(i, 1, -7), heart.offset(i, 1, 7), heart.offset(-7, 1, i), heart.offset(7, 1, i)}) {
+                if (level.getBlockState(c).isAir()) {
+                    level.setBlock(c, net.minecraft.world.level.block.Blocks.CANDLE.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 1 + Math.floorMod(c.getX() + c.getZ(), 4))
+                            .setValue(net.minecraft.world.level.block.CandleBlock.LIT, true), 3);
+                }
+            }
+        }
+        for (BlockPos c : new BlockPos[]{heart.offset(-7, 1, -7), heart.offset(7, 1, -7), heart.offset(-7, 1, 7), heart.offset(7, 1, 7)}) {
+            level.setBlock(c, net.minecraft.world.level.block.Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+        }
+        // the Rite Cage, two blocks high, by the east side
+        net.minecraft.world.level.block.state.BlockState cage = com.soulinchains.arcaneartifacts.registry.ModBlocks.RITE_CAGE.get().defaultBlockState();
+        level.setBlock(heart.offset(6, 1, 5), cage.setValue(com.soulinchains.arcaneartifacts.rite.RiteCageBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 3);
+        level.setBlock(heart.offset(6, 2, 5), cage.setValue(com.soulinchains.arcaneartifacts.rite.RiteCageBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
+        // corrupted soil spreading beyond the north boundary
+        for (int dx = -6; dx <= 6; dx++) {
+            for (int dz = -16; dz <= -9; dz++) {
+                if (dx * dx + (dz + 12) * (dz + 12) * 2 < 30 + Math.floorMod(dx * 7 + dz * 3, 9)) {
+                    level.setBlock(heart.offset(dx, 0, dz), com.soulinchains.arcaneartifacts.registry.ModBlocks.CORRUPTED_SOIL.get().defaultBlockState(), 2);
+                }
+            }
+        }
+        // light, out of sight
+        for (int dx = -12; dx <= 20; dx += 4) {
+            for (int dz = -16; dz <= 16; dz += 4) {
+                level.setBlock(heart.offset(dx, 7, dz), net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 13), 2);
+            }
+        }
+        // the Echoes crawling over the north boundary
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.ECHO.get(), CU.add(-4, 0, -11), 10F, true);
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.ECHO.get(), CU.add(-1.5, 0, -12.5), -5F, true);
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.ECHO.get(), CU.add(1.5, 0, -10), -20F, true);
+        // the class's things, laid out to the east
+        net.minecraft.world.item.Item[] things = {com.soulinchains.arcaneartifacts.registry.ModItems.WHITE_CHALK.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.CINNABAR_CHALK.get(), com.soulinchains.arcaneartifacts.registry.ModItems.COAL_CHALK.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.AMETHYST_CHALK.get(), com.soulinchains.arcaneartifacts.registry.ModItems.BONE_CHALK.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.SIGIL_BOOK.get(), com.soulinchains.arcaneartifacts.registry.ModItems.SIGIL_CODEX.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.RITE_CAGE.get(), com.soulinchains.arcaneartifacts.registry.ModItems.CULT_MASK.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.CULT_ROBE.get(), com.soulinchains.arcaneartifacts.registry.ModItems.OFFERING_BELT.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.INSCRIBER_GLOVES.get(), com.soulinchains.arcaneartifacts.registry.ModItems.SILENT_SANDALS.get(),
+                com.soulinchains.arcaneartifacts.registry.ModItems.AMETHYST_DUST.get()};
+        for (int i = 0; i < things.length; i++) {
+            int row = i / 7;
+            int col = i % 7;
+            Vec3 at = SPELLS.add(CU).add(11 + col, 1.4 + (1 - row) * 1.1, 13);
+            level.setBlock(BlockPos.containing(at.x, heart.getY() + 1, at.z), row == 0 ? net.minecraft.world.level.block.Blocks.POLISHED_DEEPSLATE_SLAB.defaultBlockState()
+                    : air, 2);
+            showItem(level, new ItemStack(things[i]), at);
+        }
+    }
+
+    private static void chalk(ServerLevel level, BlockPos at, com.soulinchains.arcaneartifacts.rite.ChalkColor color) {
+        level.setBlock(at, com.soulinchains.arcaneartifacts.registry.ModBlocks.CHALK_MARK.get().defaultBlockState()
+                .setValue(com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock.COLOR, color), 3);
+    }
+
+    /** Draws a sigil in its own colour with its north-west cell at {@code corner}. */
+    private static void sigil(ServerLevel level, BlockPos corner, com.soulinchains.arcaneartifacts.rite.Sigil sigil) {
+        for (int[] line : sigil.lines) {
+            for (int cell : line) {
+                BlockPos p = corner.offset(cell % 3, 0, cell / 3);
+                if (!(level.getBlockState(p).getBlock() instanceof com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock)) {
+                    chalk(level, p, sigil.color);
+                }
+            }
+        }
+        for (int[] line : sigil.lines) {
+            com.soulinchains.arcaneartifacts.rite.ChalkMarkBlock.join(level, corner.offset(line[0] % 3, 0, line[0] / 3), corner.offset(line[1] % 3, 0, line[1] / 3));
+        }
+    }
+
+    /** A floating item turned to the camera. */
+    private static void showItem(ServerLevel level, ItemStack stack, Vec3 at) {
+        net.minecraft.world.entity.Display.ItemDisplay d = EntityType.ITEM_DISPLAY.create(level);
+        if (d == null) {
+            return;
+        }
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.put("item", stack.save(level.registryAccess()));
+        tag.putString("billboard", "vertical");
+        tag.putString("item_display", "gui");
+        tag.put("transformation", com.mojang.math.Transformation.EXTENDED_CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE,
+                new com.mojang.math.Transformation(null, null, new org.joml.Vector3f(0.8F, 0.8F, 0.8F), null)).getOrThrow());
+        d.load(tag);
+        d.setPos(at.x, at.y, at.z);
+        level.addFreshEntity(d);
     }
 
     private static void lineup(ServerLevel level) {
