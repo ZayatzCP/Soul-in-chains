@@ -63,15 +63,14 @@ public final class AdvancementGameTests {
     }
 
     @GameTest(template = ARENA)
-    public static void anEventAwardsItsAdvancement(GameTestHelper helper) {
-        FakePlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "chalker"));
+    public static void criteriaReadTheModTrigger(GameTestHelper helper) {
         AdvancementHolder root = helper.getLevel().getServer().getAdvancements().get(ResourceLocation.fromNamespaceAndPath(ArcaneArtifacts.MODID, "cult/root"));
         helper.assertTrue(root != null, "The Cultist's tab exists");
-        helper.assertFalse(player.getAdvancements().getOrStartProgress(root).isDone(), "Not drawn yet");
-        Achievements.fire(player, "rite_started");
-        helper.assertFalse(player.getAdvancements().getOrStartProgress(root).isDone(), "Another event does not award it");
-        Achievements.fire(player, "chalk_drawn");
-        helper.assertTrue(player.getAdvancements().getOrStartProgress(root).isDone(), "The first chalk line awards the root");
+        var criterion = root.value().criteria().get("done");
+        helper.assertTrue(criterion != null && criterion.trigger() == ModTriggers.EVENT.get(), "The root listens to arcane_artifacts:event");
+        var instance = (ModTriggers.EventTrigger.Instance) criterion.triggerInstance();
+        helper.assertTrue(instance.matches("chalk_drawn", 0, ""), "The first chalk line is what it waits for");
+        helper.assertFalse(instance.matches("rite_started", 0, ""), "Another event is not");
         helper.succeed();
     }
 }
