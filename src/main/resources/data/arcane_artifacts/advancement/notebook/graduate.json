@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/experiment",
+  "display": {
+    "icon": {
+      "id": "minecraft:bookshelf"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.graduate.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.graduate.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "research_completed",
+        "min": 10
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/event_horizon",
+  "display": {
+    "icon": {
+      "id": "minecraft:magma_cream"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.meteor.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.meteor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "glyph_cast",
+        "detail": "arcane_artifacts:glyph_meteor_shower"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

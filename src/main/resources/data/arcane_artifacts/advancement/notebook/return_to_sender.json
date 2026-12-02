@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:notebook/rose_gold",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.return_to_sender.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.return_to_sender.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "reflect_hit_owner"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:living_earth/sit_here",
+  "display": {
+    "icon": {
+      "id": "minecraft:pointed_dripstone"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.kebab.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.kebab.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "stone_lances_hit",
+        "min": 3
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

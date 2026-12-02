@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:catto/talked",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_helmet"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.catto.sombrero.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.catto.sombrero.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "catto_dressed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

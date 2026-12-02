@@ -92,6 +92,7 @@ public class Watcher extends Mob {
         face(player);
         gazed = seenBy(player) ? gazed + 1 : 0;
         if (gazed >= GAZE_TICKS) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "watcher_gazed");
             discard();
         }
     }

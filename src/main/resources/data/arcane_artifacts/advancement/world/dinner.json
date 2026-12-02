@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:world/silvered",
+  "display": {
+    "icon": {
+      "id": "minecraft:beef"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.dinner.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.dinner.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "ghoul_distracted"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

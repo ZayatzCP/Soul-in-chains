@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:catto/talked",
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.catto.working_cat.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.catto.working_cat.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "catto_task_done",
+        "min": 50
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

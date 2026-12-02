@@ -1,0 +1,35 @@
+{
+  "parent": "arcane_artifacts:catto/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.catto.cattoville.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.catto.cattoville.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structures": "#minecraft:village"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

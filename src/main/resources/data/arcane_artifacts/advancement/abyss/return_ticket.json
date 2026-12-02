@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:abyss/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.abyss.return_ticket.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.abyss.return_ticket.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "arcane_artifacts:astral"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

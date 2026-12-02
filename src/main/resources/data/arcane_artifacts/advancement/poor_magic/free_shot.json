@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:poor_magic/two_hands",
+  "display": {
+    "icon": {
+      "id": "minecraft:gunpowder"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.poor_magic.free_shot.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.poor_magic.free_shot.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "free_shot"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

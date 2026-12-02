@@ -1,0 +1,38 @@
+{
+  "parent": "arcane_artifacts:poor_magic/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:smithing_table"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.poor_magic.workshop.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.poor_magic.workshop.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "arcane_artifacts:revolver",
+              "arcane_artifacts:sawn_off"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:cult/circle_closed",
+  "display": {
+    "icon": {
+      "id": "minecraft:firework_star"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.places.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.places.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_full_circle"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

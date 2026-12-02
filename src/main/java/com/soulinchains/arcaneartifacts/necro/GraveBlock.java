@@ -78,6 +78,7 @@ public class GraveBlock extends HorizontalDirectionalBlock {
             return false;
         }
         level.setBlockAndUpdate(pos, state.setValue(DUG, true));
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(digger, "grave_dug");
         level.playSound(null, pos, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F);
         RandomSource random = level.random;
         drop(level, pos, new ItemStack(Items.BONE, 1 + random.nextInt(3)));

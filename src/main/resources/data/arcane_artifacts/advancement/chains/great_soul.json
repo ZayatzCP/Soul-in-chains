@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:chains/lantern",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.great_soul.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.great_soul.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "soul_caught",
+        "min": 3
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

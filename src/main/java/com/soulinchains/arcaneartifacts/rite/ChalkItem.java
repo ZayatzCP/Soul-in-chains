@@ -112,6 +112,9 @@ public class ChalkItem extends Item {
         }
         STROKES.put(player.getUUID(), new Stroke(mark.immutable(), now));
         level.playSound(null, mark, SoundEvents.CALCITE_HIT, SoundSource.BLOCKS, 0.6F, 1.5F);
+        if (result > 0) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "chalk_drawn");
+        }
         return result;
     }
 

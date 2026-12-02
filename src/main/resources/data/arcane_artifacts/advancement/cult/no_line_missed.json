@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:cult/circle_closed",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.no_line_missed.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.no_line_missed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_reader_clean"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

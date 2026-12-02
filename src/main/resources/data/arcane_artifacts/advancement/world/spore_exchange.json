@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:world/diplomacy",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.spore_exchange.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.spore_exchange.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "gribushka_barter"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

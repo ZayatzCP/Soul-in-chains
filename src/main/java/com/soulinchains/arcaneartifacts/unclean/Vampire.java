@@ -124,6 +124,7 @@ public class Vampire extends Monster {
             return false;
         }
         mistCooldown = MIST_COOLDOWN;
+        getPersistentData().putBoolean(com.soulinchains.arcaneartifacts.advancement.Achievements.MISTED, true);
         setTarget(null);
         server.sendParticles(ParticleTypes.LARGE_SMOKE, from.x, from.y + 1, from.z, 24, 0.4, 0.6, 0.4, 0.05);
         server.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1, getZ(), 16, 0.3, 0.6, 0.3, 0.03);

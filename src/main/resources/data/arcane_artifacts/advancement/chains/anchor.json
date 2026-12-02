@@ -1,0 +1,35 @@
+{
+  "parent": "arcane_artifacts:chains/stop",
+  "display": {
+    "icon": {
+      "id": "minecraft:chain"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.anchor.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.anchor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "ship_held",
+        "min": 100
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

@@ -394,6 +394,9 @@ public final class StoneGlyphs {
             List<BlockState> blocks = StoneHoard.take(player, StoneHoard.MAX);
             float damage = MagicHandler.isHarmless(context) ? 0F : DAMAGE + amp(stats);
             Phenomena.add(new StonePhenomena.Volley(level, player, blocks, targets, point, damage));
+            if (StoneHoard.dominion(player)) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "dominion_volley");
+            }
             StoneHoard.report(player, "arcane_artifacts.stone.volley", blocks.size());
         }
 

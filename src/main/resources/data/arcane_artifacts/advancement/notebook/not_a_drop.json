@@ -1,0 +1,34 @@
+{
+  "parent": "arcane_artifacts:notebook/full_focus",
+  "display": {
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.not_a_drop.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.not_a_drop.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "wreath_rush_survived"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

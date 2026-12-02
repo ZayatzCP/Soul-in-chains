@@ -79,9 +79,16 @@ public final class Vortex implements Phenomena.Phenomenon, Phenomena.Located {
         age++;
         AABB area = new AABB(center, center).inflate(radius);
         @Nullable Entity caster = level.getEntity(owner);
+        int creatures = 0;
         for (Entity entity : level.getEntities((Entity) null, area, e -> e.isAlive() && !e.getUUID().equals(owner) && !e.isSpectator()
                 && !(e instanceof Player p && p.getAbilities().instabuild))) {
             pull(entity, caster);
+            if (entity instanceof net.minecraft.world.entity.LivingEntity) {
+                creatures++;
+            }
+        }
+        if (age % 20 == 0) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(caster, "black_hole_pull", creatures);
         }
         particles();
         return true;

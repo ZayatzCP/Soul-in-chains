@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:cult/circle_closed",
+  "display": {
+    "icon": {
+      "id": "minecraft:black_banner"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.vestments.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.vestments.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "set_complete",
+        "detail": "cultist"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "arcane_artifacts:catto/working_cat",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.catto.dream_guard.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.catto.dream_guard.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "catto_rescue"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

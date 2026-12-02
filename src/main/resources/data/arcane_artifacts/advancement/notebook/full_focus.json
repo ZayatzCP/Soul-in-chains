@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/hat",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_boots"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.full_focus.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.full_focus.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "set_complete",
+        "detail": "focusing"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

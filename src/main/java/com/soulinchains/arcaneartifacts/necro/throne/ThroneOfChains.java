@@ -199,6 +199,9 @@ public final class ThroneOfChains {
         king.setPersistenceRequired();
         level.addFreshEntity(king);
         king.scaleForPlayers();
+        for (Player near : level.getEntitiesOfClass(Player.class, king.getBoundingBox().inflate(32))) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(near, "king_summoned");
+        }
         level.playSound(null, throne, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2.0F, 0.6F);
         return king;
     }

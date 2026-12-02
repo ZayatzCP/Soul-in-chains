@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:living_earth/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:brewing_stand"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.tea_tail.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.tea_tail.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "distiller_brew",
+        "min": 3
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

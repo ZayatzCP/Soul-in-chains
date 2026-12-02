@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:poor_magic/workshop",
+  "display": {
+    "icon": {
+      "id": "minecraft:crossbow"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.poor_magic.two_hands.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.poor_magic.two_hands.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "gun_dual_fire"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

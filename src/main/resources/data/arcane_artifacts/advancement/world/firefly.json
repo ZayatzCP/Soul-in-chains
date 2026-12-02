@@ -1,0 +1,33 @@
+{
+  "parent": "arcane_artifacts:world/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:glow_berries"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.firefly.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.firefly.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "arcane_artifacts:thicket_light"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

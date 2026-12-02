@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.root.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/mossy_cobblestone.png"
+  },
+  "criteria": {
+    "caves": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "arcane_artifacts:mushroom_caves"
+          }
+        }
+      }
+    },
+    "crypt": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structures": "arcane_artifacts:crypt"
+          }
+        }
+      }
+    },
+    "dungeon": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structures": "arcane_artifacts:soul_dungeon"
+          }
+        }
+      }
+    },
+    "village": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structures": "arcane_artifacts:mycelinoid_village"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "caves",
+      "crypt",
+      "dungeon",
+      "village"
+    ]
+  ]
+}

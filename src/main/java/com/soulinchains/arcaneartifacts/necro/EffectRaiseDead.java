@@ -123,6 +123,7 @@ public class EffectRaiseDead extends AreaEffect {
         level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 1, at.z, 24, 0.4, 0.8, 0.4, 0.03);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 0.2, at.z, 12, 0.4, 0.1, 0.4, 0.01);
         level.playSound(null, servant.blockPosition(), SoundEvents.ZOMBIE_VILLAGER_CURE, SoundSource.PLAYERS, 0.6F, 0.6F);
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(master, "servant_raised");
         return servant;
     }
 

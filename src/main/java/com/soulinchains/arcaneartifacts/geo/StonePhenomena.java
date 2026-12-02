@@ -286,14 +286,20 @@ public final class StonePhenomena {
         private void impale() {
             Entity caster = level.getEntity(owner);
             double reach = 0.9 + radius;
+            int struck = 0;
             for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(reach, 2.5, reach), LivingEntity::isAlive)) {
                 if (Math.hypot(living.getX() - center.x, living.getZ() - center.z) > reach) {
                     continue;
                 }
-                if (strike(level, caster, living, damage) && holdTicks > 0) {
+                boolean hit = strike(level, caster, living, damage);
+                if (hit) {
+                    struck++;
+                }
+                if (hit && holdTicks > 0) {
                     com.soulinchains.arcaneartifacts.necro.EffectShackle.shackle(level, living, holdTicks, caster instanceof LivingEntity l ? l : null);
                 }
             }
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(caster, "stone_lances_hit", struck);
             level.sendParticles(ParticleTypes.CRIT, center.x, center.y + 1, center.z, 30, radius + 0.5, 1, radius + 0.5, 0.2);
         }
 
@@ -383,6 +389,7 @@ public final class StonePhenomena {
                 if (to.length() <= SPEED || shot.age()[0] > LIFE) {
                     if (alive && strike(level, caster, shot.target(), damage)) {
                         hits++;
+                        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(caster, "myriad_volley_hit", hits);
                     }
                     crumble(level, shot.state(), aim, 8);
                     shot.display().discard();
@@ -613,6 +620,7 @@ public final class StonePhenomena {
                     continue;
                 }
                 float dealt = (float) (damage * (1 - 0.6 * distance / radius));
+                com.soulinchains.arcaneartifacts.advancement.Achievements.markGlyph(living, source, "arcane_artifacts:glyph_cataclysm");
                 if (strike(level, source, living, dealt)) {
                     living.igniteForSeconds(4);
                     Vec3 push = living.position().subtract(target).normalize().scale(1.6);

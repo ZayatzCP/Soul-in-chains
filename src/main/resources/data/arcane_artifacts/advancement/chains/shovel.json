@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:chains/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_shovel"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.shovel.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.shovel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "grave_dug"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

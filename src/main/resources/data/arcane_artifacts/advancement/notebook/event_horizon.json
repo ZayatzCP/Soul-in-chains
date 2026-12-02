@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/missile",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.event_horizon.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.event_horizon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "black_hole_pull",
+        "min": 5
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

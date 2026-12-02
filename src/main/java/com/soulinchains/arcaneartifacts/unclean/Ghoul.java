@@ -111,6 +111,9 @@ public class Ghoul extends Monster {
 
     /** Eats one piece of carrion: heals and grows stronger for a while. */
     public void feast(ItemEntity food) {
+        if (getTarget() instanceof net.minecraft.world.entity.player.Player hunter && hunter.getUUID().equals(com.soulinchains.arcaneartifacts.advancement.Achievements.thrower(food))) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(hunter, "ghoul_distracted");
+        }
         if (level() instanceof ServerLevel server) {
             server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, food.getItem()), getX(), getEyeY() - 0.2, getZ(), 10, 0.2, 0.1, 0.2, 0.05);
             server.playSound(null, blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.HOSTILE, 1F, 0.7F);

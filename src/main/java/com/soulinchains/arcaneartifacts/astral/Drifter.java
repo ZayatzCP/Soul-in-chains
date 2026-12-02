@@ -136,6 +136,9 @@ public class Drifter extends PathfinderMob {
         return rest;
     }
 
+    /** Whose dropped things it has picked up (for the advancement of being hit by one's own block). */
+    public final java.util.Set<java.util.UUID> pickedFrom = new java.util.HashSet<>();
+
     /** Takes in the items lying within reach. Returns how many stacks it took. */
     public int gather() {
         int taken = 0;
@@ -143,6 +146,10 @@ public class Drifter extends PathfinderMob {
             ItemStack rest = stow(item.getItem());
             if (rest.getCount() != item.getItem().getCount()) {
                 taken++;
+                java.util.UUID from = com.soulinchains.arcaneartifacts.advancement.Achievements.thrower(item);
+                if (from != null) {
+                    pickedFrom.add(from);
+                }
                 take(item, item.getItem().getCount() - rest.getCount());
                 if (rest.isEmpty()) {
                     item.discard();

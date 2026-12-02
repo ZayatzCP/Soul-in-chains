@@ -279,6 +279,9 @@ public class Gribushka extends PathfinderMob {
                 gave = true;
             }
         }
+        if (gave && this.customer != null) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(server.getPlayerByUUID(this.customer), "gribushka_barter");
+        }
         if (!gave) {
             // A trade table that rolled nothing: the mushroom is given back rather than eaten.
             throwItem(paid, towards);

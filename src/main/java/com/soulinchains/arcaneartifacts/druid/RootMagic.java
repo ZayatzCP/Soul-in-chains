@@ -225,6 +225,7 @@ public final class RootMagic {
         event.setCanceled(true);
         player.getPersistentData().putLong(ROOTS_READY, now + DruidGearItem.ROOTS_COOLDOWN_TICKS);
         player.setHealth(Math.min(player.getMaxHealth(), DruidGearItem.ROOTS_HEAL));
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "roots_saved");
         player.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 60, 4));
         player.addEffect(new MobEffectInstance(com.soulinchains.arcaneartifacts.registry.ModEffects.ENTANGLED, 60, 0));
         level.sendParticles(ParticleTypes.COMPOSTER, player.getX(), player.getY() + 0.5, player.getZ(), 40, 0.5, 0.6, 0.5, 0.05);

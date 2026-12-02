@@ -153,6 +153,9 @@ public class ChainBolt extends Projectile {
             return;
         }
         entityData.set(HOOKED, target.getId());
+        if (!pullSelf && getOwner() != null) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(getOwner(), "chain_pull", (int) getOwner().distanceTo(target));
+        }
         reeling = true;
         setDeltaMovement(Vec3.ZERO);
     }

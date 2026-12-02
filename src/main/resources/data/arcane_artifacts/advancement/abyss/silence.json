@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:abyss/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.abyss.silence.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.abyss.silence.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "astral_time",
+        "min": 12000
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

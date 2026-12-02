@@ -1,0 +1,46 @@
+{
+  "parent": "arcane_artifacts:chains/overseer",
+  "display": {
+    "icon": {
+      "id": "minecraft:trial_key"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.keymaster.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.keymaster.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "jailer": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "arcane_artifacts:jailer"
+        }
+      }
+    },
+    "rank": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rank",
+        "min": 3
+      }
+    }
+  },
+  "requirements": [
+    [
+      "jailer"
+    ],
+    [
+      "rank"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

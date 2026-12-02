@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:abyss/he_started",
+  "display": {
+    "icon": {
+      "id": "minecraft:decorated_pot"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.abyss.bag.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.abyss.bag.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "drifter_trick",
+        "min": 3
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

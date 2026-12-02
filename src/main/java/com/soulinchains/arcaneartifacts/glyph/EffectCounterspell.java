@@ -62,6 +62,9 @@ public class EffectCounterspell extends AreaEffect {
         if (target != null) {
             com.soulinchains.arcaneartifacts.fx.Fx.burst(level, style, point);
         }
+        if (undone > 0) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(shooter, "counterspell_success", undone);
+        }
         level.playSound(null, point.x, point.y, point.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0f, 1.2f);
     }
 

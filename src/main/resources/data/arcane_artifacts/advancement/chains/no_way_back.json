@@ -1,0 +1,34 @@
+{
+  "parent": "arcane_artifacts:chains/sun_burns",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.no_way_back.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.no_way_back.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "became_lich"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

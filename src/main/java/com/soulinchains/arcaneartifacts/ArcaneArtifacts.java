@@ -33,6 +33,7 @@ public final class ArcaneArtifacts {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
 
         ModComponents.REGISTER.register(modBus);
+        com.soulinchains.arcaneartifacts.advancement.ModTriggers.REGISTER.register(modBus);
         ModAttachments.REGISTER.register(modBus);
         ModEffects.REGISTER.register(modBus);
         com.soulinchains.arcaneartifacts.fx.ModTimelines.REGISTER.register(modBus);

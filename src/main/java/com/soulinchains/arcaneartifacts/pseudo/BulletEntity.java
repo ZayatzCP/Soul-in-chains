@@ -59,6 +59,13 @@ public class BulletEntity extends ThrowableItemProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
+        if (!level().isClientSide && result.getEntity() instanceof net.minecraft.world.entity.LivingEntity) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(getOwner(), "gun_fired_magic");
+            if (result.getEntity() instanceof net.minecraft.world.entity.player.Player
+                    && com.soulinchains.arcaneartifacts.compat.ShipCompat.onShip(result.getEntity())) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(getOwner(), "gun_hit_on_ship");
+            }
+        }
         resolve(result);
     }
 

@@ -1,0 +1,61 @@
+{
+  "parent": "arcane_artifacts:world/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:saddle"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.saddles.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.saddles.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "broom": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "arcane_artifacts:flying_broom"
+          }
+        }
+      }
+    },
+    "elk": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "arcane_artifacts:moss_elk"
+          }
+        }
+      }
+    },
+    "horse": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "arcane_artifacts:iron_horse"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "broom"
+    ],
+    [
+      "elk"
+    ],
+    [
+      "horse"
+    ]
+  ]
+}

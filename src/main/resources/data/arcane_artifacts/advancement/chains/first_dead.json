@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:chains/overseer",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.first_dead.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.first_dead.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "servant_raised"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

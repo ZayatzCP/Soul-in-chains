@@ -125,6 +125,10 @@ public final class HoardVisuals {
             return;
         }
         player.fallDistance = 0;
+        if (player.isFallFlying()) {
+            float moved = (float) player.getDeltaMovement().length();
+            CompoundTagHolder.add(player, moved);
+        }
         int charge = dashCharge(player);
         if (player.isFallFlying() && player.isShiftKeyDown()) {
             charge = Math.min(DASH_MAX, charge + 1);
@@ -145,7 +149,23 @@ public final class HoardVisuals {
     }
 
     /** The dash: speed along the gaze, from about one and a half to over three blocks a tick. Returns the new motion. */
+    /** Keeps the distance flown on stone wings for the advancements, in whole blocks. */
+    static final class CompoundTagHolder {
+        private static final String KEY = "arcane_artifacts:adv_wing_flown";
+
+        static void add(ServerPlayer player, float moved) {
+            float total = player.getPersistentData().getFloat(KEY) + moved;
+            if ((int) total > (int) (total - moved)) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "stone_wings_distance", com.soulinchains.arcaneartifacts.advancement.Achievements.count(player, "wing_blocks", (int) total - (int) (total - moved)));
+            }
+            player.getPersistentData().putFloat(KEY, total);
+        }
+    }
+
     public static Vec3 dash(ServerPlayer player, int charge) {
+        if (charge >= DASH_MAX) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "wing_dash_full");
+        }
         double power = 0.8 + 2.6 * Math.min(1, charge / (double) DASH_MAX);
         Vec3 look = player.getLookAngle();
         Vec3 motion = player.getDeltaMovement().scale(0.4).add(look.scale(power));

@@ -60,6 +60,7 @@ public class MysteryHatItem extends ArcaneAccessoryItem {
             level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 1.6F);
         }
         player.displayClientMessage(Component.translatable("arcane_artifacts.mystery_hat.echo"), true);
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "mystery_hat_echo");
     }
 
     public static boolean echoing(Player player) {

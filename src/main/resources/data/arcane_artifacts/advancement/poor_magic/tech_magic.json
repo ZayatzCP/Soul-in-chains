@@ -1,0 +1,34 @@
+{
+  "parent": "arcane_artifacts:poor_magic/free_shot",
+  "display": {
+    "icon": {
+      "id": "minecraft:observer"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.poor_magic.tech_magic.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.poor_magic.tech_magic.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "gun_hit_on_ship"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

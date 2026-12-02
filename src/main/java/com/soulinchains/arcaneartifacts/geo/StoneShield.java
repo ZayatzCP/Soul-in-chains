@@ -62,6 +62,7 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
     private final List<Display.BlockDisplay> shown = new ArrayList<>();
     private final int life;
     private int ticks;
+    private int absorbed;
     private Vec3 facing;
     private boolean over;
 
@@ -164,6 +165,8 @@ public final class StoneShield implements Phenomena.Phenomenon, Phenomena.Locate
         if (blocks.isEmpty()) {
             return false;
         }
+        absorbed++;
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(keeper.get(), "stone_shield_absorb", absorbed);
         BlockState lost = blocks.remove(blocks.size() - 1);
         if (!shown.isEmpty()) {
             Display.BlockDisplay d = shown.remove(shown.size() - 1);

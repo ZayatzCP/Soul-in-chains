@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:cartography_table"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.experiment.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.experiment.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "research_completed",
+        "min": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "parent": "arcane_artifacts:world/no_stake",
+  "display": {
+    "icon": {
+      "id": "minecraft:zombie_head"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.hunter.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.hunter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vampire": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "silver_kill",
+        "detail": "arcane_artifacts:vampire"
+      }
+    },
+    "werewolf": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "silver_kill",
+        "detail": "arcane_artifacts:werewolf"
+      }
+    },
+    "ghoul": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "silver_kill",
+        "detail": "arcane_artifacts:ghoul"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vampire"
+    ],
+    [
+      "werewolf"
+    ],
+    [
+      "ghoul"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

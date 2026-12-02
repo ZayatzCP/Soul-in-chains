@@ -83,6 +83,10 @@ public final class MantleHandler {
         Vec3 dir = aim.lengthSqr() > 1.0E-6 ? aim.normalize() : back;
         // The wearer becomes the owner: the projectile can no longer hit the wearer and can now hit the caster.
         projectile.setOwner(wearer);
+        if (caster != null) {
+            projectile.getPersistentData().putUUID("arcane_artifacts:adv_reflected_at", caster.getUUID());
+        }
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(wearer, "reflect");
         projectile.setPos(projectile.position().add(dir.scale(0.5)));
         projectile.setDeltaMovement(dir.scale(speed));
         projectile.hasImpulse = true;

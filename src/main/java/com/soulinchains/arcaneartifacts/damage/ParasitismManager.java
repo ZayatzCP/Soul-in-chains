@@ -168,6 +168,9 @@ public final class ParasitismManager {
             return;
         }
         float amount = event.getAmount();
+        if (amount >= victim.getHealth()) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(victim, "parasitism_saved");
+        }
         event.setCanceled(true);
         DamageSource redirected = isImmune(host, source)
                 ? ModDamageTypes.parasiticTransfer(host.level(), source.getDirectEntity(), source.getEntity())

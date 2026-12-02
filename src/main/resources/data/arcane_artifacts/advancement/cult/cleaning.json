@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:cult/something_wrong",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_carrot"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.cleaning.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.cleaning.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_completed",
+        "detail": "cleanse"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -59,6 +59,7 @@ public final class StoneHoard {
         }
         hoard.add(state.getBlock().defaultBlockState());
         player.setData(ModAttachments.STONE_HOARD, hoard);
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "hoard_add", hoard.size());
         return true;
     }
 

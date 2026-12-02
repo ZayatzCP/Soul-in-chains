@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:cult/circle_closed",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.too_late.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.too_late.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_late"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

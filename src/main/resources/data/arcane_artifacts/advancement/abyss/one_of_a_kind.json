@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:abyss/silence",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.abyss.one_of_a_kind.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.abyss.one_of_a_kind.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "drifter_seen"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

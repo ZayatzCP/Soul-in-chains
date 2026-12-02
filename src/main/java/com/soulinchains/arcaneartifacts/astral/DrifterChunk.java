@@ -64,6 +64,9 @@ public class DrifterChunk extends ThrowableProjectile {
             return;
         }
         target.hurt(damageSources().thrown(this, owner), DAMAGE);
+        if (owner instanceof Drifter drifter && drifter.pickedFrom.contains(target.getUUID())) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(target, "drifter_own_block");
+        }
         if (target instanceof LivingEntity living) {
             Vec3 push = getDeltaMovement().multiply(1, 0, 1).normalize();
             living.knockback(1.2, -push.x, -push.z);

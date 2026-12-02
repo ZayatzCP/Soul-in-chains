@@ -1,0 +1,36 @@
+{
+  "parent": "arcane_artifacts:living_earth/thousand",
+  "display": {
+    "icon": {
+      "id": "minecraft:heavy_core"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.falling_star.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.falling_star.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "glyph_kill",
+        "min": 101,
+        "detail": "arcane_artifacts:glyph_cataclysm"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

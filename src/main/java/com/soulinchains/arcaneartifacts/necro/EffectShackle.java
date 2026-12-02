@@ -53,6 +53,7 @@ public class EffectShackle extends AreaEffect {
             var ship = com.soulinchains.arcaneartifacts.compat.ShipCompat.at(level, inside);
             if (ship != null) {
                 anchorShip(level, ship, ticks(stats) * SHIP_TIME_FACTOR);
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(shooter, "ship_held", ticks(stats) * SHIP_TIME_FACTOR);
                 return;
             }
         }
@@ -73,6 +74,7 @@ public class EffectShackle extends AreaEffect {
             shackle(level, living, ticks, shooter);
         } else if (target != null && com.soulinchains.arcaneartifacts.compat.ContraptionCompat.isContraption(target)) {
             shackleContraption(level, target, ticks);
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(shooter, "contraption_shackled");
         }
         if (stats.getAoeMultiplier() > 0) {
             double radius = 1.5 + stats.getAoeMultiplier();
@@ -85,6 +87,7 @@ public class EffectShackle extends AreaEffect {
                     com.soulinchains.arcaneartifacts.compat.ContraptionCompat::isContraption)) {
                 if (contraption != target) {
                     shackleContraption(level, contraption, ticks);
+                    com.soulinchains.arcaneartifacts.advancement.Achievements.fire(shooter, "contraption_shackled");
                 }
             }
         }

@@ -813,6 +813,7 @@ public final class CattoBrain {
         }
         ServerPlayer owner = cat.ownerPlayer();
         if (owner != null) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(owner, "catto_task_done", com.soulinchains.arcaneartifacts.advancement.Achievements.count(owner, "catto_tasks", 1));
             ResearchTriggers.fire(owner, ResearchEvent.of(ArcaneArtifacts.id("catto_" + task.type.key())));
             owner.displayClientMessage(Component.translatable("arcane_artifacts.catto.says", cat.getDisplayName(),
                     Component.translatable("arcane_artifacts.catto.task_done", task.describe())), true);

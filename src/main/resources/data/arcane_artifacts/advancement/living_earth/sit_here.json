@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:living_earth/pocket_earth",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.sit_here.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.sit_here.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "glyph_hit",
+        "detail": "arcane_artifacts:glyph_stone_cage"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

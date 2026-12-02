@@ -1,0 +1,33 @@
+{
+  "parent": "arcane_artifacts:abyss/one_of_a_kind",
+  "display": {
+    "icon": {
+      "id": "minecraft:wooden_sword"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.abyss.he_started.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.abyss.he_started.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "arcane_artifacts:drifter"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

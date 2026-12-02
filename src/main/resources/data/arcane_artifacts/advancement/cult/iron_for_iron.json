@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:cult/circle_closed",
+  "display": {
+    "icon": {
+      "id": "minecraft:carved_pumpkin"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.iron_for_iron.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.iron_for_iron.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_completed",
+        "detail": "summon_guardian"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

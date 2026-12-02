@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:chains/first_dead",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.eternal.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.eternal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "servant_eternal"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

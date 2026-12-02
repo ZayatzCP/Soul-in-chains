@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:cult/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:glass"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.sigil.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.sigil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "sigil_recognized"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

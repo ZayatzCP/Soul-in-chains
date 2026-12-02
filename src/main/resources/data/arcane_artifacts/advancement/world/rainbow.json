@@ -1,0 +1,35 @@
+{
+  "parent": "arcane_artifacts:world/set_free",
+  "display": {
+    "icon": {
+      "id": "minecraft:glass_bottle"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.rainbow.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.rainbow.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "light_jars",
+        "min": 5
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

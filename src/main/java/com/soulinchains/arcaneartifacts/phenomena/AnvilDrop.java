@@ -135,6 +135,7 @@ public final class AnvilDrop implements Phenomena.Phenomenon, Phenomena.Located 
             // Directly under the anvil: full damage; caught by the shockwave: half, like a mace slam.
             float dealt = distance <= 1.2 ? damage : damage * 0.5f;
             if (dealt > 0) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.markGlyph(living, caster, "arcane_artifacts:glyph_anvil_drop");
                 if (living != caster) {
                     com.soulinchains.arcaneartifacts.effect.MagicHandler.recoil(caster instanceof LivingEntity l ? l : null, living, dealt);
                 }

@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:poor_magic/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:spectral_arrow"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.poor_magic.caliber.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.poor_magic.caliber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "gun_fired_magic"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

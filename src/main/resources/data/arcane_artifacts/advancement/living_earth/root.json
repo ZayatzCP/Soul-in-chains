@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sapling"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.root.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/moss_block.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "arcane_artifacts:druid_staff_roots",
+              "arcane_artifacts:druid_staff_grove",
+              "arcane_artifacts:druid_staff_hive",
+              "arcane_artifacts:druid_staff_sap",
+              "arcane_artifacts:druid_staff_thorns",
+              "arcane_artifacts:druid_staff_grand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

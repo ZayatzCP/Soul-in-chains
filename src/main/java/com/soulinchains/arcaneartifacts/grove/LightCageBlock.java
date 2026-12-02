@@ -48,6 +48,7 @@ public class LightCageBlock extends Block {
             if (light != null) {
                 light.setPersistenceRequired();
             }
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(server.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, false), "light_freed");
             server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1F, 1.6F);
         }
         super.onRemove(state, level, pos, next, moved);

@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:world/firefly",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.set_free.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.set_free.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "light_freed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

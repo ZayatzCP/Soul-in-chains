@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:world/silvered",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.wound.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.wound.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "werewolf_full_moon_kill"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

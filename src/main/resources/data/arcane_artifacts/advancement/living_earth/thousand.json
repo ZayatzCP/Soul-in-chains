@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:living_earth/pocket_earth",
+  "display": {
+    "icon": {
+      "id": "minecraft:dispenser"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.thousand.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.thousand.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "myriad_volley_hit",
+        "min": 5
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

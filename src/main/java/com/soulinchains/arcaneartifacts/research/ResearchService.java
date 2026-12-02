@@ -195,6 +195,8 @@ public final class ResearchService {
             if (data.entry(e.getKey()).done().size() >= def.experiments().size()
                     && def.experiments().stream().allMatch(x -> data.entry(e.getKey()).done().contains(x.id()))) {
                 data.setState(e.getKey(), ResearchState.PRINCIPLE);
+                com.soulinchains.arcaneartifacts.advancement.Achievements.research(player, (int) data.entries().values().stream().filter(x -> x.state().atLeast(ResearchState.PRINCIPLE)).count(),
+                        ResearchManager.all().size());
                 data.addNotes(def.category(), def.notes());
                 changed = true;
                 player.displayClientMessage(Component.translatable("arcane_artifacts.research.principle",

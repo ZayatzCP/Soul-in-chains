@@ -55,6 +55,9 @@ public class RiteCageItem extends Item {
             return null;
         }
         Entity root = target.getRootVehicle();
+        if (!root.getPassengers().isEmpty()) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "cage_caught_rider");
+        }
         CompoundTag saved = new CompoundTag();
         if (!root.save(saved)) {
             return null;

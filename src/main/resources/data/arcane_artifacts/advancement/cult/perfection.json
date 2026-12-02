@@ -1,0 +1,35 @@
+{
+  "parent": "arcane_artifacts:cult/places",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.perfection.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.perfection.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_tier",
+        "detail": "PERFECT"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

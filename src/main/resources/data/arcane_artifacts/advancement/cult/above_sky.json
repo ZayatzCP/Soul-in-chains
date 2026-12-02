@@ -1,0 +1,35 @@
+{
+  "parent": "arcane_artifacts:cult/perfection",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.cult.above_sky.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.cult.above_sky.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "rite_completed",
+        "detail": "ascend"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

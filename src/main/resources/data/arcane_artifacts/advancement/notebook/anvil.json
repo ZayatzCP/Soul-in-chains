@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/missile",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.anvil.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "glyph_kill",
+        "detail": "arcane_artifacts:glyph_anvil_drop"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

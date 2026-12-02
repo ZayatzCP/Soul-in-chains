@@ -1,0 +1,35 @@
+{
+  "parent": "arcane_artifacts:world/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_mushroom"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.diplomacy.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.diplomacy.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structures": "arcane_artifacts:mycelinoid_village"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

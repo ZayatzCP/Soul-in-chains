@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:notebook/experiment",
+  "display": {
+    "icon": {
+      "id": "minecraft:fire_charge"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.notebook.missile.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.notebook.missile.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "glyph_hit",
+        "detail": "arcane_artifacts:glyph_arcane_missile"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:living_earth/flying",
+  "display": {
+    "icon": {
+      "id": "minecraft:firework_rocket"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.charged_dash.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.charged_dash.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "wing_dash_full"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

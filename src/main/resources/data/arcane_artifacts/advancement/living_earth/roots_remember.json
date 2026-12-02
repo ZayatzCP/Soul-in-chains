@@ -1,0 +1,34 @@
+{
+  "parent": "arcane_artifacts:living_earth/five_in_one",
+  "display": {
+    "icon": {
+      "id": "minecraft:mangrove_roots"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.roots_remember.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.roots_remember.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "roots_saved"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

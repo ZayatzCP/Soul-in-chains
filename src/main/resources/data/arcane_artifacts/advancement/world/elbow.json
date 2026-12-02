@@ -1,0 +1,31 @@
+{
+  "parent": "arcane_artifacts:world/diplomacy",
+  "display": {
+    "icon": {
+      "id": "minecraft:milk_bucket"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.world.elbow.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.world.elbow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "spore_infection_survived"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

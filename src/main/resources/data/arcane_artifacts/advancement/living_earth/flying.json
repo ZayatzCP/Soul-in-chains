@@ -1,0 +1,32 @@
+{
+  "parent": "arcane_artifacts:living_earth/thousand",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.flying.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.flying.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "arcane_artifacts:event",
+      "conditions": {
+        "event": "stone_wings_distance",
+        "min": 500
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

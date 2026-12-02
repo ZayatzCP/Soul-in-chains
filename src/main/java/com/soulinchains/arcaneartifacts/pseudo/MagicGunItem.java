@@ -174,7 +174,9 @@ public class MagicGunItem extends Item implements ICasterTool {
             it.remove();
             Player player = server.getPlayerList().getPlayer(shot.player());
             if (player != null && player.isAlive() && player.getOffhandItem().getItem() instanceof MagicGunItem other) {
-                other.trigger(player, player.getOffhandItem(), InteractionHand.OFF_HAND);
+                if (other.trigger(player, player.getOffhandItem(), InteractionHand.OFF_HAND)) {
+                    com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "gun_dual_fire");
+                }
             }
         }
     }
@@ -204,12 +206,16 @@ public class MagicGunItem extends Item implements ICasterTool {
         }
         Spell bullet = bulletSpell(spell);
         fire(player, gun, bullet, hand);
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "gun_fired");
         if (GunParts.has(gun, GunPartItem.Part.HORSESHOE_STOCK) && player.getRandom().nextFloat() < 0.15F) {
             fire(player, gun, bullet, hand);   // the horseshoe: a lucky second volley
         }
-        if (!(GunParts.has(gun, GunPartItem.Part.AMBER_STOCK) && player.getRandom().nextFloat() < 0.2F)
-                && !com.soulinchains.arcaneartifacts.accessory.ArcaneSets.freeRound(player)) {
-            gun.set(ModComponents.GUN_ROUNDS, rounds - 1);
+        if (!(GunParts.has(gun, GunPartItem.Part.AMBER_STOCK) && player.getRandom().nextFloat() < 0.2F)) {
+            if (com.soulinchains.arcaneartifacts.accessory.ArcaneSets.freeRound(player)) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "free_shot");
+            } else {
+                gun.set(ModComponents.GUN_ROUNDS, rounds - 1);
+            }
         }
         player.getCooldowns().addCooldown(this, fireCooldown(gun, player));
         return true;

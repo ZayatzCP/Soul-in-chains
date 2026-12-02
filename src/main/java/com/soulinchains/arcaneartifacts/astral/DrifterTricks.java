@@ -229,6 +229,9 @@ public final class DrifterTricks {
         if (needsTarget && (target == null || !target.isAlive())) {
             return null;
         }
+        if (target instanceof net.minecraft.server.level.ServerPlayer seen) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(seen, "drifter_trick", com.soulinchains.arcaneartifacts.advancement.Achievements.collect(seen, "drifter_tricks", trick.name()));
+        }
         ItemStack shown = stack.copyWithCount(1);
         RandomSource random = drifter.getRandom();
         switch (trick) {

@@ -1,0 +1,36 @@
+{
+  "parent": "arcane_artifacts:chains/throne",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.chains.crown.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.chains.crown.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "arcane_artifacts:imprisoned_king"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

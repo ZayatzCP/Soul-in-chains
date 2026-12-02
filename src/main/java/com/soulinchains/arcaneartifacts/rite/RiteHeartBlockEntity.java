@@ -85,6 +85,8 @@ public class RiteHeartBlockEntity extends BlockEntity {
     private int fadingUntil;
     private int nextFade;
     private int mainMisses;
+    /** Whether any candle of the site was out during the channel (for the advancements). */
+    private boolean candleWentOut;
     private int offerIndex;
     @Nullable
     private RiteDefinition.Offering awaiting;
@@ -326,6 +328,9 @@ public class RiteHeartBlockEntity extends BlockEntity {
             player.displayClientMessage(Component.translatable("arcane_artifacts.rite.cannot." + problem), false);
         }
         scanned.places.forEach((place, reading) -> {
+            if (!reading.empty() && reading.sigil() != null && reading.valid()) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "sigil_recognized");
+            }
             if (!reading.empty()) {
                 Component what = reading.sigil() == null ? Component.translatable("arcane_artifacts.rite.sigil_unknown")
                         : reading.valid() ? reading.sigil().displayName()
@@ -449,6 +454,7 @@ public class RiteHeartBlockEntity extends BlockEntity {
         fading = null;
         nextFade = FADE_EVERY / 2;
         mainMisses = 0;
+        candleWentOut = false;
         offerIndex = 0;
         awaiting = null;
         awaitingUntil = -1;
@@ -478,6 +484,9 @@ public class RiteHeartBlockEntity extends BlockEntity {
             p.displayClientMessage(Component.translatable("arcane_artifacts.rite.started", called.displayName(), roleLine(p)), false);
         }
         phase = Phase.CHANNEL;
+        for (Player p : participants) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_started");
+        }
         ACTIVE.add(this);
         server.playSound(null, worldPosition, SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.BLOCKS, 1.2F, 0.6F);
         burst(worldPosition.above(), 0x8E1212);
@@ -600,6 +609,9 @@ public class RiteHeartBlockEntity extends BlockEntity {
                 }
             }
             quality -= 0.25F * out;
+            if (out > 0) {
+                candleWentOut = true;
+            }
             for (Player p : participants) {
                 EnumSet<RiteRole> set = roles.get(p.getUUID());
                 boolean guardOnly = set != null && set.size() == 1 && set.contains(RiteRole.GUARD);
@@ -751,9 +763,32 @@ public class RiteHeartBlockEntity extends BlockEntity {
             }
         }
         giveReward(server, rite, tier, at);
+        for (Player p : participants) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_completed", participants.size(), rite.id().getPath());
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_tier", tier.ordinal(), tier.name());
+            if (participants.size() >= 4) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_full_circle");
+            }
+            if (!candleWentOut) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_candles_kept");
+            }
+            if (mods.count(Sigil.KROV) > 0) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_blood");
+            }
+            if (late && !mods.loyal()) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_late");
+            }
+            if (has(p, RiteRole.READER) && mainMisses == 0) {
+                com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "rite_reader_clean");
+            }
+        }
         if (otherworldly) {
             taint++;
-            spreadTaint(server, 24);
+            if (spreadTaint(server, 24) > 0) {
+                for (Player p : participants) {
+                    com.soulinchains.arcaneartifacts.advancement.Achievements.fire(p, "corruption_spread");
+                }
+            }
         }
         broadcast(Component.translatable("arcane_artifacts.rite.done", rite.displayName(), Math.round(quality), tier.displayName()));
         // every participant is paid in experience: 10 / 20 / 35 / 60 by the tier

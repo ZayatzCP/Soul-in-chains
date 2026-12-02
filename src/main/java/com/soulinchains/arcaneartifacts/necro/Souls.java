@@ -64,6 +64,7 @@ public final class Souls {
             return false;
         }
         lantern.set(ModComponents.SOUL_STORE, store.with(type, 1));
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(entity, "soul_stored");
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.PLAYERS, 0.8F, 1.2F);
         return true;
     }
@@ -95,7 +96,13 @@ public final class Souls {
 
     /** A soul caught from the world (wisp, Reap): the full Shackled set sometimes makes it stronger. */
     public static boolean catchSoul(LivingEntity catcher, SoulType type) {
-        return store(catcher, ShackledSet.caught(catcher, type));
+        SoulType caught = ShackledSet.caught(catcher, type);
+        boolean stored = store(catcher, caught);
+        if (stored && catcher instanceof Player player) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "soul_caught", caught.strength, caught.name());
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "soul_types", com.soulinchains.arcaneartifacts.advancement.Achievements.collect(player, "soul_types", caught.name()));
+        }
+        return stored;
     }
 
     public static boolean canStore(LivingEntity entity) {

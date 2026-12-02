@@ -1,0 +1,37 @@
+{
+  "parent": "arcane_artifacts:living_earth/hold_still",
+  "display": {
+    "icon": {
+      "id": "minecraft:torchflower"
+    },
+    "title": {
+      "translate": "advancements.arcane_artifacts.living_earth.five_in_one.title"
+    },
+    "description": {
+      "translate": "advancements.arcane_artifacts.living_earth.five_in_one.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "arcane_artifacts:druid_staff_grand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
