@@ -30,6 +30,17 @@ public class ElderMycelinoid extends Gribushka {
                 .add(Attributes.FOLLOW_RANGE, 16.0);
     }
 
+    private static final software.bernie.geckolib.animation.RawAnimation DANCE_WALK = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("dance_walk");
+    private static final software.bernie.geckolib.animation.RawAnimation ELDER_DANCE = software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold("dance");
+
+    @Override
+    protected software.bernie.geckolib.animation.RawAnimation animation(boolean moving) {
+        if (getMood() == Mood.DANCE) {
+            return moving ? DANCE_WALK : ELDER_DANCE;
+        }
+        return super.animation(moving);
+    }
+
     @Override
     protected int tradeRolls() {
         return 2;

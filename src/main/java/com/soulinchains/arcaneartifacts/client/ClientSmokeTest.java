@@ -329,6 +329,8 @@ public final class ClientSmokeTest {
     private static final Vec3 SH = U.add(-3, 0, 7);
     /** Where the Cultist's site lies: the Heart of the circle. */
     private static final Vec3 CU = new Vec3(150, 0, 0);
+    /** Where the Mycelinoid folk stand for their portrait (GeckoLib models, 1.51.1). */
+    private static final Vec3 MY = new Vec3(220, 0, 0);
 
     private static final List<Scene> SCENES = List.of(
             new Scene("hoard_rings", 12, l -> { fill(32); wings(false, false); }, new Vec3(4.5, 3.4, 7.5), new Vec3(0, 2.6, 0)),
@@ -400,7 +402,11 @@ public final class ClientSmokeTest {
             new Scene("cult_top", 12, null, CU.add(0.2, 26, 3), CU.add(0, 0, 0)),
             new Scene("cult_altar", 12, null, CU.add(3.5, 3.2, 4.5), CU.add(0, 1.6, 0)),
             new Scene("cult_echoes", 12, null, CU.add(-3, 2.6, -4), CU.add(-3, 1.2, -11)),
-            new Scene("cult_items", 12, null, CU.add(14, 2.2, 8.5), CU.add(14, 1.9, 13)));
+            new Scene("cult_items", 12, null, CU.add(14, 2.2, 8.5), CU.add(14, 1.9, 13)),
+            // the Mycelinoid folk on the designer's GeckoLib models, mid-animation
+            new Scene("mycelinoids", 40, ClientSmokeTest::mycelinoids, MY.add(0, 2.6, 8.5), MY.add(0, 1.3, 0)),
+            new Scene("mycelinoids_close", 16, null, MY.add(-2.5, 1.6, 4), MY.add(-2.5, 1.0, 0)),
+            new Scene("mycelinoids_side", 16, null, MY.add(7, 2.4, 3), MY.add(0, 1.2, 0)));
 
     private static void shieldUp(ServerLevel level) {
         wings(false, false);
@@ -592,6 +598,41 @@ public final class ClientSmokeTest {
             drifter.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND,
                     new ItemStack(com.soulinchains.arcaneartifacts.registry.ModItems.CRYSTAL_BALL.get()));
         }
+    }
+
+    /** A daylit clearing of moss with the whole mushroom folk: the two Mycelinoids, the guardian, the Elder, Gribulkas and the hive. */
+    private static void mycelinoids(ServerLevel level) {
+        level.setDayTime(6000);
+        BlockPos base = BlockPos.containing(SPELLS.add(MY));
+        for (int dx = -14; dx <= 14; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                level.setBlock(base.offset(dx, -1, dz), net.minecraft.world.level.block.Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+                for (int dy = 0; dy < 10; dy++) {
+                    level.setBlock(base.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+        Mob a = (Mob) stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBUSHKA.get(), MY.add(-3.5, 0, 0), 15F, false);
+        Mob b = (Mob) stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBUSHKA.get(), MY.add(-1.5, 0, 0.5), -10F, false);
+        if (a instanceof com.soulinchains.arcaneartifacts.entity.Gribushka g) {
+            g.setVariant(0);
+            g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.RED_MUSHROOM));
+        }
+        if (b instanceof com.soulinchains.arcaneartifacts.entity.Gribushka g) {
+            g.setVariant(1);
+            g.setMood(com.soulinchains.arcaneartifacts.entity.Gribushka.Mood.DANCE, 100000);
+        }
+        Mob guard = (Mob) stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.AMANITOID.get(), MY.add(1.5, 0, 0), -15F, true);
+        if (guard instanceof com.soulinchains.arcaneartifacts.entity.Amanitoid amanitoid) {
+            amanitoid.equip();
+        }
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.ELDER_MYCELINOID.get(), MY.add(4, 0, -0.5), -25F, false);
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBULKA.get(), MY.add(-3, 0, 2.5), 20F, false);
+        Mob small = (Mob) stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBULKA.get(), MY.add(-2, 0, 3), -20F, false);
+        if (small instanceof com.soulinchains.arcaneartifacts.entity.Gribulka little) {
+            little.setJunior(true);
+        }
+        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBULKA_HIVE.get(), MY.add(0.5, 0, -4.5), 10F, false);
     }
 
     @org.jetbrains.annotations.Nullable

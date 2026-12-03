@@ -29,7 +29,39 @@ import org.jetbrains.annotations.Nullable;
  * Gribulkas live inside: now and then one comes out, and when the hive is hit, two run out at once.
  * It never fights back. It is very hard to push.
  */
-public class GribulkaHive extends PathfinderMob {
+public class GribulkaHive extends PathfinderMob implements software.bernie.geckolib.animatable.GeoEntity {
+    private static final software.bernie.geckolib.animation.RawAnimation IDLE = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("idle");
+    private static final software.bernie.geckolib.animation.RawAnimation WALK = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("walk");
+    private static final software.bernie.geckolib.animation.RawAnimation PARTY = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("party");
+    private static final software.bernie.geckolib.animation.RawAnimation DEATH = software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold("death");
+    private static final software.bernie.geckolib.animation.RawAnimation DROP_FRIEND = software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("drop_friend");
+    private static final software.bernie.geckolib.animation.RawAnimation DROP_GUY = software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("drop_guy");
+    private boolean partying;
+    private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache geoCache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+
+    @Override
+    public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    /** Whether a Mycelinoid is dancing close by: the little ones and the hive join in. */
+    public boolean partyNearby() {
+        return !level().getEntitiesOfClass(Gribushka.class, getBoundingBox().inflate(6), g -> g.getMood() == Gribushka.Mood.DANCE).isEmpty();
+    }
+
+    @Override
+    public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "main", 4, state -> {
+            if (isDeadOrDying()) {
+                return state.setAndContinue(DEATH);
+            }
+            if (tickCount % 10 == 0) {
+                partying = partyNearby();
+            }
+            return state.setAndContinue(state.isMoving() ? WALK : partying ? PARTY : IDLE);
+        }).triggerableAnim("drop_friend", DROP_FRIEND).triggerableAnim("drop_guy", DROP_GUY));
+    }
+
     public static final int RELEASE_INTERVAL = 600;
     public static final int MAX_AROUND = 4;
     private static final int RELEASE_ANIMATION = 20;
@@ -93,6 +125,7 @@ public class GribulkaHive extends PathfinderMob {
         server.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, getX(), getY() + 1.5, getZ(), 12, 0.5, 0.5, 0.5, 0.02);
         playSound(SoundEvents.BEEHIVE_EXIT, 1.0F, 0.6F);
         this.entityData.set(RELEASED_AT, this.tickCount);
+        triggerAnim("main", getRandom().nextBoolean() ? "drop_friend" : "drop_guy");
         return gribulka;
     }
 

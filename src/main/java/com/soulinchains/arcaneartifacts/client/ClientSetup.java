@@ -22,14 +22,14 @@ public final class ClientSetup {
         // Rendered exactly like an Ars Nouveau spell projectile (spell style + particle timeline).
         event.registerEntityRenderer(ModEntities.ARCANE_MISSILE.get(), com.hollingsworth.arsnouveau.client.renderer.entity.StyledSpellRender::new);
         event.registerEntityRenderer(ModEntities.MUDZYA.get(), CreatureRenderers.MudzyaRenderer::new);
-        event.registerEntityRenderer(ModEntities.GRIBUSHKA.get(), context -> new CreatureRenderers.MycelinoidRenderer<>(context,
-                "mycelinoid", 1.09F, 0.5F, "mycelinoid_a", "mycelinoid_b"));
-        event.registerEntityRenderer(ModEntities.AMANITOID.get(), context -> new CreatureRenderers.MycelinoidRenderer<>(context,
-                new String[]{"amanitoid", "amanitoid_b"}, 0.98F, 0.6F, "amanitoid_a", "amanitoid_b"));
-        event.registerEntityRenderer(ModEntities.ELDER_MYCELINOID.get(), context -> new CreatureRenderers.MycelinoidRenderer<>(context,
-                "elder_mycelinoid", 0.96F, 0.5F, "elder_mycelinoid"));
-        event.registerEntityRenderer(ModEntities.GRIBULKA.get(), CreatureRenderers.GribulkaRenderer::new);
-        event.registerEntityRenderer(ModEntities.GRIBULKA_HIVE.get(), CreatureRenderers.GribulkaHiveRenderer::new);
+        event.registerEntityRenderer(ModEntities.GRIBUSHKA.get(), context -> new MycelinoidRenderers.FolkRenderer<>(context,
+                new MycelinoidRenderers.FolkModel<>("mycelinoid", "mycelinoid_a", "mycelinoid_b"), 0.5F, 9F));
+        event.registerEntityRenderer(ModEntities.AMANITOID.get(), context -> new MycelinoidRenderers.FolkRenderer<>(context,
+                new MycelinoidRenderers.FolkModel<>("amanitoid", "amanitoid_a", "amanitoid_b"), 0.6F, 0F));
+        event.registerEntityRenderer(ModEntities.ELDER_MYCELINOID.get(), context -> new MycelinoidRenderers.FolkRenderer<>(context,
+                new MycelinoidRenderers.FolkModel<>("elder_mycelinoid", "elder_mycelinoid"), 0.6F, 11F));
+        event.registerEntityRenderer(ModEntities.GRIBULKA.get(), MycelinoidRenderers.GribulkaRenderer::new);
+        event.registerEntityRenderer(ModEntities.GRIBULKA_HIVE.get(), MycelinoidRenderers.HiveRenderer::new);
         event.registerEntityRenderer(ModEntities.FLYING_BROOM.get(), context -> new MountRenderer<>(context, "flying_broom", 0.4F));
         event.registerEntityRenderer(ModEntities.MOSS_ELK.get(), context -> new MountRenderer<>(context, "moss_elk", 0.8F));
         event.registerEntityRenderer(ModEntities.IRON_HORSE.get(), context -> new MountRenderer<>(context, "iron_horse", 0.8F));

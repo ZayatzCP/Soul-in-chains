@@ -83,6 +83,33 @@ public class Amanitoid extends Gribushka {
                 || entity instanceof net.minecraft.world.entity.monster.Spider;
     }
 
+    private static final software.bernie.geckolib.animation.RawAnimation ATTACK = software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("attack");
+    private static final software.bernie.geckolib.animation.RawAnimation ROAR = software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("raaaah");
+    private static final software.bernie.geckolib.animation.RawAnimation BLOCK = software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold("block");
+
+    @Override
+    protected software.bernie.geckolib.animation.RawAnimation animation(boolean moving) {
+        if (isUsingItem()) {
+            return BLOCK;
+        }
+        return moving ? WALK : IDLE;
+    }
+
+    @Override
+    protected software.bernie.geckolib.animation.AnimationController<Gribushka> addTriggers(software.bernie.geckolib.animation.AnimationController<Gribushka> controller) {
+        return controller.triggerableAnim("attack", ATTACK).triggerableAnim("raaaah", ROAR);
+    }
+
+    /** Spotting a new foe, the guardian roars first. */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        boolean fresh = target != null && getTarget() == null;
+        super.setTarget(target);
+        if (fresh && !level().isClientSide) {
+            triggerAnim("main", "raaaah");
+        }
+    }
+
     /** A guardian holds its club, not a mushroom to trade: it never "admires". */
     @Override
     public boolean isAdmiring() {
@@ -138,6 +165,7 @@ public class Amanitoid extends Gribushka {
             this.blockCooldown = 30;
         }
         boolean hit = super.doHurtTarget(target);
+        triggerAnim("main", "attack");
         if (hit && target instanceof LivingEntity living && getMainHandItem().getItem() instanceof com.soulinchains.arcaneartifacts.spore.MushroomClubItem) {
             com.soulinchains.arcaneartifacts.spore.MushroomClubItem.dust(living);
         }

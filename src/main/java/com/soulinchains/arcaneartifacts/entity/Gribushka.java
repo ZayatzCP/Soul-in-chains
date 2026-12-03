@@ -53,7 +53,40 @@ import java.util.UUID;
  * now and then a few of them dance together. What each mushroom is worth is a loot table:
  * {@code arcane_artifacts:gribushka_trades/<namespace>/<item>} (anything with such a table is accepted).
  */
-public class Gribushka extends PathfinderMob {
+public class Gribushka extends PathfinderMob implements software.bernie.geckolib.animatable.GeoEntity {
+    protected static final software.bernie.geckolib.animation.RawAnimation IDLE = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("idle");
+    protected static final software.bernie.geckolib.animation.RawAnimation WALK = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("walk");
+    protected static final software.bernie.geckolib.animation.RawAnimation EMOTE = software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("emote");
+    protected static final software.bernie.geckolib.animation.RawAnimation DANCE = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("dance");
+    private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache geoCache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+
+    @Override
+    public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    @Override
+    public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(addTriggers(new software.bernie.geckolib.animation.AnimationController<>(this, "main", 4,
+                state -> state.setAndContinue(animation(state.isMoving())))));
+    }
+
+    /** What the designer's animation shows now: walking, idling, looking a mushroom over, greeting, dancing. */
+    protected software.bernie.geckolib.animation.RawAnimation animation(boolean moving) {
+        if (isAdmiring() || getMood() == Mood.GREET) {
+            return EMOTE;
+        }
+        if (getMood() == Mood.DANCE) {
+            return DANCE;
+        }
+        return moving ? WALK : IDLE;
+    }
+
+    /** The one-shot animations the server can start (see {@link #triggerAnim}). */
+    protected software.bernie.geckolib.animation.AnimationController<Gribushka> addTriggers(software.bernie.geckolib.animation.AnimationController<Gribushka> controller) {
+        return controller;
+    }
+
     private static final int ADMIRE_TICKS = 70;
     /** What the body is doing, for the model: see {@link Mood}. */
     private static final EntityDataAccessor<Integer> MOOD = SynchedEntityData.defineId(Gribushka.class, EntityDataSerializers.INT);

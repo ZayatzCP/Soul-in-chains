@@ -26,7 +26,33 @@ import org.jetbrains.annotations.Nullable;
  * Gribulka: a little mushroom on stubby legs that waddles around the Mushroom Caves, shy of players,
  * usually not far from the walking hive it came out of.
  */
-public class Gribulka extends PathfinderMob {
+public class Gribulka extends PathfinderMob implements software.bernie.geckolib.animatable.GeoEntity {
+    private static final software.bernie.geckolib.animation.RawAnimation IDLE = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("idle");
+    private static final software.bernie.geckolib.animation.RawAnimation WALK = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("walk");
+    private static final software.bernie.geckolib.animation.RawAnimation DANCE = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("dance");
+    private boolean dancing;
+    private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache geoCache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+
+    @Override
+    public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    /** Whether a Mycelinoid is dancing close by: the little ones and the hive join in. */
+    public boolean partyNearby() {
+        return !level().getEntitiesOfClass(Gribushka.class, getBoundingBox().inflate(6), g -> g.getMood() == Gribushka.Mood.DANCE).isEmpty();
+    }
+
+    @Override
+    public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "main", 4, state -> {
+            if (tickCount % 10 == 0) {
+                dancing = partyNearby();
+            }
+            return state.setAndContinue(state.isMoving() ? WALK : dancing ? DANCE : IDLE);
+        }));
+    }
+
     /** A young Gribulka (the designer's Gribulka Jr): it grows up after {@link #GROW_TICKS}. */
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> JUNIOR =
             net.minecraft.network.syncher.SynchedEntityData.defineId(Gribulka.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
