@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      - name: Every advancement event is fired by the code
+        run: python3 tools/check_advancement_events.py
       - name: Build mod jar
         run: ./gradlew build --stacktrace --no-daemon
       - name: Run game tests (headless server with Ars Nouveau + Curios)

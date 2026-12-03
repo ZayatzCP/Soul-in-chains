@@ -74,6 +74,34 @@ public final class AdvancementGameTests {
         helper.succeed();
     }
 
+    /** Every criterion on the mod's trigger is met by its own event (with its own minimum and detail) and by no other. */
+    @GameTest(template = ARENA)
+    public static void everyEventCriterionIsReachable(GameTestHelper helper) {
+        int checked = 0;
+        for (AdvancementHolder holder : helper.getLevel().getServer().getAdvancements().getAllAdvancements()) {
+            if (!holder.id().getNamespace().equals(ArcaneArtifacts.MODID)) {
+                continue;
+            }
+            for (var entry : holder.value().criteria().entrySet()) {
+                if (entry.getValue().trigger() != ModTriggers.EVENT.get()) {
+                    continue;
+                }
+                var instance = (ModTriggers.EventTrigger.Instance) entry.getValue().triggerInstance();
+                int value = instance.min().orElse(0);
+                String detail = instance.detail().orElse("");
+                String where = holder.id() + " [" + entry.getKey() + "]";
+                helper.assertTrue(instance.matches(instance.event(), value, detail), where + " is met by its own event");
+                helper.assertFalse(instance.matches(instance.event() + "_other", value, detail), where + " ignores other events");
+                if (value > 0) {
+                    helper.assertFalse(instance.matches(instance.event(), value - 1, detail), where + " needs its minimum");
+                }
+                checked++;
+            }
+        }
+        helper.assertTrue(checked >= 80, "The mod's trigger drives most advancements: " + checked);
+        helper.succeed();
+    }
+
     @GameTest(template = ARENA)
     public static void aTurnedSigilIsToldApart(GameTestHelper helper) {
         var rog = com.soulinchains.arcaneartifacts.rite.Sigil.ROG;
