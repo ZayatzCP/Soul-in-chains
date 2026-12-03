@@ -38,6 +38,7 @@ public final class StoneWingsLayer<T extends LivingEntity, M extends HumanoidMod
 
     private final BlockRenderDispatcher blocks;
     private static boolean told;
+    private static boolean asked;
 
     public StoneWingsLayer(RenderLayerParent<T, M> parent) {
         super(parent);
@@ -49,6 +50,11 @@ public final class StoneWingsLayer<T extends LivingEntity, M extends HumanoidMod
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
         HoardVisuals.WingsPayload wings = HoardVisuals.CLIENT_WINGS.get(entity.getId());
         Long heard = HoardVisuals.CLIENT_HEARD.get(entity.getId());
+        if (!asked && !HoardVisuals.CLIENT_WINGS.isEmpty()) {
+            asked = true;
+            com.soulinchains.arcaneartifacts.ArcaneArtifacts.LOGGER.info("ARCANE_WINGS layer asked for {} {}: known {}, heard {}, now {}",
+                    entity.getType(), entity.getId(), HoardVisuals.CLIENT_WINGS.keySet(), heard, entity.level().getGameTime());
+        }
         if (wings == null || wings.states().isEmpty() || heard == null || entity.level().getGameTime() - heard > STALE || entity.isInvisible()) {
             SPREAD.remove(entity.getId());
             return;
