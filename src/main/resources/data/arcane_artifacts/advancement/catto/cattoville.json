@@ -17,13 +17,9 @@
   },
   "criteria": {
     "done": {
-      "trigger": "minecraft:location",
+      "trigger": "arcane_artifacts:event",
       "conditions": {
-        "player": {
-          "location": {
-            "structures": "#minecraft:village"
-          }
-        }
+        "event": "catto_village_seen"
       }
     }
   },

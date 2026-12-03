@@ -188,8 +188,8 @@ TABS['chains'] = ('minecraft:textures/block/polished_blackstone_bricks.png', [
 TABS['cult'] = ('minecraft:textures/block/deepslate.png', [
     ('root', 'calcite', 't', False, None, 'Не наступай на линии', 'Проведи мелом черту',
      "Don't Step on the Lines", 'Draw a line in chalk', one(ev('chalk_drawn'))),
-    ('sigil', 'glass', 't', False, 'root', 'Узнал себя в зеркале', 'Площадка распознала начерченный сигил',
-     'Saw Myself in the Mirror', 'The site recognised a sigil you drew', one(ev('sigil_recognized'))),
+    ('sigil', 'glass', 't', False, 'root', 'Узнал себя в зеркале', 'Площадка узнала сигил, начерченный повёрнутым или отражённым',
+     'Saw Myself in the Mirror', 'The site knew a sigil you drew turned or mirrored', one(ev('sigil_recognized'))),
     ('circle_closed', 'candle', 'g', False, 'root', 'Круг замкнулся', 'Начни обряд у Сердца круга',
      'The Circle Is Closed', 'Begin a rite at the Heart of the Circle', one(ev('rite_started'))),
     ('places', 'firework_star', 'g', False, 'circle_closed', 'Все по местам', 'Заверши обряд вчетвером и больше',
@@ -225,8 +225,8 @@ TABS['poor_magic'] = ('minecraft:textures/block/spruce_planks.png', [
      'No Diploma Required', 'Fire a revolver or a sawn-off', one(ev('gun_fired'))),
     ('caliber', 'spectral_arrow', 't', False, 'root', 'Заклинание калибра .45', 'Попади в существо магическим патроном',
      'A .45 Calibre Spell', 'Hit a creature with a magic round', one(ev('gun_fired_magic'))),
-    ('workshop', 'smithing_table', 't', False, 'root', 'Мастерская Фаррадея', 'Добудь револьвер или обрез',
-     "Farraday's Workshop", 'Get a revolver or a sawn-off', one(inv('revolver', 'sawn_off'))),
+    ('workshop', 'smithing_table', 't', False, 'root', 'Мастерская Фаррадея', 'Забери с оружейного верстака ствол с деталями',
+     "Farraday's Workshop", "Take a gun fitted with parts off Farraday's bench", one(ev('gun_assembled'))),
     ('two_hands', 'crossbow', 'g', False, 'workshop', 'Две руки — два аргумента', 'Выстрели с двух рук',
      'Two Hands, Two Arguments', 'Fire two guns at once', one(ev('gun_dual_fire'))),
     ('free_shot', 'gunpowder', 'g', False, 'two_hands', 'Патрон не кончился', 'Выстрели, не потратив патрон, в комплекте «Бедная магия»',
@@ -246,8 +246,8 @@ TABS['catto'] = ('minecraft:textures/block/orange_wool.png', [
      'A Working Cat', 'Your Catto did 50 tasks', one(ev('catto_task_done', 50))),
     ('dream_guard', 'iron_sword', 'c', False, 'working_cat', 'Страж моих снов', 'Котто убил врага, пока у тебя меньше трети здоровья',
      'Guardian of My Dreams', 'Your Catto slew a foe while you were below a third of your health', one(ev('catto_rescue'))),
-    ('cattoville', 'bell', 't', False, 'root', 'Котовиль', 'Зайди в деревню: там бывают ларьки Котто',
-     'Cattoville', 'Walk into a village: Catto stalls are found there', one(structure('#minecraft:village'))),
+    ('cattoville', 'bell', 't', False, 'root', 'Котовиль', 'Найди в деревне ларёк Котто',
+     'Cattoville', 'Find a Catto stall in a village', one(ev('catto_village_seen'))),
 ])
 
 TABS['abyss'] = (NS + ':textures/block/astral_snow.png', [

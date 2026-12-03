@@ -73,4 +73,17 @@ public final class AdvancementGameTests {
         helper.assertFalse(instance.matches("rite_started", 0, ""), "Another event is not");
         helper.succeed();
     }
+
+    @GameTest(template = ARENA)
+    public static void aTurnedSigilIsToldApart(GameTestHelper helper) {
+        var rog = com.soulinchains.arcaneartifacts.rite.Sigil.ROG;
+        int[][] mirrored = new int[rog.lines.length][];
+        for (int i = 0; i < rog.lines.length; i++) {
+            mirrored[i] = new int[]{(rog.lines[i][0] / 3) * 3 + 2 - rog.lines[i][0] % 3, (rog.lines[i][1] / 3) * 3 + 2 - rog.lines[i][1] % 3};
+        }
+        helper.assertTrue(com.soulinchains.arcaneartifacts.rite.Sigil.match(mirrored) == rog, "A mirrored Horn is still the Horn");
+        helper.assertFalse(com.soulinchains.arcaneartifacts.rite.Sigil.sameLines(mirrored, rog.lines), "...but drawn differently from the Book");
+        helper.assertTrue(com.soulinchains.arcaneartifacts.rite.Sigil.sameLines(rog.lines, rog.lines), "The Book's own drawing is not turned");
+        helper.succeed();
+    }
 }

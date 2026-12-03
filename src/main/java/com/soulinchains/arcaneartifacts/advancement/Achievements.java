@@ -316,6 +316,13 @@ public final class Achievements {
                 fire(player, "catto_dressed");
             }
         }
+        // a village with a Catto stall: a Catto Cushion close by, inside a village
+        if (player.tickCount % (POLL * 5) == 0) {
+            level.getPoiManager().findClosest(poi -> poi.is(com.soulinchains.arcaneartifacts.catto.CattoVillage.CUSHION_POI.getKey()),
+                            player.blockPosition(), 10, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY)
+                    .filter(pos -> level.structureManager().getStructureWithPieceAt(pos, net.minecraft.tags.StructureTags.VILLAGE).isValid())
+                    .ifPresent(pos -> fire(player, "catto_village_seen"));
+        }
         // walking past an Amanitoid that holds nothing against you
         for (var guard : level.getEntitiesOfClass(com.soulinchains.arcaneartifacts.entity.Amanitoid.class, player.getBoundingBox().inflate(4))) {
             if (guard.getTarget() != player && !player.isSpectator()) {

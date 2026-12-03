@@ -10,10 +10,10 @@ import java.util.List;
 
 /**
  * What is drawn on one 3x3 place of the field: the sigil it matches (or null), the colour it is drawn in, and whether the
- * colour is right for that sigil. An empty place reads as {@link #EMPTY}.
+ * colour is right for that sigil, and whether the figure is turned or mirrored against the Book's drawing. An empty place reads as {@link #EMPTY}.
  */
-public record SigilReading(@Nullable Sigil sigil, @Nullable ChalkColor color, int marks, boolean colorOk) {
-    public static final SigilReading EMPTY = new SigilReading(null, null, 0, false);
+public record SigilReading(@Nullable Sigil sigil, @Nullable ChalkColor color, int marks, boolean colorOk, boolean turned) {
+    public static final SigilReading EMPTY = new SigilReading(null, null, 0, false, false);
 
     public boolean empty() {
         return marks == 0;
@@ -62,6 +62,7 @@ public record SigilReading(@Nullable Sigil sigil, @Nullable ChalkColor color, in
         Sigil sigil = Sigil.match(lines.toArray(new int[0][]));
         ChalkColor drawn = color == null ? ChalkColor.BONE : color;
         boolean ok = sigil != null && !mixed && drawn.serves(sigil.color);
-        return new SigilReading(sigil, drawn, marks, ok);
+        int[][] drawnLines = lines.toArray(new int[0][]);
+        return new SigilReading(sigil, drawn, marks, ok, sigil != null && !Sigil.sameLines(drawnLines, sigil.lines));
     }
 }

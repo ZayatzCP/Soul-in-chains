@@ -328,7 +328,7 @@ public class RiteHeartBlockEntity extends BlockEntity {
             player.displayClientMessage(Component.translatable("arcane_artifacts.rite.cannot." + problem), false);
         }
         scanned.places.forEach((place, reading) -> {
-            if (!reading.empty() && reading.sigil() != null && reading.valid()) {
+            if (!reading.empty() && reading.valid() && reading.turned()) {
                 com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "sigil_recognized");
             }
             if (!reading.empty()) {

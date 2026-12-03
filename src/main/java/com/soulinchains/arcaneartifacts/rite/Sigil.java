@@ -78,6 +78,19 @@ public enum Sigil {
         return lines.length == 0 ? null : BY_SHAPE.get(canonical(lines));
     }
 
+    /** Whether two figures have exactly the same lines (the same turn and mirror). */
+    public static boolean sameLines(int[][] a, int[][] b) {
+        return lineSet(a).equals(lineSet(b));
+    }
+
+    private static Set<String> lineSet(int[][] lines) {
+        Set<String> set = new TreeSet<>();
+        for (int[] line : lines) {
+            set.add(Math.min(line[0], line[1]) + "-" + Math.max(line[0], line[1]));
+        }
+        return set;
+    }
+
     private static int turn(int cell) {
         int r = cell / 3;
         int c = cell % 3;

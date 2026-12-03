@@ -42,6 +42,12 @@ public class GunsmithMenu extends AbstractContainerMenu {
             public int getMaxStackSize() {
                 return 1;
             }
+
+            @Override
+            public void onTake(Player player, ItemStack stack) {
+                assembled(player, stack);
+                super.onTake(player, stack);
+            }
         });
         for (GunPartItem.Slot partSlot : GunPartItem.Slot.values()) {
             int index = partSlot.ordinal() + 1;
@@ -112,6 +118,13 @@ public class GunsmithMenu extends AbstractContainerMenu {
         }
     }
 
+    /** A gun taken off the bench with parts fitted counts for the Farraday's Workshop advancement. */
+    private static void assembled(Player player, ItemStack gun) {
+        if (!gun.isEmpty() && GunParts.all(gun).stream().anyMatch(part -> !part.isEmpty())) {
+            com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "gun_assembled");
+        }
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
@@ -124,6 +137,9 @@ public class GunsmithMenu extends AbstractContainerMenu {
         if (index < benchSlots) {
             if (!moveItemStackTo(stack, benchSlots, slots.size(), true)) {
                 return ItemStack.EMPTY;
+            }
+            if (index == 0) {
+                assembled(player, copy);
             }
         } else if (stack.getItem() instanceof MagicGunItem) {
             if (!moveItemStackTo(stack, 0, 1, false)) {

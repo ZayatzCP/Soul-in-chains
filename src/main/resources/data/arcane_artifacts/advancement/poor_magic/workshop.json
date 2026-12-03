@@ -17,16 +17,9 @@
   },
   "criteria": {
     "done": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "arcane_artifacts:event",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "arcane_artifacts:revolver",
-              "arcane_artifacts:sawn_off"
-            ]
-          }
-        ]
+        "event": "gun_assembled"
       }
     }
   },
