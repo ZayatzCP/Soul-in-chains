@@ -116,6 +116,7 @@ public final class HoardVisuals {
         }
         if (!wings(player)) {
             player.getPersistentData().remove(DASH);
+            player.getPersistentData().remove(DIVE);
             return;
         }
         if (StoneHoard.count(player) < WING_BLOCKS) {
@@ -144,6 +145,64 @@ public final class HoardVisuals {
             }
             player.getPersistentData().remove(DASH);
         }
+        dive(player);
+    }
+
+    // ------------------------------------------------------------------ the dive
+
+    /** A full dash aimed at least this far down (the gaze's y) is a dive... */
+    static final double DIVE_PITCH = -0.3;
+    /** ...that strikes if it reaches the ground within this many ticks. */
+    static final int DIVE_TICKS = 100;
+    public static final float DIVE_DAMAGE = 28F;
+    public static final double DIVE_RADIUS = 6;
+    private static final String DIVE = ArcaneArtifacts.MODID + ":wing_dive_until";
+    private static final String DIVE_AMP = ArcaneArtifacts.MODID + ":wing_dive_amp";
+    private static final String DIVE_AOE = ArcaneArtifacts.MODID + ":wing_dive_aoe";
+    private static final String DIVE_HARMLESS = ArcaneArtifacts.MODID + ":wing_dive_harmless";
+
+    /** Remembers the augments the wings were cast with: Amplify makes the dive strike harder, AOE wider; Harmless not at all. */
+    public static void diveStrength(Player player, int amp, double aoe, boolean harmless) {
+        player.getPersistentData().putInt(DIVE_AMP, amp);
+        player.getPersistentData().putDouble(DIVE_AOE, Math.max(0, aoe));
+        player.getPersistentData().putBoolean(DIVE_HARMLESS, harmless);
+    }
+
+    public static boolean diving(Player player) {
+        return player.getPersistentData().getLong(DIVE) > 0;
+    }
+
+    /** While a dive lasts: on striking the ground (or a wall) it lands like Cataclysm; after five seconds it is over. */
+    static void dive(ServerPlayer player) {
+        long until = player.getPersistentData().getLong(DIVE);
+        if (until <= 0) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        if (now > until) {
+            player.getPersistentData().remove(DIVE);
+            return;
+        }
+        if (now - (until - DIVE_TICKS) >= 2 && (player.onGround() || player.horizontalCollision || player.isInWater())) {
+            player.getPersistentData().remove(DIVE);
+            strike(player);
+        }
+    }
+
+    /** The dive's blow, at the player's feet: Cataclysm's, with the wings' Amplify and AOE. The diver is not hurt. */
+    public static void strike(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        boolean harmless = player.getPersistentData().getBoolean(DIVE_HARMLESS);
+        float damage = harmless ? 0F : Math.max(4F, DIVE_DAMAGE + 6F * player.getPersistentData().getInt(DIVE_AMP));
+        double radius = DIVE_RADIUS + 1.5 * player.getPersistentData().getDouble(DIVE_AOE);
+        List<BlockState> hoard = StoneHoard.of(player);
+        List<BlockState> looks = hoard.isEmpty() ? List.of(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState())
+                : List.copyOf(hoard.subList(0, Math.min(18, hoard.size())));
+        player.fallDistance = 0;
+        StonePhenomena.blast(level, player.getUUID(), player, player.position(), damage, radius, looks, !harmless, "arcane_artifacts:glyph_stone_wings");
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "wing_dive");
     }
 
     /** The dash: speed along the gaze, from about one and a half to over three blocks a tick. Returns the new motion. */
@@ -161,11 +220,14 @@ public final class HoardVisuals {
     }
 
     public static Vec3 dash(ServerPlayer player, int charge) {
+        Vec3 look = player.getLookAngle();
         if (charge >= DASH_MAX) {
             com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "wing_dash_full");
+            if (look.y < DIVE_PITCH) {
+                player.getPersistentData().putLong(DIVE, player.level().getGameTime() + DIVE_TICKS);
+            }
         }
         double power = 0.8 + 2.6 * Math.min(1, charge / (double) DASH_MAX);
-        Vec3 look = player.getLookAngle();
         Vec3 motion = player.getDeltaMovement().scale(0.4).add(look.scale(power));
         player.setDeltaMovement(motion);
         player.hurtMarked = true;
@@ -271,6 +333,9 @@ public final class HoardVisuals {
         } else {
             SENT.put(shown.getId(), payload);
         }
+        if (last == null && !states.isEmpty()) {
+            ArcaneArtifacts.LOGGER.debug("Stone wings opened on entity {}", shown.getId());
+        }
         if (shown instanceof ServerPlayer player && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, payload);
         } else {
@@ -305,6 +370,9 @@ public final class HoardVisuals {
                 CLIENT_WINGS.remove(payload.entityId());
                 CLIENT_HEARD.remove(payload.entityId());
             } else {
+                if (!CLIENT_WINGS.containsKey(payload.entityId())) {
+                    ArcaneArtifacts.LOGGER.info("ARCANE_WINGS heard: entity {} wears {} blocks, flying {}", payload.entityId(), payload.states().size(), payload.flying());
+                }
                 CLIENT_WINGS.put(payload.entityId(), payload);
                 CLIENT_HEARD.put(payload.entityId(), context.player().level().getGameTime());
             }

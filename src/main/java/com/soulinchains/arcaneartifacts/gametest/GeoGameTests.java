@@ -230,6 +230,73 @@ public final class GeoGameTests {
     }
 
     @GameTest(template = ARENA)
+    public static void cataclysmSmashesAllButObsidian(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FakePlayer player = mage(helper, "smasher");
+        BlockPos center = helper.absolutePos(new BlockPos(4, 2, 4));
+        BlockState[] kinds = {Blocks.STONE.defaultBlockState(), Blocks.OAK_LOG.defaultBlockState(), Blocks.IRON_ORE.defaultBlockState(),
+                Blocks.STONE_BRICKS.defaultBlockState(), Blocks.CHEST.defaultBlockState(), Blocks.GLASS.defaultBlockState()};
+        int k = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 1, 1))) {
+            level.setBlock(pos, kinds[k++ % kinds.length], 3);
+        }
+        level.setBlock(center.offset(1, 0, 0), Blocks.OBSIDIAN.defaultBlockState(), 3);
+        level.setBlock(center.offset(-1, 0, 0), Blocks.CRYING_OBSIDIAN.defaultBlockState(), 3);
+        level.setBlock(center.offset(0, 0, 1), Blocks.BEDROCK.defaultBlockState(), 3);
+        helper.assertTrue(StoneHoard.destructible(level, center, player) && StoneHoard.destructible(level, center.offset(0, 1, 0), player),
+                "Ordinary blocks are fair game");
+        helper.assertFalse(StoneHoard.destructible(level, center.offset(1, 0, 0), player), "Obsidian holds");
+        helper.assertFalse(StoneHoard.destructible(level, center.offset(0, 0, 1), player), "Bedrock holds");
+        int broken = StonePhenomena.crater(level, player, Vec3.atBottomCenterOf(center.above()), 6);
+        helper.assertTrue(broken >= 10, "The crater smashes the heap: " + broken);
+        helper.assertTrue(level.getBlockState(center).isAir() && level.getBlockState(center.offset(0, 1, 0)).isAir(), "Its heart is gone");
+        helper.assertTrue(level.getBlockState(center.offset(1, 0, 0)).is(Blocks.OBSIDIAN)
+                && level.getBlockState(center.offset(-1, 0, 0)).is(Blocks.CRYING_OBSIDIAN)
+                && level.getBlockState(center.offset(0, 0, 1)).is(Blocks.BEDROCK), "Obsidian, crying obsidian and bedrock stay");
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
+    public static void aFullDiveStrikesLikeCataclysm(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FakePlayer player = mage(helper, "diver");
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        for (int i = 0; i < 12; i++) {
+            StoneHoard.add(player, Blocks.STONE.defaultBlockState());
+        }
+        Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 2, 4)));
+        player.moveTo(at.x, at.y + 6, at.z, 0F, 80F);
+        HoardVisuals.grantWings(player, 400);
+        HoardVisuals.diveStrength(player, 2, 0, false);
+        Zombie near = helper.spawn(EntityType.ZOMBIE, new BlockPos(6, 2, 4));
+        near.setNoAi(true);
+        Zombie far = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 4));
+        far.moveTo(at.x + HoardVisuals.DIVE_RADIUS + 2, at.y, at.z);
+        far.setNoAi(true);
+        float health = near.getHealth();
+        player.startFallFlying();
+        player.setShiftKeyDown(true);
+        for (int i = 0; i < HoardVisuals.DASH_MAX + 5; i++) {
+            HoardVisuals.wingFlight(player);
+        }
+        player.setShiftKeyDown(false);
+        HoardVisuals.wingFlight(player);
+        helper.assertTrue(HoardVisuals.diving(player), "A full dash aimed down is a dive");
+        helper.runAfterDelay(3, () -> {
+            player.moveTo(at.x, at.y, at.z, 0F, 80F);
+            player.setOnGround(true);
+            HoardVisuals.wingFlight(player);
+            helper.assertFalse(HoardVisuals.diving(player), "The dive ends on the ground");
+            helper.assertTrue(near.getHealth() < health - 10, "Those near are struck hard (Amplify): " + near.getHealth());
+            helper.assertTrue(far.getHealth() == far.getMaxHealth(), "Those beyond the radius are not");
+            helper.assertTrue(player.getHealth() == player.getMaxHealth(), "The diver is unhurt");
+            StoneHoard.clear(player);
+            HoardVisuals.clear(player.getUUID());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = ARENA)
     public static void theStoneShieldTakesBlowsFromItsSide(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         FakePlayer player = mage(helper, "shieldbearer");

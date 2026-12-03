@@ -37,6 +37,7 @@ public final class StoneWingsLayer<T extends LivingEntity, M extends HumanoidMod
     private static final Vec3 BETWEEN = new Vec3(0, -0.2, 0.2);
 
     private final BlockRenderDispatcher blocks;
+    private static boolean told;
 
     public StoneWingsLayer(RenderLayerParent<T, M> parent) {
         super(parent);
@@ -52,14 +53,17 @@ public final class StoneWingsLayer<T extends LivingEntity, M extends HumanoidMod
             SPREAD.remove(entity.getId());
             return;
         }
+        if (!told) {
+            told = true;
+            com.soulinchains.arcaneartifacts.ArcaneArtifacts.LOGGER.info("ARCANE_WINGS drawn on {}", entity.getType());
+        }
         float[] eased = ease(entity.getId(), wings.flying() || entity.isFallFlying(), entity.isFallFlying(), ageInTicks);
         float spread = eased[0];
         // In a glide the body lies along the flight, so "behind" is towards the feet: the wings trail that way and lie in
         // the plane of the back, as an elytra's do.
         double bend = eased[1] * Math.PI / 2;
         Vec3 back = new Vec3(0, -Math.sin(bend), Math.cos(bend));
-        double lift = BirdWing.liftAt(ageInTicks, spread);
-        double fold = BirdWing.foldAt(ageInTicks, spread);
+        BirdWing.Pose shape = BirdWing.poseAt(ageInTicks, spread);
         List<BlockState> states = wings.states();
 
         pose.pushPose();
@@ -67,7 +71,7 @@ public final class StoneWingsLayer<T extends LivingEntity, M extends HumanoidMod
         getParentModel().body.translateAndRotate(pose);
         pose.scale(-1F, -1F, 1F);
         for (int side : new int[]{1, -1}) {
-            List<BirdWing.Feather> feathers = BirdWing.wing(BETWEEN, back, RIGHT, lift, fold, side);
+            List<BirdWing.Feather> feathers = BirdWing.wing(BETWEEN, back, RIGHT, shape, side);
             for (int i = 0; i < feathers.size(); i++) {
                 feather(pose, buffers, light, feathers.get(i), states.get(i % states.size()));
             }

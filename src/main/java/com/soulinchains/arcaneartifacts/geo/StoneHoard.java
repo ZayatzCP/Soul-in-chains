@@ -119,6 +119,24 @@ public final class StoneHoard {
 
     // ------------------------------------------------------------------ tearing
 
+    /** Blocks no stone glyph breaks, besides the unbreakable ones and those as tough as obsidian (see {@link #destructible}). */
+    public static final TagKey<Block> STONE_PROOF = TagKey.create(Registries.BLOCK, ArcaneArtifacts.id("stone_proof"));
+
+    /**
+     * Whether Cataclysm, the wings' dive and their kin may smash this block: anything at all, but for the unbreakable (bedrock,
+     * portals, barriers), blocks as hard or as blast-proof as obsidian (obsidian, crying obsidian, reinforced deepslate,
+     * netherite, respawn anchors...), the {@link #STONE_PROOF} tag, plain fluids, and claims the caster may not break in.
+     */
+    public static boolean destructible(ServerLevel level, BlockPos pos, LivingEntity caster) {
+        BlockState state = level.getBlockState(pos);
+        if (state.isAir() || state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock || state.is(STONE_PROOF)) {
+            return false;
+        }
+        float hardness = state.getDestroySpeed(level, pos);
+        return hardness >= 0 && hardness < 50 && state.getBlock().getExplosionResistance() < 1200
+                && BlockUtil.destroyRespectsClaim(ANFakePlayer.getOrFakePlayer(level, caster), level, pos);
+    }
+
     /** Whether the caster may tear this block out of the world into a hoard. */
     public static boolean tearable(ServerLevel level, BlockPos pos, LivingEntity caster) {
         BlockState state = level.getBlockState(pos);

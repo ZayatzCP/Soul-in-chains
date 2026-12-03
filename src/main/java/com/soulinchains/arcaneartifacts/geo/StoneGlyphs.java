@@ -451,6 +451,7 @@ public final class StoneGlyphs {
             }
             int ticks = Math.max(100, BASE_TICKS + (int) Math.round(stats.getDurationMultiplier() * 200));
             HoardVisuals.grantWings(player, ticks);
+            HoardVisuals.diveStrength(player, amp(stats), stats.getAoeMultiplier(), MagicHandler.isHarmless(context));
             level.playSound(null, player.blockPosition(), SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.6F, 1.4F);
             StoneHoard.report(player, "arcane_artifacts.stone.wings", ticks / 20);
         }
@@ -468,7 +469,7 @@ public final class StoneGlyphs {
         @NotNull
         @Override
         public Set<AbstractAugment> getCompatibleAugments() {
-            return augmentSetOf(AugmentExtendTime.INSTANCE, AugmentDurationDown.INSTANCE);
+            return augmentSetOf(AugmentExtendTime.INSTANCE, AugmentDurationDown.INSTANCE, AugmentAmplify.INSTANCE, AugmentAOE.INSTANCE);
         }
 
         @Override
@@ -476,11 +477,14 @@ public final class StoneGlyphs {
             super.addAugmentDescriptions(map);
             map.put(AugmentExtendTime.INSTANCE, "Ten seconds more of flight.");
             map.put(AugmentDurationDown.INSTANCE, "The wings fold sooner.");
+            map.put(AugmentAmplify.INSTANCE, "The dive strikes harder.");
+            map.put(AugmentAOE.INSTANCE, "The dive strikes wider.");
         }
 
         @Override
         public String getBookDescription() {
-            return "Twelve blocks of your Stone Hoard spread behind your back as wings: you fly for 20 seconds. Needs 12 blocks.";
+            return "Twelve blocks of your Stone Hoard spread behind your back as wings: you fly for 20 seconds. Dive at the ground with a "
+                    + "fully charged dash and you strike it like Cataclysm. Needs 12 blocks.";
         }
 
         @Override

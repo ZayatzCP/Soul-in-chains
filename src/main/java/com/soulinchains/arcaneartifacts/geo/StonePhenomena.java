@@ -598,41 +598,7 @@ public final class StonePhenomena {
 
         private void impact() {
             cancelled();
-            // the flash and the fire
-            level.sendParticles(ParticleTypes.FLASH, target.x, target.y + 1, target.z, 3, 0.5, 0.5, 0.5, 0);
-            for (int i = 0; i < 5; i++) {
-                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, target.x + (level.random.nextDouble() - 0.5) * radius,
-                        target.y + 1 + level.random.nextDouble() * 2, target.z + (level.random.nextDouble() - 0.5) * radius, 1, 0, 0, 0, 0);
-            }
-            level.sendParticles(ParticleTypes.FLAME, target.x, target.y + 1, target.z, 260, radius * 0.4, 1.2, radius * 0.4, 0.35);
-            level.sendParticles(ParticleTypes.LAVA, target.x, target.y + 1, target.z, 60, radius * 0.4, 0.5, radius * 0.4, 0);
-            level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, target.x, target.y + 1, target.z, 60, radius * 0.5, 1, radius * 0.5, 0.05);
-            for (BlockState look : looks.subList(0, Math.min(6, looks.size()))) {
-                crumble(level, look, target.add(0, 1.5, 0), 40);
-            }
-            level.playSound(null, target.x, target.y, target.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 6F, 0.45F);
-            level.playSound(null, target.x, target.y, target.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 3F, 0.6F);
-            // the blow
-            Entity source = caster.get();
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(target, target).inflate(radius), LivingEntity::isAlive)) {
-                double distance = living.position().distanceTo(target);
-                if (distance > radius) {
-                    continue;
-                }
-                float dealt = (float) (damage * (1 - 0.6 * distance / radius));
-                com.soulinchains.arcaneartifacts.advancement.Achievements.markGlyph(living, source, "arcane_artifacts:glyph_cataclysm");
-                if (strike(level, source, living, dealt)) {
-                    living.igniteForSeconds(4);
-                    Vec3 push = living.position().subtract(target).normalize().scale(1.6);
-                    living.push(push.x, 0.8, push.z);
-                    living.hurtMarked = true;
-                }
-            }
-            Phenomena.add(new Shockwave(level, owner, target, radius * 2.2));
-            Phenomena.add(new Debris(level, owner, target, looks.subList(0, Math.min(18, looks.size()))));
-            if (scorch && source instanceof LivingEntity living) {
-                scorch(level, living, target, radius * 0.85);
-            }
+            blast(level, owner, caster.get(), target, damage, radius, looks, scorch, "arcane_artifacts:glyph_cataclysm");
         }
 
         @Override
@@ -640,6 +606,80 @@ public final class StonePhenomena {
             parts.forEach(Display.BlockDisplay::discard);
             parts.clear();
         }
+    }
+
+    /**
+     * The blow of something huge striking the ground (Cataclysm's meteor, the stone wings' dive): flash, fire and thunder;
+     * every creature within the radius is hurt (less towards the edge), set alight and thrown; a shockwave and flying debris;
+     * and, if it may {@code ruin}, a crater smashed into whatever stood there (see {@link #crater}) and scorched.
+     */
+    public static void blast(ServerLevel level, UUID owner, @Nullable Entity source, Vec3 target, float damage, double radius,
+                             List<BlockState> looks, boolean ruin, String glyph) {
+        // the flash and the fire
+        level.sendParticles(ParticleTypes.FLASH, target.x, target.y + 1, target.z, 3, 0.5, 0.5, 0.5, 0);
+        for (int i = 0; i < 5; i++) {
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, target.x + (level.random.nextDouble() - 0.5) * radius,
+                    target.y + 1 + level.random.nextDouble() * 2, target.z + (level.random.nextDouble() - 0.5) * radius, 1, 0, 0, 0, 0);
+        }
+        level.sendParticles(ParticleTypes.FLAME, target.x, target.y + 1, target.z, 260, radius * 0.4, 1.2, radius * 0.4, 0.35);
+        level.sendParticles(ParticleTypes.LAVA, target.x, target.y + 1, target.z, 60, radius * 0.4, 0.5, radius * 0.4, 0);
+        level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, target.x, target.y + 1, target.z, 60, radius * 0.5, 1, radius * 0.5, 0.05);
+        for (BlockState look : looks.subList(0, Math.min(6, looks.size()))) {
+            crumble(level, look, target.add(0, 1.5, 0), 40);
+        }
+        level.playSound(null, target.x, target.y, target.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 6F, 0.45F);
+        level.playSound(null, target.x, target.y, target.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 3F, 0.6F);
+        // the blow
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(target, target).inflate(radius), LivingEntity::isAlive)) {
+            double distance = living.position().distanceTo(target);
+            if (distance > radius) {
+                continue;
+            }
+            float dealt = (float) (damage * (1 - 0.6 * distance / radius));
+            com.soulinchains.arcaneartifacts.advancement.Achievements.markGlyph(living, source, glyph);
+            if (strike(level, source, living, dealt)) {
+                living.igniteForSeconds(4);
+                Vec3 push = living.position().subtract(target).normalize().scale(1.6);
+                living.push(push.x, 0.8, push.z);
+                living.hurtMarked = true;
+            }
+        }
+        Phenomena.add(new Shockwave(level, owner, target, radius * 2.2));
+        Phenomena.add(new Debris(level, owner, target, looks.subList(0, Math.min(18, looks.size()))));
+        if (ruin && source instanceof LivingEntity living) {
+            crater(level, living, target, radius);
+            scorch(level, living, target, radius * 0.85);
+        }
+    }
+
+    /**
+     * Smashes a crater where something huge struck: every block the caster may destroy ({@link StoneHoard#destructible} - all
+     * but bedrock, obsidian and their like) within a dome over the point (as wide as 0.7 of the radius, 0.7 of that high) and
+     * a bowl under it (0.45 deep) is gone, the edge left ragged. Containers spill what they held. Returns how many went.
+     */
+    public static int crater(ServerLevel level, LivingEntity caster, Vec3 center, double radius) {
+        double wide = radius * 0.7;
+        double high = wide * 0.7;
+        double deep = wide * 0.45;
+        BlockPos base = BlockPos.containing(center.x, center.y - 0.5, center.z);
+        int r = (int) Math.ceil(wide);
+        int broken = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(base.offset(-r, -(int) Math.ceil(deep), -r), base.offset(r, (int) Math.ceil(high), r))) {
+            double dx = (pos.getX() - base.getX()) / wide;
+            double dz = (pos.getZ() - base.getZ()) / wide;
+            int dyBlocks = pos.getY() - base.getY();
+            double dy = dyBlocks >= 0 ? dyBlocks / high : dyBlocks / deep;
+            double d = dx * dx + dy * dy + dz * dz;
+            // a ragged edge: the outer shell breaks only here and there
+            if (d > 1 || d > 0.7 && level.random.nextFloat() < (float) ((d - 0.7) / 0.3)) {
+                continue;
+            }
+            if (StoneHoard.destructible(level, pos, caster)) {
+                level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                broken++;
+            }
+        }
+        return broken;
     }
 
     /**
