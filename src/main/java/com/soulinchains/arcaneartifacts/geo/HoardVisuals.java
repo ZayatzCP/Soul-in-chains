@@ -322,7 +322,7 @@ public final class HoardVisuals {
      * once a second while open, so a player who comes into view sees them too.
      */
     public static void sendWings(net.minecraft.world.entity.Entity shown, List<BlockState> states, boolean flying, long time) {
-        WingsPayload payload = new WingsPayload(shown.getId(), flying, states);
+        WingsPayload payload = new WingsPayload(shown.getUUID(), flying, states);
         WingsPayload last = SENT.get(shown.getId());
         boolean changed = last == null ? !states.isEmpty() : !last.equals(payload);
         if (!changed && (states.isEmpty() || time % 20 != 0)) {
@@ -344,11 +344,11 @@ public final class HoardVisuals {
     }
 
     /** Server -> clients: the stone wings an entity wears (no blocks: none), and whether it flies. */
-    public record WingsPayload(int entityId, boolean flying, List<BlockState> states) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+    public record WingsPayload(java.util.UUID entity, boolean flying, List<BlockState> states) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
         public static final Type<WingsPayload> TYPE = new Type<>(ArcaneArtifacts.id("stone_wings"));
         public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, WingsPayload> STREAM_CODEC =
                 net.minecraft.network.codec.StreamCodec.composite(
-                        net.minecraft.network.codec.ByteBufCodecs.VAR_INT, WingsPayload::entityId,
+                        net.minecraft.core.UUIDUtil.STREAM_CODEC, WingsPayload::entity,
                         net.minecraft.network.codec.ByteBufCodecs.BOOL, WingsPayload::flying,
                         net.minecraft.network.codec.ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY)
                                 .apply(net.minecraft.network.codec.ByteBufCodecs.list(WING_STATES)), WingsPayload::states,
@@ -360,21 +360,21 @@ public final class HoardVisuals {
         }
     }
 
-    /** The wings each entity wears, as the client last heard (plain data, safe on both sides), and when it heard it. */
-    public static final Map<Integer, WingsPayload> CLIENT_WINGS = new java.util.concurrent.ConcurrentHashMap<>();
-    public static final Map<Integer, Long> CLIENT_HEARD = new java.util.concurrent.ConcurrentHashMap<>();
+    /** The wings each entity wears (by UUID: entity ids need not match between server and client), as the client last heard (plain data, safe on both sides), and when it heard it. */
+    public static final Map<java.util.UUID, WingsPayload> CLIENT_WINGS = new java.util.concurrent.ConcurrentHashMap<>();
+    public static final Map<java.util.UUID, Long> CLIENT_HEARD = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void handleWings(WingsPayload payload, net.neoforged.neoforge.network.handling.IPayloadContext context) {
         context.enqueueWork(() -> {
             if (payload.states().isEmpty()) {
-                CLIENT_WINGS.remove(payload.entityId());
-                CLIENT_HEARD.remove(payload.entityId());
+                CLIENT_WINGS.remove(payload.entity());
+                CLIENT_HEARD.remove(payload.entity());
             } else {
-                if (!CLIENT_WINGS.containsKey(payload.entityId())) {
-                    ArcaneArtifacts.LOGGER.info("ARCANE_WINGS heard: entity {} wears {} blocks, flying {}", payload.entityId(), payload.states().size(), payload.flying());
+                if (!CLIENT_WINGS.containsKey(payload.entity())) {
+                    ArcaneArtifacts.LOGGER.info("ARCANE_WINGS heard: entity {} wears {} blocks, flying {}", payload.entity(), payload.states().size(), payload.flying());
                 }
-                CLIENT_WINGS.put(payload.entityId(), payload);
-                CLIENT_HEARD.put(payload.entityId(), context.player().level().getGameTime());
+                CLIENT_WINGS.put(payload.entity(), payload);
+                CLIENT_HEARD.put(payload.entity(), context.player().level().getGameTime());
             }
         });
     }

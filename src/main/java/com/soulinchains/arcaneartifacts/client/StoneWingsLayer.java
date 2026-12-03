@@ -48,8 +48,8 @@ public final class StoneWingsLayer<T extends LivingEntity, M extends HumanoidMod
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        HoardVisuals.WingsPayload wings = HoardVisuals.CLIENT_WINGS.get(entity.getId());
-        Long heard = HoardVisuals.CLIENT_HEARD.get(entity.getId());
+        HoardVisuals.WingsPayload wings = HoardVisuals.CLIENT_WINGS.get(entity.getUUID());
+        Long heard = HoardVisuals.CLIENT_HEARD.get(entity.getUUID());
         if (ASKED.size() < 8 && !HoardVisuals.CLIENT_WINGS.isEmpty() && ASKED.add(entity.getId())) {
             com.soulinchains.arcaneartifacts.ArcaneArtifacts.LOGGER.info("ARCANE_WINGS layer asked for {} {} at {}: known {}, heard {}, now {}, invisible {}",
                     entity.getType(), entity.getId(), entity.blockPosition(), HoardVisuals.CLIENT_WINGS.keySet(), heard, entity.level().getGameTime(), entity.isInvisible());

@@ -260,17 +260,6 @@ public final class ClientSmokeTest {
                             boolean open = com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster) && hoard.size() >= com.soulinchains.arcaneartifacts.geo.HoardVisuals.WING_BLOCKS;
                             List<BlockState> worn = open ? List.copyOf(hoard.subList(0, Math.min(16, hoard.size()))) : List.<BlockState>of();
                             com.soulinchains.arcaneartifacts.geo.HoardVisuals.sendWings(body, worn, caster.getAbilities().flying, server.overworld().getGameTime());
-                            // the same JVM: also straight into the client's record, so the picture does not hang on the network
-                            int id = body.getId();
-                            boolean flying = caster.getAbilities().flying;
-                            Minecraft.getInstance().execute(() -> {
-                                if (worn.isEmpty()) {
-                                    com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.remove(id);
-                                } else if (Minecraft.getInstance().level != null) {
-                                    com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.put(id, new com.soulinchains.arcaneartifacts.geo.HoardVisuals.WingsPayload(id, flying, worn));
-                                    com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_HEARD.put(id, Minecraft.getInstance().level.getGameTime());
-                                }
-                            });
                             if (current.name().startsWith("wings") && !wingsLogged) {
                                 wingsLogged = true;
                                 ArcaneArtifacts.LOGGER.info("ARCANE_WINGS server side: caster wings {}, hoard {}, stand {} at {}", com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster), hoard.size(), body.getId(), body.blockPosition());
@@ -282,7 +271,7 @@ public final class ClientSmokeTest {
                 if (sceneTicks >= current.hold()) {
                     if (current.name().startsWith("wings") && body != null) {
                         ArcaneArtifacts.LOGGER.info("ARCANE_WINGS scene {}: stand {} known to the client: {}", current.name(), body.getId(),
-                                com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.containsKey(body.getId()));
+                                com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.containsKey(body.getUUID()));
                     }
                     shoot(mc, "spell_" + current.name(), true);
                     scene++;
