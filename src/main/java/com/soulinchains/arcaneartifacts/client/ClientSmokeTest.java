@@ -254,6 +254,11 @@ public final class ClientSmokeTest {
                     if (caster != null) {
                         com.soulinchains.arcaneartifacts.geo.HoardVisuals.update(server.overworld(), caster);
                         com.soulinchains.arcaneartifacts.geo.HoardVisuals.updateWings(server.overworld(), caster);
+                        if (body != null && body.isRemoved()
+                                && server.overworld().getEntity(body.getUUID()) instanceof net.minecraft.world.entity.decoration.ArmorStand again) {
+                            // the chunk was unloaded and loaded again: the same stand, a new object
+                            body = again;
+                        }
                         if (body != null) {
                             // the caster is a fake player nobody sees: its wings are shown on the armour stand
                             List<BlockState> hoard = com.soulinchains.arcaneartifacts.geo.StoneHoard.of(caster);
@@ -272,15 +277,6 @@ public final class ClientSmokeTest {
                     if (current.name().startsWith("wings") && body != null) {
                         ArcaneArtifacts.LOGGER.info("ARCANE_WINGS scene {}: stand {} known to the client: {}", current.name(), body.getId(),
                                 com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.containsKey(body.getUUID()));
-                        if (current.name().equals("wings_open_front") && mc.level != null && mc.getSingleplayerServer() != null) {
-                            net.minecraft.world.phys.AABB near = new net.minecraft.world.phys.AABB(BlockPos.containing(SPELLS)).inflate(8);
-                            ArcaneArtifacts.LOGGER.info("ARCANE_WINGS stands on the server: {} (body {} removed {} uuid {})",
-                                    mc.getSingleplayerServer().overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, near).stream()
-                                            .map(e -> e.getId() + "/" + e.getUUID()).toList(), body.getId(), body.isRemoved(), body.getUUID());
-                            ArcaneArtifacts.LOGGER.info("ARCANE_WINGS stands on the client: {}",
-                                    mc.level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, near).stream()
-                                            .map(e -> e.getId() + "/" + e.getUUID()).toList());
-                        }
                     }
                     shoot(mc, "spell_" + current.name(), true);
                     scene++;
