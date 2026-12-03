@@ -273,7 +273,7 @@ public final class ClientSmokeTest {
                             });
                             if (current.name().startsWith("wings") && !wingsLogged) {
                                 wingsLogged = true;
-                                ArcaneArtifacts.LOGGER.info("ARCANE_WINGS server side: caster wings {}, hoard {}", com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster), hoard.size());
+                                ArcaneArtifacts.LOGGER.info("ARCANE_WINGS server side: caster wings {}, hoard {}, stand {} at {}", com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster), hoard.size(), body.getId(), body.blockPosition());
                             }
                         }
                     }
