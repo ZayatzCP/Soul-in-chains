@@ -266,7 +266,7 @@ public final class ClientSmokeTest {
                 sceneTicks++;
                 if (sceneTicks >= current.hold()) {
                     if (current.name().startsWith("wings") && body != null) {
-                        LOGGER.info("ARCANE_WINGS scene {}: stand {} known to the client: {}", current.name(), body.getId(),
+                        ArcaneArtifacts.LOGGER.info("ARCANE_WINGS scene {}: stand {} known to the client: {}", current.name(), body.getId(),
                                 com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.containsKey(body.getId()));
                     }
                     shoot(mc, "spell_" + current.name(), true);
