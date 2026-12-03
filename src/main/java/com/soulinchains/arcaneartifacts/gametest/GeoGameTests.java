@@ -268,9 +268,10 @@ public final class GeoGameTests {
         player.moveTo(at.x, at.y + 6, at.z, 0F, 80F);
         HoardVisuals.grantWings(player, 400);
         HoardVisuals.diveStrength(player, 2, 0, false);
-        Zombie near = helper.spawn(EntityType.ZOMBIE, new BlockPos(6, 2, 4));
+        // husks: a zombie in daylight would burn and spoil the count
+        net.minecraft.world.entity.monster.Husk near = helper.spawn(EntityType.HUSK, new BlockPos(6, 2, 4));
         near.setNoAi(true);
-        Zombie far = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 4));
+        net.minecraft.world.entity.monster.Husk far = helper.spawn(EntityType.HUSK, new BlockPos(4, 2, 4));
         far.moveTo(at.x + HoardVisuals.DIVE_RADIUS + 2, at.y, at.z);
         far.setNoAi(true);
         float health = near.getHealth();
