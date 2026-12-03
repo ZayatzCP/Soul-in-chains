@@ -48,13 +48,38 @@ public final class BirdWing {
         double yaw = Math.toRadians(bodyYaw);
         Vec3 back = new Vec3(Math.sin(yaw), 0, -Math.cos(yaw));
         Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
-        Vec3 up = new Vec3(0, 1, 0);
-        double lift = lift(time, flying);
-        double fold = fold(time, flying);
+        return wing(at.add(0, 1.45, 0).add(back.scale(0.2)), back, right, lift(time, flying), fold(time, flying), side);
+    }
+
+    /** Raised almost upright and folded close: the wings of someone standing on the ground. */
+    public static final double STAND_LIFT = 1.25;
+    public static final double STAND_FOLD = 0.95;
+
+    /**
+     * The pose between standing and flying: {@code spread} 0 is upright and folded, 1 is spread out and beating. Used by the
+     * client, which draws the wings on the player's back (see client.StoneWingsLayer).
+     */
+    public static double liftAt(double time, double spread) {
+        double stand = STAND_LIFT + Math.sin(time * 0.05) * 0.04;
+        return stand + (lift(time, true) - stand) * spread;
+    }
+
+    public static double foldAt(double time, double spread) {
+        double stand = STAND_FOLD - Math.max(0, Math.sin(time * 0.05)) * 0.05;
+        return stand + (fold(time, true) - stand) * spread;
+    }
+
+    /**
+     * The feathers of one wing grown from the point between the shoulder blades, in the given axes: {@code back} straight
+     * behind the body, {@code right} to its right ({@code up} is their cross). {@code lift} raises the span from level (0) to
+     * upright (pi/2); {@code fold} draws the wing in (0 open, 1 folded).
+     */
+    public static List<Feather> wing(Vec3 between, Vec3 back, Vec3 right, double lift, double fold, int side) {
+        Vec3 up = back.cross(right).normalize();
         // the wing's plane: out along the span, the normal upwards, back
         Vec3 out = right.scale(side * Math.cos(lift)).add(up.scale(Math.sin(lift)));
         Vec3 normal = right.scale(-side * Math.sin(lift)).add(up.scale(Math.cos(lift)));
-        Vec3 shoulder = at.add(0, 1.45, 0).add(back.scale(0.2)).add(right.scale(side * 0.3));
+        Vec3 shoulder = between.add(right.scale(side * 0.3));
         // the bone, in the plane: (along the span, back)
         double[] elbow = {1.5, 0.3 + fold * 0.3};
         double[] wrist = {3.6 - fold * 0.9, -0.15 + fold * 0.9};

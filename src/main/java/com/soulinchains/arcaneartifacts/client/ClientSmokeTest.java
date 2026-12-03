@@ -254,6 +254,13 @@ public final class ClientSmokeTest {
                     if (caster != null) {
                         com.soulinchains.arcaneartifacts.geo.HoardVisuals.update(server.overworld(), caster);
                         com.soulinchains.arcaneartifacts.geo.HoardVisuals.updateWings(server.overworld(), caster);
+                        if (body != null) {
+                            // the caster is a fake player nobody sees: its wings are shown on the armour stand
+                            List<BlockState> hoard = com.soulinchains.arcaneartifacts.geo.StoneHoard.of(caster);
+                            boolean open = com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster) && hoard.size() >= com.soulinchains.arcaneartifacts.geo.HoardVisuals.WING_BLOCKS;
+                            com.soulinchains.arcaneartifacts.geo.HoardVisuals.sendWings(body, open ? List.copyOf(hoard.subList(0, Math.min(16, hoard.size()))) : List.of(),
+                                    caster.getAbilities().flying, server.overworld().getGameTime());
+                        }
                     }
                 });
                 sceneTicks++;

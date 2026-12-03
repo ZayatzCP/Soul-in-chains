@@ -30,8 +30,7 @@ import java.util.UUID;
 /**
  * The hoard made visible: blocks circling their owner in two slow rings, each tumbling as it goes (block displays, moved
  * on the server, eased on the client). While Stone Wings hold, the rings are gone into two great wings of long stone
- * feathers, some fifteen blocks from tip to shoulder, slowly beating; the owner flies, faster than usual. The displays are
- * never saved.
+ * feathers, drawn by the client on the owner's back (upright on the ground, spread in flight). The displays are never saved.
  */
 @EventBusSubscriber(modid = ArcaneArtifacts.MODID)
 public final class HoardVisuals {
@@ -49,7 +48,6 @@ public final class HoardVisuals {
 
     private static final Map<UUID, List<Display.BlockDisplay>> SHOWN_BY = new HashMap<>();
     private static final Map<UUID, List<BlockState>> STATES_BY = new HashMap<>();
-    private static final Map<UUID, List<Display.BlockDisplay>> WINGS_BY = new HashMap<>();
 
     private HoardVisuals() {
     }
@@ -240,58 +238,77 @@ public final class HoardVisuals {
 
     // ------------------------------------------------------------------ the wings
 
-    /** Spreads (or folds) the great wings of a player: bird wings of hoard stone, slowly beating. */
+    /** How many hoard blocks the wings are made of (feathers take them in turn). */
+    static final int WING_STATES = 16;
+    /** What each player was last told about whose wings: their blocks and whether they fly. */
+    private static final Map<Integer, WingsPayload> SENT = new HashMap<>();
+
+    /**
+     * The wings of a player, told to whoever sees them. The client draws them on the player's back (client.StoneWingsLayer),
+     * so they move with the body exactly - upright and folded on the ground, spread and turning with the body in flight, as
+     * an elytra does. The server only says whether they are open, of which blocks, and whether the owner flies.
+     */
     public static void updateWings(ServerLevel level, Player player) {
         boolean open = wings(player) && StoneHoard.count(player) >= WING_BLOCKS && player.isAlive() && !player.isSpectator();
-        List<Display.BlockDisplay> feathers = WINGS_BY.get(player.getUUID());
-        if (feathers != null && (!open || feathers.stream().anyMatch(d -> d.isRemoved() || d.level() != level))) {
-            feathers.forEach(Display.BlockDisplay::discard);
-            WINGS_BY.remove(player.getUUID());
-            feathers = null;
-        }
-        if (!open) {
+        List<BlockState> hoard = StoneHoard.of(player);
+        List<BlockState> states = open ? List.copyOf(hoard.subList(0, Math.min(WING_STATES, hoard.size()))) : List.of();
+        sendWings(player, states, player.isFallFlying() || player.getAbilities().flying, level.getGameTime());
+    }
+
+    /**
+     * Tells the players who see {@code shown} that it wears these wings (none: folded away). Sent when anything changes and
+     * once a second while open, so a player who comes into view sees them too.
+     */
+    public static void sendWings(net.minecraft.world.entity.Entity shown, List<BlockState> states, boolean flying, long time) {
+        WingsPayload payload = new WingsPayload(shown.getId(), flying, states);
+        WingsPayload last = SENT.get(shown.getId());
+        boolean changed = last == null ? !states.isEmpty() : !last.equals(payload);
+        if (!changed && (states.isEmpty() || time % 20 != 0)) {
             return;
         }
-        Vec3 anchor = player.position();
-        if (feathers == null) {
-            feathers = new ArrayList<>();
-            List<BlockState> hoard = StoneHoard.of(player);
-            for (int i = 0; i < BirdWing.COUNT * 2; i++) {
-                BlockState state = hoard.get((i / 2) % hoard.size());
-                Display.BlockDisplay feather = StonePhenomena.display(level, state, new org.joml.Vector3f(1, 1, 1), false, anchor);
-                if (feather != null) {
-                    feathers.add(feather);
-                }
-            }
-            WINGS_BY.put(player.getUUID(), feathers);
+        if (states.isEmpty()) {
+            SENT.remove(shown.getId());
+        } else {
+            SENT.put(shown.getId(), payload);
         }
-        boolean turn = player.level().getGameTime() % 2 == 0;
-        List<BirdWing.Feather> right = BirdWing.wing(player, 1);
-        List<BirdWing.Feather> left = BirdWing.wing(player, -1);
-        for (int i = 0; i < feathers.size(); i++) {
-            Display.BlockDisplay d = feathers.get(i);
-            d.setPos(anchor.x, anchor.y, anchor.z);
-            if (turn) {
-                BirdWing.Feather f = (i % 2 == 0 ? right : left).get(i / 2);
-                pose(d, f, anchor);
-            }
+        if (shown instanceof ServerPlayer player && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, payload);
+        } else {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(shown, payload);
         }
     }
 
-    /** Turns a display into a feather: a thin stone plate with its root at the feather's root, pointing along it. */
-    static void pose(Display.BlockDisplay display, BirdWing.Feather f, Vec3 anchor) {
-        org.joml.Vector3f z = new org.joml.Vector3f((float) f.dir().x, (float) f.dir().y, (float) f.dir().z);
-        org.joml.Vector3f y = new org.joml.Vector3f((float) f.normal().x, (float) f.normal().y, (float) f.normal().z);
-        org.joml.Vector3f x = new org.joml.Vector3f(y).cross(z).normalize();
-        org.joml.Quaternionf q = new org.joml.Quaternionf().setFromNormalized(new org.joml.Matrix3f(x, y, z));
-        // the plate's corner, so that its root edge (middle of the width) sits at the feather's root
-        org.joml.Vector3f corner = new org.joml.Vector3f(-f.width() / 2, -f.thick() / 2, 0).rotate(q);
-        org.joml.Vector3f translation = new org.joml.Vector3f((float) (f.root().x - anchor.x), (float) (f.root().y - anchor.y), (float) (f.root().z - anchor.z)).add(corner);
-        com.soulinchains.arcaneartifacts.mixin.DisplayAccessor accessor = (com.soulinchains.arcaneartifacts.mixin.DisplayAccessor) display;
-        accessor.arcaneArtifacts$setTransformation(new com.mojang.math.Transformation(translation, q,
-                new org.joml.Vector3f(f.width(), f.thick(), f.length()), null));
-        accessor.arcaneArtifacts$setInterpolationDuration(2);
-        accessor.arcaneArtifacts$setInterpolationDelay(0);
+    /** Server -> clients: the stone wings an entity wears (no blocks: none), and whether it flies. */
+    public record WingsPayload(int entityId, boolean flying, List<BlockState> states) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+        public static final Type<WingsPayload> TYPE = new Type<>(ArcaneArtifacts.id("stone_wings"));
+        public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, WingsPayload> STREAM_CODEC =
+                net.minecraft.network.codec.StreamCodec.composite(
+                        net.minecraft.network.codec.ByteBufCodecs.VAR_INT, WingsPayload::entityId,
+                        net.minecraft.network.codec.ByteBufCodecs.BOOL, WingsPayload::flying,
+                        net.minecraft.network.codec.ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY)
+                                .apply(net.minecraft.network.codec.ByteBufCodecs.list(WING_STATES)), WingsPayload::states,
+                        WingsPayload::new);
+
+        @Override
+        public Type<? extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The wings each entity wears, as the client last heard (plain data, safe on both sides), and when it heard it. */
+    public static final Map<Integer, WingsPayload> CLIENT_WINGS = new java.util.concurrent.ConcurrentHashMap<>();
+    public static final Map<Integer, Long> CLIENT_HEARD = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void handleWings(WingsPayload payload, net.neoforged.neoforge.network.handling.IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (payload.states().isEmpty()) {
+                CLIENT_WINGS.remove(payload.entityId());
+                CLIENT_HEARD.remove(payload.entityId());
+            } else {
+                CLIENT_WINGS.put(payload.entityId(), payload);
+                CLIENT_HEARD.put(payload.entityId(), context.player().level().getGameTime());
+            }
+        });
     }
 
     /** How high the bottom of the heap floats over the player's head, and how much flatter than round it is. */
@@ -326,10 +343,6 @@ public final class HoardVisuals {
     }
 
     public static void clear(UUID player) {
-        List<Display.BlockDisplay> wings = WINGS_BY.remove(player);
-        if (wings != null) {
-            wings.forEach(Display.BlockDisplay::discard);
-        }
         List<Display.BlockDisplay> shown = SHOWN_BY.remove(player);
         if (shown != null) {
             shown.forEach(Display.BlockDisplay::discard);
@@ -340,6 +353,7 @@ public final class HoardVisuals {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         clear(event.getEntity().getUUID());
+        SENT.remove(event.getEntity().getId());
     }
 
     @SubscribeEvent

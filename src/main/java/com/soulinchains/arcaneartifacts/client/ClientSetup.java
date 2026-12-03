@@ -128,7 +128,12 @@ public final class ClientSetup {
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer renderer) {
                 renderer.addLayer(new GlovesRenderer.Layer(renderer));
+                renderer.addLayer(new StoneWingsLayer<>(renderer));
             }
+        }
+        // the client smoke test photographs the wings on an armour stand standing in for a player
+        if (event.getRenderer(net.minecraft.world.entity.EntityType.ARMOR_STAND) instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {
+            stand.addLayer(new StoneWingsLayer<>(stand));
         }
     }
 
