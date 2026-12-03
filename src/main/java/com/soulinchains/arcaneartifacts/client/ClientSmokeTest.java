@@ -258,8 +258,23 @@ public final class ClientSmokeTest {
                             // the caster is a fake player nobody sees: its wings are shown on the armour stand
                             List<BlockState> hoard = com.soulinchains.arcaneartifacts.geo.StoneHoard.of(caster);
                             boolean open = com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster) && hoard.size() >= com.soulinchains.arcaneartifacts.geo.HoardVisuals.WING_BLOCKS;
-                            com.soulinchains.arcaneartifacts.geo.HoardVisuals.sendWings(body, open ? List.copyOf(hoard.subList(0, Math.min(16, hoard.size()))) : List.of(),
-                                    caster.getAbilities().flying, server.overworld().getGameTime());
+                            List<BlockState> worn = open ? List.copyOf(hoard.subList(0, Math.min(16, hoard.size()))) : List.<BlockState>of();
+                            com.soulinchains.arcaneartifacts.geo.HoardVisuals.sendWings(body, worn, caster.getAbilities().flying, server.overworld().getGameTime());
+                            // the same JVM: also straight into the client's record, so the picture does not hang on the network
+                            int id = body.getId();
+                            boolean flying = caster.getAbilities().flying;
+                            Minecraft.getInstance().execute(() -> {
+                                if (worn.isEmpty()) {
+                                    com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.remove(id);
+                                } else if (Minecraft.getInstance().level != null) {
+                                    com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.put(id, new com.soulinchains.arcaneartifacts.geo.HoardVisuals.WingsPayload(id, flying, worn));
+                                    com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_HEARD.put(id, Minecraft.getInstance().level.getGameTime());
+                                }
+                            });
+                            if (current.name().startsWith("wings") && !wingsLogged) {
+                                wingsLogged = true;
+                                ArcaneArtifacts.LOGGER.info("ARCANE_WINGS server side: caster wings {}, hoard {}", com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster), hoard.size());
+                            }
                         }
                     }
                 });
@@ -285,6 +300,7 @@ public final class ClientSmokeTest {
     private static final Vec3 SPELLS = new Vec3(300.5, 201, 0.5);
     private static int scene;
     private static int sceneTicks;
+    private static boolean wingsLogged;
     private static net.neoforged.neoforge.common.util.FakePlayer caster;
     private static net.minecraft.world.entity.decoration.ArmorStand body;
     private static net.minecraft.world.entity.monster.Husk victim;

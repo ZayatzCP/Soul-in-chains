@@ -334,7 +334,7 @@ public final class HoardVisuals {
             SENT.put(shown.getId(), payload);
         }
         if (last == null && !states.isEmpty()) {
-            ArcaneArtifacts.LOGGER.debug("Stone wings opened on entity {}", shown.getId());
+            ArcaneArtifacts.LOGGER.info("ARCANE_WINGS sent: entity {} ({}) opens wings of {} blocks", shown.getId(), shown.getType(), states.size());
         }
         if (shown instanceof ServerPlayer player && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, payload);
