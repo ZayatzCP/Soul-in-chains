@@ -1,11 +1,9 @@
 package com.soulinchains.arcaneartifacts.client;
 
 import com.soulinchains.arcaneartifacts.ArcaneArtifacts;
-import com.soulinchains.arcaneartifacts.entity.Gribushka;
 import com.soulinchains.arcaneartifacts.entity.Mudzya;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /** The Mudzya's renderer (it glows when full of Source); the Mycelinoid folk are in {@link MycelinoidRenderers}. */

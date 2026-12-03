@@ -411,7 +411,8 @@ public final class ClientSmokeTest {
             new Scene("mycelinoids_close", 16, null, MY.add(-2.5, 1.6, 4), MY.add(-2.5, 1.0, 0)),
             new Scene("mycelinoids_side", 16, null, MY.add(7, 2.4, 3), MY.add(0, 1.2, 0)),
             new Scene("mycelinoid_hand", 8, null, MY.add(-4.6, 1.3, 1.9), MY.add(-4.0, 0.9, 0)),
-            new Scene("elder_hand", 8, null, MY.add(3.0, 1.5, 1.8), MY.add(3.5, 1.0, -0.5)));
+            new Scene("mycelinoid_hand_side", 8, null, MY.add(-6.2, 1.2, 0.6), MY.add(-3.8, 0.9, 0.2)),
+            new Scene("elder_hand", 8, null, MY.add(2.6, 1.5, 2.2), MY.add(3.6, 1.0, -0.5)));
 
     private static void shieldUp(ServerLevel level) {
         wings(false, false);

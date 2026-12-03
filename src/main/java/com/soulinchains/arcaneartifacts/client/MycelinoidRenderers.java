@@ -64,6 +64,19 @@ public final class MycelinoidRenderers {
         public ResourceLocation getAnimationResource(T animatable) {
             return animation;
         }
+
+        /** A model with a head bone (the Amanitoid) turns it towards what the creature looks at, as GeckoLib's own turning heads do. */
+        @Override
+        public void setCustomAnimations(T animatable, long instanceId, software.bernie.geckolib.animation.AnimationState<T> state) {
+            GeoBone head = getAnimationProcessor().getBone("head");
+            if (head != null) {
+                software.bernie.geckolib.model.data.EntityModelData data = state.getData(software.bernie.geckolib.constant.DataTickets.ENTITY_MODEL_DATA);
+                if (data != null) {
+                    head.setRotX(data.headPitch() * net.minecraft.util.Mth.DEG_TO_RAD);
+                    head.setRotY(data.netHeadYaw() * net.minecraft.util.Mth.DEG_TO_RAD);
+                }
+            }
+        }
     }
 
     public static final class FolkRenderer<T extends Gribushka> extends GeoEntityRenderer<T> {
@@ -103,8 +116,11 @@ public final class MycelinoidRenderers {
         @Override
         protected void renderStackForBone(PoseStack pose, GeoBone bone, ItemStack stack, T animatable, MultiBufferSource buffers,
                                           float partialTick, int light, int overlay) {
-            pose.translate(0, -drop / 16F, -1 / 16F);
+            // To the hand at the end of the arm, a little in front of it, held like a vanilla mob holds an item.
+            pose.translate(0, -drop / 16F, -2.5F / 16F);
             pose.mulPose(Axis.XP.rotationDegrees(-90F));
+            pose.mulPose(Axis.YP.rotationDegrees(180F));
+            pose.scale(1.3F, 1.3F, 1.3F);
             super.renderStackForBone(pose, bone, stack, animatable, buffers, partialTick, light, overlay);
         }
     }

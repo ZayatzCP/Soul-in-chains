@@ -15,13 +15,8 @@ import math
 import sys
 
 # creature -> top group, the groups that are limbs, extra rules, the turn (degrees) that makes it face north
-MOBS = {
-    'mycelinoid': dict(group='group', limbs={'right arm': 'right_arm', 'left arm': 'left_arm', 'right leg': 'right_leg', 'left leg': 'left_leg'}),
-    'amanitoid': dict(group='group2', limbs={'right_arm2': 'right_arm', 'left_arm2': 'left_arm', 'right_leg2': 'right_leg', 'left_leg2': 'left_leg'}),
-    'elder_mycelinoid': dict(group='group11', limbs={'r_arm': 'right_arm', 'r_leg': 'right_leg', 'l_leg': 'left_leg'}, left_arm_x=(-126.5, -120.0)),
-    'gribulka': dict(group='group3', limbs={'r_arm2': 'right_arm', 'l_arm2': 'left_arm', 'r_leg2': 'right_leg', 'l_leg2': 'left_leg'}),
-    'gribulka_hive': dict(group='group4', limbs={}, quadruped=True),
-}
+# The Mycelinoid folk moved to GeckoLib models in 1.51.1 (assets/arcane_artifacts/geo/entity/); add a creature here to bake a new one.
+MOBS = {}
 FACES = ['north', 'south', 'east', 'west', 'up', 'down']
 
 
