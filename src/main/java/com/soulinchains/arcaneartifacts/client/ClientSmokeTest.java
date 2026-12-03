@@ -108,7 +108,10 @@ public final class ClientSmokeTest {
                     return;
                 }
                 MinecraftServer server = mc.getSingleplayerServer();
-                server.execute(() -> spawnEverything(server));
+                server.execute(() -> {
+                    checkAdvancement(server);
+                    spawnEverything(server);
+                });
                 stage = 2;
                 ticks = 0;
                 ArcaneArtifacts.LOGGER.info("ARCANE_SMOKE: in world, spawning {} entity types", entityTypes().size());
@@ -406,7 +409,9 @@ public final class ClientSmokeTest {
             // the Mycelinoid folk on the designer's GeckoLib models, mid-animation
             new Scene("mycelinoids", 40, ClientSmokeTest::mycelinoids, MY.add(0, 2.6, 8.5), MY.add(0, 1.3, 0)),
             new Scene("mycelinoids_close", 16, null, MY.add(-2.5, 1.6, 4), MY.add(-2.5, 1.0, 0)),
-            new Scene("mycelinoids_side", 16, null, MY.add(7, 2.4, 3), MY.add(0, 1.2, 0)));
+            new Scene("mycelinoids_side", 16, null, MY.add(7, 2.4, 3), MY.add(0, 1.2, 0)),
+            new Scene("mycelinoid_hand", 8, null, MY.add(-4.6, 1.3, 1.9), MY.add(-4.0, 0.9, 0)),
+            new Scene("elder_hand", 8, null, MY.add(3.0, 1.5, 1.8), MY.add(3.5, 1.0, -0.5)));
 
     private static void shieldUp(ServerLevel level) {
         wings(false, false);
@@ -626,7 +631,10 @@ public final class ClientSmokeTest {
         if (guard instanceof com.soulinchains.arcaneartifacts.entity.Amanitoid amanitoid) {
             amanitoid.equip();
         }
-        stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.ELDER_MYCELINOID.get(), MY.add(4, 0, -0.5), -25F, false);
+        Mob elder = (Mob) stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.ELDER_MYCELINOID.get(), MY.add(4, 0, -0.5), -25F, false);
+        if (elder != null) {
+            elder.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.BROWN_MUSHROOM));
+        }
         stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBULKA.get(), MY.add(-3, 0, 2.5), 20F, false);
         Mob small = (Mob) stand(level, com.soulinchains.arcaneartifacts.registry.ModEntities.GRIBULKA.get(), MY.add(-2, 0, 3), -20F, false);
         if (small instanceof com.soulinchains.arcaneartifacts.entity.Gribulka little) {
@@ -851,6 +859,22 @@ public final class ClientSmokeTest {
 
     private static ServerPlayer player(MinecraftServer server) {
         return server.getPlayerList().getPlayers().isEmpty() ? null : server.getPlayerList().getPlayers().get(0);
+    }
+
+    /** The real player gets an advancement from the mod's own trigger (the game tests' fake player cannot). */
+    private static void checkAdvancement(MinecraftServer server) {
+        net.minecraft.server.level.ServerPlayer player = server.getPlayerList().getPlayers().isEmpty() ? null : server.getPlayerList().getPlayers().get(0);
+        var root = server.getAdvancements().get(ArcaneArtifacts.id("cult/root"));
+        if (player == null || root == null) {
+            problems.add("advancement check: no player or no cult/root");
+            return;
+        }
+        com.soulinchains.arcaneartifacts.advancement.Achievements.fire(player, "chalk_drawn");
+        if (player.getAdvancements().getOrStartProgress(root).isDone()) {
+            ArcaneArtifacts.LOGGER.info("ARCANE_ADV_OK: the first chalk line awarded cult/root");
+        } else {
+            problems.add("the chalk_drawn event did not award cult/root to the real player");
+        }
     }
 
     private static void spawnEverything(MinecraftServer server) {

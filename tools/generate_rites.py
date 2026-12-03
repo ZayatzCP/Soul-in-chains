@@ -57,6 +57,10 @@ def noise(seed, base, specks, chance=0.1):
     return img
 
 
+# Marks drawn on the floor: coal is an ash-grey smudge, so it still shows on deepslate and blackstone.
+MARK_COLORS = {'coal': ('#7C7782', '#55515B')}
+
+
 def chalk_mark(name, light, dark):
     rnd = random.Random(sum(map(ord, name)))
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
@@ -110,7 +114,7 @@ def soil_side():
 if __name__ == '__main__':
     for name, (light, dark) in COLORS.items():
         save(sprite(CHALK, {'k': '#2A2428', 'L': light, 'D': dark}), 'item', name + '_chalk.png')
-        save(chalk_mark(name, light, dark), 'block', 'chalk_mark_' + name + '.png')
+        save(chalk_mark(name, *MARK_COLORS.get(name, (light, dark))), 'block', 'chalk_mark_' + name + '.png')
     save(sprite(DUST, {'l': '#D8B8FF', 'L': '#B48CF0', 'D': '#7E5BB8'}), 'item', 'amethyst_dust.png')
     save(sprite(BOOK, {'k': '#171416', 'P': '#2E1A16', 'a': '#9C1B12', 'b': '#E6D9C3'}), 'item', 'sigil_book.png')
     save(sprite(CAGE, {'k': '#4A4650', 'g': '#8E8A96'}), 'item', 'rite_cage.png')
