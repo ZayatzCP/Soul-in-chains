@@ -264,20 +264,12 @@ public final class ClientSmokeTest {
                             List<BlockState> hoard = com.soulinchains.arcaneartifacts.geo.StoneHoard.of(caster);
                             boolean open = com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster) && hoard.size() >= com.soulinchains.arcaneartifacts.geo.HoardVisuals.WING_BLOCKS;
                             List<BlockState> worn = open ? List.copyOf(hoard.subList(0, Math.min(16, hoard.size()))) : List.<BlockState>of();
-                            com.soulinchains.arcaneartifacts.geo.HoardVisuals.sendWings(body, worn, caster.getAbilities().flying, server.overworld().getGameTime());
-                            if (current.name().startsWith("wings") && !wingsLogged) {
-                                wingsLogged = true;
-                                ArcaneArtifacts.LOGGER.info("ARCANE_WINGS server side: caster wings {}, hoard {}, stand {} at {}", com.soulinchains.arcaneartifacts.geo.HoardVisuals.wings(caster), hoard.size(), body.getId(), body.blockPosition());
-                            }
+                            com.soulinchains.arcaneartifacts.geo.HoardVisuals.sendWings(body, worn, caster.getAbilities().flying, stooping, server.overworld().getGameTime());
                         }
                     }
                 });
                 sceneTicks++;
                 if (sceneTicks >= current.hold()) {
-                    if (current.name().startsWith("wings") && body != null) {
-                        ArcaneArtifacts.LOGGER.info("ARCANE_WINGS scene {}: stand {} known to the client: {}", current.name(), body.getId(),
-                                com.soulinchains.arcaneartifacts.geo.HoardVisuals.CLIENT_WINGS.containsKey(body.getUUID()));
-                    }
                     shoot(mc, "spell_" + current.name(), true);
                     scene++;
                     sceneTicks = 0;
@@ -294,7 +286,6 @@ public final class ClientSmokeTest {
     private static final Vec3 SPELLS = new Vec3(300.5, 201, 0.5);
     private static int scene;
     private static int sceneTicks;
-    private static boolean wingsLogged;
     private static net.neoforged.neoforge.common.util.FakePlayer caster;
     private static net.minecraft.world.entity.decoration.ArmorStand body;
     private static net.minecraft.world.entity.monster.Husk victim;
@@ -327,7 +318,11 @@ public final class ClientSmokeTest {
     private static void wings(boolean open, boolean flying) {
         com.soulinchains.arcaneartifacts.geo.HoardVisuals.grantWings(caster, open ? 20 * 60 : 0);
         caster.getAbilities().flying = flying;
+        stooping = false;
     }
+
+    /** Whether the stand shows the wings drawn in for a dive. */
+    private static boolean stooping;
 
     private static net.minecraft.world.entity.monster.Husk victim(ServerLevel level, Vec3 at) {
         if (victim != null) {
@@ -370,6 +365,8 @@ public final class ClientSmokeTest {
             new Scene("wings_three_quarter", 6, null, new Vec3(-12, 8, -13), new Vec3(0, 2, 0)),
             new Scene("wings_top", 6, null, new Vec3(0.2, 24, -5), new Vec3(0, 1, 0)),
             new Scene("wings_close_back", 6, null, new Vec3(2, 3.2, -6), new Vec3(0, 2.2, 0)),
+            new Scene("wings_dive_back", 12, l -> stooping = true, new Vec3(0, 6, -9), new Vec3(0, 1.8, 0)),
+            new Scene("wings_dive_side", 6, null, new Vec3(9, 4, -2), new Vec3(0, 1.8, 0)),
             new Scene("earthen_surge", 7, l -> {
                 wings(false, false);
                 com.soulinchains.arcaneartifacts.geo.StoneHoard.clear(caster);

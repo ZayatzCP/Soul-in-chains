@@ -186,6 +186,28 @@ public final class HoardVisuals {
         if (now - (until - DIVE_TICKS) >= 2 && (player.onGround() || player.horizontalCollision || player.isInWater())) {
             player.getPersistentData().remove(DIVE);
             strike(player);
+            return;
+        }
+        diveTrail(player, now);
+    }
+
+    /** The dive's wake: torn air streaming off the body and grit shed from the folded wings, louder the faster it falls. */
+    private static void diveTrail(ServerPlayer player, long now) {
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        Vec3 at = player.position().add(0, 0.9, 0);
+        Vec3 motion = player.getDeltaMovement();
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, at.x, at.y, at.z, 3, 0.35, 0.35, 0.35, 0.02);
+        List<BlockState> hoard = StoneHoard.of(player);
+        if (!hoard.isEmpty()) {
+            BlockState grit = hoard.get((int) (now % hoard.size()));
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.FALLING_DUST, grit),
+                    at.x, at.y, at.z, 4, 0.8, 0.4, 0.8, 0);
+        }
+        if (now % 6 == 0) {
+            float pitch = (float) Math.max(0.5, 1.4 - motion.length() * 0.25);
+            level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.ELYTRA_FLYING, net.minecraft.sounds.SoundSource.PLAYERS, 0.35F, pitch);
         }
     }
 
@@ -314,7 +336,7 @@ public final class HoardVisuals {
         boolean open = wings(player) && StoneHoard.count(player) >= WING_BLOCKS && player.isAlive() && !player.isSpectator();
         List<BlockState> hoard = StoneHoard.of(player);
         List<BlockState> states = open ? List.copyOf(hoard.subList(0, Math.min(WING_STATES, hoard.size()))) : List.of();
-        sendWings(player, states, player.isFallFlying() || player.getAbilities().flying, level.getGameTime());
+        sendWings(player, states, player.isFallFlying() || player.getAbilities().flying, open && diving(player), level.getGameTime());
     }
 
     /**
@@ -322,7 +344,11 @@ public final class HoardVisuals {
      * once a second while open, so a player who comes into view sees them too.
      */
     public static void sendWings(net.minecraft.world.entity.Entity shown, List<BlockState> states, boolean flying, long time) {
-        WingsPayload payload = new WingsPayload(shown.getUUID(), flying, states);
+        sendWings(shown, states, flying, false, time);
+    }
+
+    public static void sendWings(net.minecraft.world.entity.Entity shown, List<BlockState> states, boolean flying, boolean diving, long time) {
+        WingsPayload payload = new WingsPayload(shown.getUUID(), flying, diving, states);
         WingsPayload last = SENT.get(shown.getId());
         boolean changed = last == null ? !states.isEmpty() : !last.equals(payload);
         if (!changed && (states.isEmpty() || time % 20 != 0)) {
@@ -333,9 +359,6 @@ public final class HoardVisuals {
         } else {
             SENT.put(shown.getId(), payload);
         }
-        if (last == null && !states.isEmpty()) {
-            ArcaneArtifacts.LOGGER.info("ARCANE_WINGS sent: entity {} ({}) opens wings of {} blocks", shown.getId(), shown.getType(), states.size());
-        }
         if (shown instanceof ServerPlayer player && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, payload);
         } else {
@@ -343,13 +366,14 @@ public final class HoardVisuals {
         }
     }
 
-    /** Server -> clients: the stone wings an entity wears (no blocks: none), and whether it flies. */
-    public record WingsPayload(java.util.UUID entity, boolean flying, List<BlockState> states) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+    /** Server -> clients: the stone wings an entity wears (no blocks: none), whether it flies, and whether it dives. */
+    public record WingsPayload(java.util.UUID entity, boolean flying, boolean diving, List<BlockState> states) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
         public static final Type<WingsPayload> TYPE = new Type<>(ArcaneArtifacts.id("stone_wings"));
         public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, WingsPayload> STREAM_CODEC =
                 net.minecraft.network.codec.StreamCodec.composite(
                         net.minecraft.core.UUIDUtil.STREAM_CODEC, WingsPayload::entity,
                         net.minecraft.network.codec.ByteBufCodecs.BOOL, WingsPayload::flying,
+                        net.minecraft.network.codec.ByteBufCodecs.BOOL, WingsPayload::diving,
                         net.minecraft.network.codec.ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY)
                                 .apply(net.minecraft.network.codec.ByteBufCodecs.list(WING_STATES)), WingsPayload::states,
                         WingsPayload::new);
@@ -370,9 +394,6 @@ public final class HoardVisuals {
                 CLIENT_WINGS.remove(payload.entity());
                 CLIENT_HEARD.remove(payload.entity());
             } else {
-                if (!CLIENT_WINGS.containsKey(payload.entity())) {
-                    ArcaneArtifacts.LOGGER.info("ARCANE_WINGS heard: entity {} wears {} blocks, flying {}", payload.entity(), payload.states().size(), payload.flying());
-                }
                 CLIENT_WINGS.put(payload.entity(), payload);
                 CLIENT_HEARD.put(payload.entity(), context.player().level().getGameTime());
             }

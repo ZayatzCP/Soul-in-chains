@@ -298,6 +298,28 @@ public final class GeoGameTests {
     }
 
     @GameTest(template = ARENA)
+    public static void inADiveTheWingsDrawInAndSweepBack(GameTestHelper helper) {
+        Vec3 back = new Vec3(0, 0, 1);
+        Vec3 right = new Vec3(1, 0, 0);
+        double flySpan = 0, stoopSpan = 0, flyBack = 0, stoopBack = 0;
+        for (com.soulinchains.arcaneartifacts.geo.BirdWing.Feather f : com.soulinchains.arcaneartifacts.geo.BirdWing.wing(Vec3.ZERO, back, right,
+                com.soulinchains.arcaneartifacts.geo.BirdWing.pose(0, true), 1)) {
+            Vec3 tip = f.root().add(f.dir().scale(f.length()));
+            flySpan = Math.max(flySpan, tip.x);
+            flyBack = Math.max(flyBack, tip.z);
+        }
+        for (com.soulinchains.arcaneartifacts.geo.BirdWing.Feather f : com.soulinchains.arcaneartifacts.geo.BirdWing.wing(Vec3.ZERO, back, right,
+                com.soulinchains.arcaneartifacts.geo.BirdWing.poseAt(0, 1, 1), 1)) {
+            Vec3 tip = f.root().add(f.dir().scale(f.length()));
+            stoopSpan = Math.max(stoopSpan, tip.x);
+            stoopBack = Math.max(stoopBack, tip.z);
+        }
+        helper.assertTrue(stoopSpan < flySpan * 0.8, "Drawn in for the dive: span " + stoopSpan + " against " + flySpan);
+        helper.assertTrue(stoopBack > flyBack, "Swept back: " + stoopBack + " against " + flyBack);
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
     public static void theStoneShieldTakesBlowsFromItsSide(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         FakePlayer player = mage(helper, "shieldbearer");

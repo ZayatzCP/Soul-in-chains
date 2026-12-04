@@ -61,6 +61,21 @@ public final class BirdWing {
         return new Pose(1.25 + breath * 0.04, 0.22 + breath * 0.03, 0.28 + breath * 0.05, 0.95 - Math.max(0, breath) * 0.05);
     }
 
+    /**
+     * The stoop of a falcon: in a dive the wings are drawn in hard and swept back along the body, lying almost in the plane
+     * of the back, the tips trembling in the rush of air.
+     */
+    public static Pose stoop(double time) {
+        double tremble = Math.sin(time * 1.3) * 0.03;
+        // folded past the standing fold (1): the hand tucked behind the forearm, the primaries pointing back
+        return new Pose(0.08 + tremble, -0.12, -0.18 + tremble, 1.4);
+    }
+
+    /** Standing, flying or diving (each 0..1, the dive over the flight over standing), for the client. */
+    public static Pose poseAt(double time, double spread, double dive) {
+        return poseAt(time, spread).mix(stoop(time), dive);
+    }
+
     /** Between standing (0) and flying (1), for the client, which draws the wings on the player's back (client.StoneWingsLayer). */
     public static Pose poseAt(double time, double spread) {
         return standing(time).mix(pose(time, true), spread);

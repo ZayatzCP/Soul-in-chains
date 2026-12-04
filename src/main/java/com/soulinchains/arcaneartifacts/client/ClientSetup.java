@@ -134,9 +134,6 @@ public final class ClientSetup {
         // the client smoke test photographs the wings on an armour stand standing in for a player
         if (event.getRenderer(net.minecraft.world.entity.EntityType.ARMOR_STAND) instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {
             stand.addLayer(new StoneWingsLayer<>(stand));
-            com.soulinchains.arcaneartifacts.ArcaneArtifacts.LOGGER.info("ARCANE_WINGS layer added to the armour stand");
-        } else {
-            com.soulinchains.arcaneartifacts.ArcaneArtifacts.LOGGER.info("ARCANE_WINGS no armour stand renderer: {}", event.getRenderer(net.minecraft.world.entity.EntityType.ARMOR_STAND));
         }
     }
 
