@@ -18,7 +18,7 @@ import java.util.UUID;
  * A swirling vortex ({@link Kind#BLACK_HOLE}): pulls every entity (creatures, items, projectiles) toward its centre,
  * harder the closer they are, and deals magic damage twice a second to creatures caught in the core.
  * The Tornado has its own phenomenon, {@link Tornado}.
- * The caster is never pulled (but is hurt by the core like anyone else), nor are spectators and creative players. Blocks are never broken.
+ * The caster is never pulled (but is hurt by the core like anyone else), nor are spectators and creative players. Blocks around the core are torn out and ground up (see WorldScars#devour).
  */
 public final class Vortex implements Phenomena.Phenomenon, Phenomena.Located {
     public enum Kind { BLACK_HOLE }
@@ -89,6 +89,10 @@ public final class Vortex implements Phenomena.Phenomenon, Phenomena.Located {
         }
         if (age % 20 == 0) {
             com.soulinchains.arcaneartifacts.advancement.Achievements.fire(caster, "black_hole_pull", creatures);
+        }
+        // it eats the world around its core, the hollow growing as it lives (a harmless hole eats nothing)
+        if (damage > 0 && age % 3 == 0 && caster instanceof LivingEntity l) {
+            WorldScars.devour(level, l, center, radius * 0.5, age / (double) (age + ticksLeft) * 1.5, 2);
         }
         particles();
         return true;

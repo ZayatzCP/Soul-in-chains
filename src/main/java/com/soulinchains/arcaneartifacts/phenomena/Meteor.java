@@ -21,7 +21,7 @@ import java.util.UUID;
 /**
  * One meteor of a Meteor Shower: falls from the sky after a short delay, trailing fire, and bursts on
  * the first block it meets. The burst damages and sets on fire the creatures around it (never the
- * caster) and knocks them away. It never breaks or ignites blocks.
+ * caster) and knocks them away, and leaves a small scorched crater (unless harmless).
  */
 public final class Meteor implements Phenomena.Phenomenon, Phenomena.Located {
     private static final double SPEED = 1.4;
@@ -108,6 +108,11 @@ public final class Meteor implements Phenomena.Phenomenon, Phenomena.Located {
                 living.push(push.x, 0.35, push.z);
                 living.hurtMarked = true;
             }
+        }
+        // a small crater, its floor scorched (harmless meteors leave the ground alone)
+        if (damage > 0 && caster instanceof LivingEntity l) {
+            com.soulinchains.arcaneartifacts.geo.StonePhenomena.crater(level, l, at, burstRadius);
+            com.soulinchains.arcaneartifacts.geo.StonePhenomena.scorch(level, l, at, burstRadius * 0.7);
         }
     }
 }

@@ -25,7 +25,7 @@ import java.util.Set;
 import com.soulinchains.arcaneartifacts.phenomena.Meteor;
 import com.soulinchains.arcaneartifacts.phenomena.Phenomena;
 
-/** Meteor Shower: calls burning meteors down around the point of impact. Never breaks or ignites blocks. */
+/** Meteor Shower: calls burning meteors down around the point of impact; each leaves a small scorched crater. */
 public class EffectMeteorShower extends AreaEffect {
     public static final EffectMeteorShower INSTANCE = new EffectMeteorShower();
 
@@ -72,7 +72,7 @@ public class EffectMeteorShower extends AreaEffect {
 
     @Override
     public String getBookDescription() {
-        return "Calls a shower of burning meteors down around the place the spell lands. Each one bursts on impact, burning and throwing back the creatures around it. The caster is spared; blocks are not broken or set alight.";
+        return "Calls a shower of burning meteors down around the place the spell lands. Each one bursts on impact, burning and throwing back the creatures around it. The caster is spared. Each leaves a small scorched crater (bedrock, obsidian and claims are spared; Harmless: no crater).";
     }
 
     @Override

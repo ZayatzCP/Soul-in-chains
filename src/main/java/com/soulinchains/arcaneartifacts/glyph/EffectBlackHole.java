@@ -27,7 +27,7 @@ import com.soulinchains.arcaneartifacts.phenomena.Vortex;
 
 /**
  * Black Hole: opens a singularity at the point of impact that pulls in creatures, items and projectiles
- * and grinds whatever reaches its core with magic damage. The caster is never pulled. Blocks are safe.
+ * and grinds whatever reaches its core with magic damage. The caster is never pulled. It tears out and grinds the blocks around its core.
  */
 public class EffectBlackHole extends AreaEffect {
     public static final EffectBlackHole INSTANCE = new EffectBlackHole();
@@ -76,7 +76,7 @@ public class EffectBlackHole extends AreaEffect {
 
     @Override
     public String getBookDescription() {
-        return "Opens a small black hole where the spell lands. It pulls in creatures, items and projectiles for a few seconds and damages whatever reaches its core. The caster is never pulled, and blocks are never broken.";
+        return "Opens a small black hole where the spell lands. It pulls in creatures, items and projectiles for a few seconds and damages whatever reaches its core. The caster is never pulled. It tears out and grinds the blocks around its core, the hollow growing as it lives (bedrock, obsidian and claims are spared; Harmless: no blocks).";
     }
 
     @Override

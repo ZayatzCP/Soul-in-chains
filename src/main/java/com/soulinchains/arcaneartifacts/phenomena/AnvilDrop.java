@@ -149,6 +149,10 @@ public final class AnvilDrop implements Phenomena.Phenomenon, Phenomena.Located 
             living.push(push.x, 0.45, push.z);
             living.hurtMarked = true;
         }
+        // the ground under it is trodden flat (a harmless anvil lands softly)
+        if (damage > 0 && caster instanceof LivingEntity l) {
+            WorldScars.trample(level, l, target, radius);
+        }
         Fx.area(level, impact, target, reach);
         level.playSound(null, target.x, target.y, target.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.5f, size > 1.5f ? 0.5f : 0.8f);
         level.playSound(null, target.x, target.y, target.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1.0f, 0.9f);

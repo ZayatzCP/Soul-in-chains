@@ -90,7 +90,7 @@ public class EffectAnvilDrop extends AreaEffect {
 
     @Override
     public String getBookDescription() {
-        return "Drops an anvil from the sky onto the target for 60 damage. Never places a block. AOE: a bigger anvil that slams the area like a mace. Amplify: a very heavy anvil, 120 damage.";
+        return "Drops an anvil from the sky onto the target for 60 damage. Tramples the ground: turf turns to dirt and coarse dirt, plants are crushed, masonry cracks. Never places a block. AOE: a bigger anvil that slams the area like a mace. Amplify: a very heavy anvil, 120 damage.";
     }
 
     @Override

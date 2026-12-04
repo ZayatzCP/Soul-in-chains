@@ -298,6 +298,58 @@ public final class GeoGameTests {
     }
 
     @GameTest(template = ARENA)
+    public static void anAnvilTramplesTheGround(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FakePlayer player = mage(helper, "smith");
+        BlockPos center = helper.absolutePos(new BlockPos(4, 1, 4));
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, 1, -2), center.offset(2, 3, 2))) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        }
+        level.setBlock(center, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+        level.setBlock(center.above(), Blocks.POPPY.defaultBlockState(), 3);
+        level.setBlock(center.east(), Blocks.STONE_BRICKS.defaultBlockState(), 3);
+        level.setBlock(center.west(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+        level.setBlock(center.south(), Blocks.STONE.defaultBlockState(), 3);
+        level.setBlock(center.north(), Blocks.OBSIDIAN.defaultBlockState(), 3);
+        int changed = com.soulinchains.arcaneartifacts.phenomena.WorldScars.trample(level, player, Vec3.atBottomCenterOf(center.above()), 0);
+        helper.assertTrue(changed >= 5, "The blow changed the ground: " + changed);
+        for (BlockPos turf : new BlockPos[]{center, center.west()}) {
+            BlockState now = level.getBlockState(turf);
+            helper.assertTrue(now.is(Blocks.DIRT) || now.is(Blocks.COARSE_DIRT), "Turf is trodden to dirt: " + now);
+        }
+        helper.assertTrue(level.getBlockState(center.above()).isAir(), "The flower is crushed");
+        helper.assertTrue(level.getBlockState(center.east()).is(Blocks.CRACKED_STONE_BRICKS), "Masonry cracks");
+        helper.assertTrue(level.getBlockState(center.south()).is(Blocks.COBBLESTONE), "Stone under the blow breaks");
+        helper.assertTrue(level.getBlockState(center.north()).is(Blocks.OBSIDIAN), "Obsidian holds");
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
+    public static void aBlackHoleEatsTheWorldButNotObsidian(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FakePlayer player = mage(helper, "astronomer");
+        BlockPos core = helper.absolutePos(new BlockPos(4, 3, 4));
+        for (BlockPos pos : BlockPos.betweenClosed(core.offset(-1, -1, -1), core.offset(1, 1, 1))) {
+            level.setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
+        }
+        level.setBlock(core, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(core.south(), Blocks.OBSIDIAN.defaultBlockState(), 3);
+        int eaten = 0;
+        for (int i = 0; i < 80; i++) {
+            eaten += com.soulinchains.arcaneartifacts.phenomena.WorldScars.devour(level, player, Vec3.atCenterOf(core), 2.0, 1.0, 2);
+        }
+        int left = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(core.offset(-1, -1, -1), core.offset(1, 1, 1))) {
+            if (level.getBlockState(pos).is(Blocks.STONE)) {
+                left++;
+            }
+        }
+        helper.assertTrue(eaten >= 15 && left <= 10, "The hole ate the stone around it: " + eaten + " eaten, " + left + " left");
+        helper.assertTrue(level.getBlockState(core.south()).is(Blocks.OBSIDIAN), "Obsidian holds");
+        helper.succeed();
+    }
+
+    @GameTest(template = ARENA)
     public static void inADiveTheWingsDrawInAndSweepBack(GameTestHelper helper) {
         Vec3 back = new Vec3(0, 0, 1);
         Vec3 right = new Vec3(1, 0, 0);
